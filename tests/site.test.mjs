@@ -9,6 +9,7 @@ import { launch } from './helpers/browser.mjs';
 const PAGES = ['index.html', '404.html'];
 const EMAIL = 'yatin.bodke@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
+const SITE_URL = 'https://yatinbodke-pm.github.io/product-manager/';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 let server, browser, page, base;
@@ -119,6 +120,7 @@ test('AC6 Every internal link and anchor works; outside links are only LinkedIn 
     const html = read(p);
     const ids = (f) => new Set([...read(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, attr] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      if (attr === SITE_URL) continue; // canonical address, not a link a reader follows
       if (/^https?:/.test(attr)) { assert.equal(attr, LINKEDIN, `${p}: unexpected outside link ${attr}`); continue; }
       if (attr.startsWith('mailto:')) { assert.equal(attr, `mailto:${EMAIL}`, `${p}: mailto`); continue; }
       const [file, hash] = attr.split('#');

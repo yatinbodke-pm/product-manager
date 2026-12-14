@@ -13,7 +13,7 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 
 ## Known limits
 - The not-found page loads its styles by relative path: fine for missing pages one level deep (`/portfolio/xyz`), unstyled for deeper ones. Revisit if deep links matter.
-- No social preview image (`og:image` needs the final web address). Add it at publish time.
+- Social preview image: `assets/og-image.png` (1200x630), made from `docs/design/og-image.html` (render with headless Chrome, see the comment inside). Re-make it if the name or pitch changes. Apps cache previews; LinkedIn Post Inspector refreshes it.
 - Email is shown as plain text, so it may get some spam. Chosen on purpose: recruiters must find it in one look.
 - The LinkedIn address was not opened by a test (LinkedIn blocks automated visits); it is checked to match the CV exactly.
 

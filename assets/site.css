@@ -66,7 +66,7 @@ body{margin:0}
 .a-panel h3{margin:0 0 6px;font-size:18px;font-stretch:106%}
 .a-panel p{margin:6px 0}
 .a-panel .gt{display:flex;gap:8px;align-items:flex-start;font-weight:600}
-.a-return{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--muted);border-radius:10px;font-size:15px}
+.a-return{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--muted);border-radius:10px;font-size:17px;font-weight:600}
 .a-return .ic{font-size:28px;flex:none}
 .a-plate{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:18px;font-stretch:108%;margin:0 0 8px;line-height:1.25}
 .a-proof{padding:40px 0 0}

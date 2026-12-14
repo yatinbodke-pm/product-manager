@@ -40,9 +40,9 @@ test('AC1 Home shows every section with the approved content', async () => {
   assert.match((await texts('.a-return'))[0], /^The loop back\./);
   assert.equal((await texts('#approach h2'))[0], 'How I build products');
   assert.deepEqual(await texts('#approach .a-plate'), ['Start with the vision and the why', 'Prove the problem, then choose what to build',
-    'Start small, then grow', 'Write it down so everyone builds the same thing', 'One agreed way to decide what comes next',
+    'Start small, then grow', 'Write it down so everyone builds the same thing', 'One agreed way to decide what comes next', 'Keep everyone informed',
     'Let the data choose the next change', 'Check against reality, not assurances']);
-  assert.deepEqual(await texts('.a-nums strong'), ['17 years', '3M+', '50–60% to ~10–15%', '~98%', '15–20%', '~80%']);
+  assert.deepEqual(await texts('.a-nums strong'), ['50–60% → ~10–15%', '3M+ a year', '2 → 1', '~98% faster']);
   assert.equal((await texts('#experience h2'))[0], 'Experience');
   assert.equal(await page.eval(`document.body.textContent.includes('side note')`), false, 'side note removed (Yatin, 14 Dec 2026)');
   assert.equal((await texts('#contact h2'))[0], 'Contact');

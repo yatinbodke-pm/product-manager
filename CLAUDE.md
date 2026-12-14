@@ -3,13 +3,13 @@
 This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number, city or employer names.
 
 ## Status
-Stage: **build**. Step 1 (the whole static site) **Verified** 14 Dec 2026: tester Ready with known issues (report in docs/test-reports/), accepted by Yatin. `end-user` ran 14 Dec 2026 (report `docs/test-reports/2026-12-14-end-user.md`); Yatin chose fixes 1 and 2, done: results moved directly under the intro, and the intro, title and preview text say "Lead product manager" to match Experience. Not done (Yatin passed): make the symbol legend readable by screen readers (`.a-legend` is aria-hidden). Next: `/audit-code` launch check → publish on GitHub Pages (only with Yatin's OK).
+Stage: **build**. Step 1 (the whole static site) **Verified** 14 Dec 2026: tester Ready with known issues (report in docs/test-reports/), accepted by Yatin. `end-user` ran 14 Dec 2026 (report `docs/test-reports/2026-12-14-end-user.md`); Yatin chose fixes 1 and 2, done: results moved directly under the intro, and the intro, title and preview text say "Lead product manager" to match Experience. Not done (Yatin passed): make the symbol legend readable by screen readers (`.a-legend` is aria-hidden). Step 2 (one seamless page: Experience merged into Home, sticky section menu with Copy email; `docs/tasks/step-2.md`) **Built** 14 Dec 2026: tester Ready, no bugs (report `docs/test-reports/2026-12-14-202840-step-2.md`); waiting for Yatin's acceptance. Next: `/audit-code` launch check → publish on GitHub Pages (only with Yatin's OK).
 
 ## Commands and structure
-- `npm start`: local preview at http://localhost:4173 · `npm test`: 11 acceptance tests in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies.
-- Pages: `index.html`, `experience.html`, `404.html`. Shared: `assets/site.css`, `assets/site.js`, `assets/favicon.svg`, `assets/fonts/` (Archivo, self-hosted, OFL). Edit the HTML directly; it is the source.
-- Contact: email yatin.bodke@gmail.com (approved for the site by Yatin, 14 Dec 2026) and LinkedIn https://www.linkedin.com/in/yatinbodke/ on every page: under the intro, and in the footer with a Copy email button. No phone.
-- Step 1 tasks and acceptance criteria: `docs/tasks/step-1.md`.
+- `npm start`: local preview at http://localhost:4173 · `npm test`: 15 acceptance tests in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies.
+- Pages: `index.html` (the whole site, one page), `404.html`. `experience.html` only forwards old links to `index.html#experience`. Shared: `assets/site.css`, `assets/site.js`, `assets/favicon.svg`, `assets/fonts/` (Archivo, self-hosted, OFL). Edit the HTML directly; it is the source.
+- Contact: email yatin.bodke@gmail.com (approved for the site by Yatin, 14 Dec 2026) and LinkedIn https://www.linkedin.com/in/yatinbodke/ on every page: Copy email in the top menu, email and LinkedIn under the intro, and in the footer with a Copy email button. No phone.
+- Tasks and acceptance criteria: `docs/tasks/step-1.md`, `docs/tasks/step-2.md`.
 
 ## Known limits
 - The not-found page loads its styles by relative path: fine for missing pages one level deep (`/portfolio/xyz`), unstyled for deeper ones. Revisit if deep links matter.
@@ -20,9 +20,8 @@ Stage: **build**. Step 1 (the whole static site) **Verified** 14 Dec 2026: teste
 ## What the site is for
 Show how Yatin thinks and works, for senior product and product-leadership roles. Positioning: AI-native product manager, on top of 17 years of product work. It is not a copy of the CV.
 
-Structure (Yatin decided 14 Dec 2026; replaces the 13 Dec list):
-- **Home:** Yatin's name, big, with one line on how he works · results (real CV numbers, moved here 14 Dec 2026 after fresh eyes) · **How I work with AI** (Yatin's Product Builder Workflow: 10 stages, human gates, independent checkers; never the skill or agent instructions) · one "loop back" line (retro after every project; no version history: Yatin dropped it 14 Dec 2026) · **How I build products** (Yatin's real-world approach in plain steps, each with one CV example; no AI links) · a door to Experience · one small honest note on the Expense Tracker demo · Contact (LinkedIn and email only). The AI work and how he thinks are the main focus.
-- **Experience:** its own page. Achievements as problem → what he did → result, by role and sector.
+Structure (Yatin decided 14 Dec 2026; one seamless page since step 2, same day):
+- **Home:** Yatin's name, big, with one line on how he works · results (real CV numbers, moved here 14 Dec 2026 after fresh eyes) · **How I work with AI** (Yatin's Product Builder Workflow: 10 stages, human gates, independent checkers; never the skill or agent instructions) · one "loop back" line (retro after every project; no version history: Yatin dropped it 14 Dec 2026) · one small honest note on the Expense Tracker demo (end of the AI section) · **How I build products** (Yatin's real-world approach in plain steps, each with one CV example; no AI links) · **Experience** (achievements as problem → what he did → result, by role and sector) · Contact (LinkedIn and email only). A sticky top menu (Work with AI · How I build · Experience · Contact) marks the section on screen and has Copy email. The AI work and how he thinks are the main focus.
 
 ## Rules
 - Content sources sit in Yatin's private career folder, outside this repo. Use only numbers and facts from there; never invent any.

@@ -21,8 +21,8 @@ npm test
 ## What is where
 | Path | What it is |
 |---|---|
-| `index.html` | Home: intro, the workflow line, how I build products, results, contact |
-| `experience.html` | Experience, newest first, with the 2010–2015 block |
+| `index.html` | The whole site on one page: intro, results, the workflow line, how I build products, experience, contact |
+| `experience.html` | Forwards old links to the Experience section |
 | `404.html` | The not-found page (GitHub Pages uses it automatically) |
 | `assets/` | Styles, script, icon and the self-hosted font |
 | `scripts/serve.mjs` | The local preview server |

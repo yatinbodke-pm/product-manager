@@ -2,3 +2,6 @@
 
 ## Step 1
 Build so the page still works when its script doesn't: every station's description is written into the page, and the script only tidies it into one panel. Recruiters on locked-down work laptops, search engines and screen readers all get the full content either way.
+
+## Step 2
+One page with a menu that stays on screen beats two pages: readers scroll far more readily than they click, so nothing hides behind a link. The catch is that a fixed menu covers whatever you jump to, so every section reserves the menu's real height above its heading.

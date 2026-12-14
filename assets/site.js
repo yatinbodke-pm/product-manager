@@ -1,4 +1,4 @@
-// Station panel on the workflow line, and the Copy email button. The site works without this file.
+// Station panel on the workflow line, Copy email buttons and the top menu. The site works without this file.
 const line = document.querySelector('.a-line');
 const panel = document.getElementById('station-panel');
 if (line && panel) {
@@ -19,15 +19,52 @@ if (line && panel) {
   show(line.querySelector('button'));
 }
 
+// Copy email buttons (top menu and contact). Each names its status line in data-status.
 for (const button of document.querySelectorAll('[data-copy]')) {
-  const status = button.closest('.a-contact').querySelector('[role="status"]');
+  const status = document.getElementById(button.dataset.status);
+  const label = button.querySelector('.lbl');
+  let reset;
   button.hidden = false;
+  const say = (text, short) => {
+    status.textContent = text;
+    if (!label) return;
+    label.textContent = short;
+    clearTimeout(reset);
+    reset = setTimeout(() => { label.textContent = 'Copy email'; status.textContent = ''; }, 2500);
+  };
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      status.textContent = 'Email copied';
+      say('Email copied', 'Email copied');
     } catch {
-      status.textContent = 'Could not copy. Select the address above instead.';
+      say('Could not copy. The address is yatin.bodke@gmail.com.', 'Could not copy');
     }
   });
+}
+
+// Top menu: keep jumped-to headings clear of it, and mark the section on screen.
+const header = document.querySelector('.a-top');
+const links = [...document.querySelectorAll('.a-top nav a[href^="#"]')];
+if (header && links.length) {
+  const root = document.documentElement;
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const setHeight = () => root.style.setProperty('--hdr', `${header.offsetHeight}px`);
+  new ResizeObserver(setHeight).observe(header);
+  setHeight();
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const line = header.offsetHeight + innerHeight * 0.3;
+    const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
+    let i = atEnd ? sections.length - 1 : sections.findLastIndex((el) => el.getBoundingClientRect().top <= line);
+    links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    const nav = links[0].parentElement;
+    if (i >= 0 && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = links[i].offsetLeft - 20;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // The browser jumps to #section before the font loads; jump again once the layout has settled.
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) document.fonts.ready.then(() => target.scrollIntoView({ behavior: 'instant' }));
 }

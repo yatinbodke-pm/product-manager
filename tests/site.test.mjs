@@ -1,4 +1,4 @@
-// Step 1 acceptance tests (see docs/tasks/step-1.md). Run: npm test
+// Acceptance tests for steps 1 and 2 (see docs/tasks/step-1.md and step-2.md). Run: npm test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { startServer } from '../scripts/serve.mjs';
 import { launch } from './helpers/browser.mjs';
 
-const PAGES = ['index.html', 'experience.html', '404.html'];
+const PAGES = ['index.html', '404.html'];
 const EMAIL = 'yatin.bodke@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -39,7 +39,7 @@ test('AC1 Home shows every section with the approved content', async () => {
     'Start small, then grow', 'Write it down so everyone builds the same thing', 'One agreed way to decide what comes next',
     'Let the data choose the next change', 'Check against reality, not assurances']);
   assert.deepEqual(await texts('.a-nums strong'), ['17 years', '3M+', '50–60% to ~10–15%', '~98%', '15–20%', '~80%']);
-  assert.equal(await page.eval(`document.querySelector('.a-door').getAttribute('href')`), 'experience.html');
+  assert.equal((await texts('#experience h2'))[0], 'Experience');
   assert.match((await texts('.a-demo'))[0], /^A side note\..*no real users/);
   assert.equal((await texts('#contact h2'))[0], 'Contact');
 });
@@ -75,10 +75,10 @@ test('AC3 With JavaScript off, every station description is visible', async () =
 });
 
 test('AC4 Experience lists roles newest first, with the 2010–2015 block', async () => {
-  await page.goto(`${base}/experience.html`);
+  await page.goto(`${base}/index.html`);
   assert.deepEqual(await texts('.a-role > .a-role-meta .a-yrs'), ['2020–now', '2020', '2019–2020', '2018–2019', '2015–2018', '2010–2015']);
   assert.deepEqual(await texts('.a-early .yr'), ['2013–2015', '2011–2013', '2010–2011']);
-  assert.deepEqual(await texts('.a-early h3'), ['Senior Business Analyst', 'Business Analyst and onsite project coordinator', 'Software Programmer']);
+  assert.deepEqual(await texts('.a-early .a-stops h4'), ['Senior Business Analyst', 'Business Analyst and onsite project coordinator', 'Software Programmer']);
 });
 
 test('AC5 Email and LinkedIn are easy to find on every page; Copy email works', async () => {
@@ -176,5 +176,59 @@ test('AC11 Accessibility basics on every page', async () => {
     const focus = await page.eval(`({ cls: document.activeElement.className, outline: getComputedStyle(document.activeElement).outlineStyle })`);
     assert.equal(focus.cls, 'skip', `${p}: skip link is first`);
     assert.notEqual(focus.outline, 'none', `${p}: focus is visible`);
+  }
+});
+
+test('AC12 One page, sections in order, no door to another page', async () => {
+  await page.goto(`${base}/index.html`);
+  const order = await page.eval(`[...document.querySelectorAll('main > .a-in > section[id], footer[id]')].map(e => e.id)`);
+  assert.deepEqual(order, ['top', 'results', 'workflow', 'approach', 'experience', 'contact']);
+  assert.equal(await page.eval(`document.querySelectorAll('#experience .a-role').length`), 6);
+  assert.equal(await page.eval(`[...document.querySelectorAll('a[href]')].filter(a => /\\.html/.test(a.getAttribute('href'))).length`), 0);
+});
+
+test('AC13 The top menu stays on screen, marks the current section and does not cover headings', async () => {
+  await page.goto(`${base}/index.html`);
+  const nav = await page.eval(`[...document.querySelectorAll('header nav a')].map(a => [a.textContent.trim(), a.getAttribute('href')])`);
+  assert.deepEqual(nav, [['Work with AI', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact']]);
+  for (const width of [390, 1280]) {
+    await page.goto(`${base}/index.html`, { width });
+    await page.click('header nav a[href="#experience"]');
+    const s = await page.eval(`new Promise(r => { let last = -1; const tick = () => { if (scrollY === last) r(); else { last = scrollY; setTimeout(tick, 100); } }; tick(); })
+      .then(() => ({ headerTop: document.querySelector('header').getBoundingClientRect().top,
+        headerBottom: document.querySelector('header').getBoundingClientRect().bottom,
+        headingTop: document.querySelector('#experience h2').getBoundingClientRect().top,
+        current: [...document.querySelectorAll('header nav a[aria-current="true"]')].map(a => a.textContent.trim()) }))`);
+    assert.equal(s.headerTop, 0, `${width}px: menu stays at the top`);
+    assert.ok(s.headingTop >= s.headerBottom, `${width}px: heading below the menu (${s.headingTop} < ${s.headerBottom})`);
+    assert.deepEqual(s.current, ['Experience'], `${width}px: current section`);
+  }
+  await page.eval(`scrollTo(0, 0)`);
+  await page.eval(`new Promise(r => setTimeout(r, 150))`);
+  assert.deepEqual(await page.eval(`[...document.querySelectorAll('header nav a[aria-current="true"]')].length`), 0, 'nothing current at the very top');
+});
+
+test('AC14 Copy email in the top menu works from the first screen', async () => {
+  await page.goto(`${base}/index.html`);
+  const btn = await page.eval(`(() => { const b = document.querySelector('header [data-copy]'); const r = b?.getBoundingClientRect();
+    return b && { text: b.textContent.trim(), visible: r.height > 0 && r.top >= 0 && r.bottom <= innerHeight }; })()`);
+  assert.deepEqual(btn, { text: 'Copy email', visible: true });
+  await browser.grantClipboard(base);
+  await page.eval(`navigator.clipboard.writeText('')`);
+  await page.click('header [data-copy]');
+  await page.eval(`new Promise(r => setTimeout(r, 200))`);
+  assert.equal(await page.eval('navigator.clipboard.readText()'), EMAIL);
+  assert.equal((await texts('header [role="status"]'))[0], 'Email copied');
+});
+
+test('AC15 The old Experience address lands on the Experience section', async () => {
+  await page.goto(`${base}/experience.html`);
+  const url = await page.eval(`new Promise(r => { const t = Date.now(); const tick = () => location.hash || Date.now() - t > 3000 ? r(location.pathname + location.hash) : setTimeout(tick, 50); tick(); })`);
+  assert.equal(url, '/index.html#experience');
+  for (const width of [390, 1280]) {
+    await page.goto(`${base}/index.html?w=${width}#experience`, { width }); // a new query string forces a full load
+    const gap = await page.eval(`document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r(
+      document.querySelector('#experience h2').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom))))`);
+    assert.ok(gap >= 0 && gap <= 80, `${width}px: Experience heading lands just under the menu (gap ${gap})`);
   }
 });

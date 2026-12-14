@@ -39,7 +39,7 @@ test('AC1 Home shows every section with the approved content', async () => {
   assert.deepEqual(await stationsWith('.gate'), ['Think', 'Plan', 'Design', 'Test', 'Audit']);
   assert.match((await texts('.a-return'))[0], /^The loop back\./);
   assert.equal((await texts('#approach h2'))[0], 'How I build products');
-  assert.deepEqual(await texts('#approach .a-plate'), ['Agree the why with the people who fund it', 'Prove the problem before building',
+  assert.deepEqual(await texts('#approach .a-plate'), ['Start with the vision and the why', 'Prove the problem, then choose what to build',
     'Start small, then grow', 'Write it down so everyone builds the same thing', 'One agreed way to decide what comes next',
     'Let the data choose the next change', 'Check against reality, not assurances']);
   assert.deepEqual(await texts('.a-nums strong'), ['17 years', '3M+', '50–60% to ~10–15%', '~98%', '15–20%', '~80%']);
@@ -109,9 +109,12 @@ test('AC5 Email and LinkedIn are easy to find on every page; Copy email works', 
   await page.goto(`${base}/index.html`);
   assert.equal(await page.eval(`!!document.querySelector('.a-hero a[href="mailto:${EMAIL}"]') && !!document.querySelector('.a-hero a[href="${LINKEDIN}"]')`), true);
   await browser.grantClipboard(base);
+  await page.eval(`navigator.clipboard.writeText('')`);
+  assert.equal(await page.eval(`!!document.querySelector('#contact [data-copy] svg')`), true, 'footer button has the mail icon like the top one');
   await page.click('#contact [data-copy]');
   await page.eval(`new Promise(r => setTimeout(r, 200))`);
   assert.equal((await texts('#contact [role="status"]'))[0], 'Email copied');
+  assert.equal(await page.eval(`document.querySelector('#contact [data-copy]').textContent.trim()`), 'Email copied', 'footer button shows the result on itself');
   assert.equal(await page.eval('navigator.clipboard.readText()'), EMAIL);
 });
 

@@ -21,6 +21,7 @@ body{margin:0}
 .a-top-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand copy" "nav nav";align-items:center;column-gap:16px}
 .a-top a{text-decoration:none}
 .a-brand{grid-area:brand;font-weight:800;font-stretch:110%;font-size:16px;padding:8px 0;white-space:nowrap}
+.a-brand .role{display:block;margin-top:-2px;font-size:12px;font-weight:600;font-stretch:100%;color:var(--muted)}
 .a-topcopy{grid-area:copy}
 .a-top nav{grid-area:nav;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
 .a-top nav::-webkit-scrollbar{display:none}
@@ -180,3 +181,5 @@ body{margin:0}
 .a-panel[hidden]{display:none}
 @media (min-width:760px){.a-email{font-size:32px}}
 .a-foot .lead{font-size:16px;color:var(--ink);margin:0}
+
+@media (min-width:1040px){.a-brand .role{display:inline;margin:0 0 0 12px;padding-left:12px;border-left:1px solid var(--rule);font-size:15px}}

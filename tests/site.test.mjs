@@ -27,10 +27,10 @@ const stationsWith = (sel) => page.eval(`[...document.querySelectorAll('.a-st')]
 test('AC1 Home shows every section with the approved content', async () => {
   await page.goto(`${base}/index.html`);
   assert.equal((await texts('h1'))[0], 'Yatin Bodke');
-  assert.equal((await texts('.a-lede'))[0], 'AI-native lead product manager, with 17 years across product management and business analysis. AI does the work, independent checkers verify it, and I make every product decision.');
-  assert.deepEqual(await texts('.a-lede .a-hl'), ['I make every product decision']);
+  assert.equal((await texts('.a-lede'))[0], 'AI-native product manager, with 17 years across product management and business analysis. I build with AI through my own Product Builder Workflow: ideas become tested products faster, checked independently at the key stages, with every product decision still mine.');
+  assert.deepEqual(await texts('.a-lede .a-hl'), ['every product decision still mine']);
   assert.equal(await page.eval(`getComputedStyle(document.querySelector('.a-lede .a-hl')).textDecorationColor`), 'rgb(21, 89, 199)');
-  assert.equal(await page.eval('document.title'), 'Yatin Bodke · AI-native lead product manager');
+  assert.equal(await page.eval('document.title'), 'Yatin Bodke · AI-native product manager');
   assert.equal((await texts('#workflow h2'))[0], "Yatin's Product Builder Workflow");
   assert.deepEqual(await texts('.a-facts li'), ['10 stages', '9 skills (playbooks)', '4 independent checkers I designed', '1 rulebook for the AI']);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('.a-st')].map(li => li.dataset.name)`),

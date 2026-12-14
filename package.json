@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Yatin Bodke's portfolio: a static site for GitHub Pages. No dependencies.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -3,7 +3,19 @@
 This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number, city or employer names.
 
 ## Status
-Stage: **design**. Option **A · The Line** chosen 14 Dec 2026. Storyboard built: `docs/design/portfolio-storyboard.html`, waiting for Yatin's approval by screen number. Then: `/build-step` (static site) → `tester` → `end-user` → publish (only with Yatin's OK).
+Stage: **build**. Step 1 (the whole static site) **Verified** 14 Dec 2026: tester Ready with known issues (report in docs/test-reports/), accepted by Yatin. Then: `end-user` (fresh eyes) → `/audit-code` launch check → publish on GitHub Pages (only with Yatin's OK).
+
+## Commands and structure
+- `npm start`: local preview at http://localhost:4173 · `npm test`: 11 acceptance tests in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies.
+- Pages: `index.html`, `experience.html`, `404.html`. Shared: `assets/site.css`, `assets/site.js`, `assets/favicon.svg`, `assets/fonts/` (Archivo, self-hosted, OFL). Edit the HTML directly; it is the source.
+- Contact: email yatin.bodke@gmail.com (approved for the site by Yatin, 14 Dec 2026) and LinkedIn https://www.linkedin.com/in/yatinbodke/ on every page: under the intro, and in the footer with a Copy email button. No phone.
+- Step 1 tasks and acceptance criteria: `docs/tasks/step-1.md`.
+
+## Known limits
+- The not-found page loads its styles by relative path: fine for missing pages one level deep (`/portfolio/xyz`), unstyled for deeper ones. Revisit if deep links matter.
+- No social preview image (`og:image` needs the final web address). Add it at publish time.
+- Email is shown as plain text, so it may get some spam. Chosen on purpose: recruiters must find it in one look.
+- The LinkedIn address was not opened by a test (LinkedIn blocks automated visits); it is checked to match the CV exactly.
 
 ## What the site is for
 Show how Yatin thinks and works, for senior product and product-leadership roles. Positioning: AI-native product manager, on top of 17 years of product work. It is not a copy of the CV.
@@ -30,7 +42,7 @@ Structure (Yatin decided 14 Dec 2026; replaces the 13 Dec list):
 ## Session handoff (14 Dec 2026)
 - **Done:** round 2 options; Yatin chose A and asked for changes, all applied in the storyboard: intro "Product manager, with 17 years across product management and business analysis…"; "Yatin's Product Builder Workflow" as the big heading with "my own AI toolkit, built on Claude Code" and a facts row; Sub-agent labels; plain stage descriptions; Service changes removed; "How I think" replaced by "How I build products" (7 steps: agree the why with leaders, prove the problem, start small, write it down, one agreed way to decide, let the data choose, check against reality).
 - **Checked:** headless Chrome at 390 and 1280 px with real fonts: layout, no sideways scroll, no private details. Fixed: deck styles leaking into the phone frames, 404 padding, no-JS layout. Contrast estimated; no screen-reader test.
-- **Wording rules:** "sub-agents I designed" (built with Claude), never "I wrote them". Every "For example" line and Experience "call" is drawn from the CV but worded by Claude: Yatin to approve.
+- **Wording rules:** "sub-agents I designed" (built with Claude), never "I wrote them". Facts row says "4 independent checkers I designed" (Yatin, 14 Dec 2026): the 5th agent, Explore, is a search helper based on Claude Code's built-in one, so it is not claimed or shown. Every "For example" line and Experience "call" is drawn from the CV but worded by Claude: Yatin to approve.
 - **Update 14 Dec 2026 (Experience):** years now lead every role; added the 2020 consulting role (Manager, data platforms); "Earlier" became its own shaded block "2010–2015 · Where it started" listing Senior BA 2013–15, BA capital markets 2011–13 (75% / 50% / 30%), Software Programmer 2010–11, so readers see the career starts in 2010. Storyboard now shows desktop pages full length at true 1280 px (scaled to fit); full-page images in `docs/design/shots/desktop-home.png` and `desktop-experience.png`.
 - **Open, for Yatin:** approve the storyboard (by screen number); approve the "How I build products" headers and text; keep the "loop back" line or not; keep or drop the expense-tracker side note on Home.
 - **Next:** on approval, `/check-plan` is skipped (no plan-app for this site, decided 13 Dec) → `/build-step` step 1: static site on GitHub Pages from the storyboard.

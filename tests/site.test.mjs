@@ -1,0 +1,180 @@
+// Step 1 acceptance tests (see docs/tasks/step-1.md). Run: npm test
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { startServer } from '../scripts/serve.mjs';
+import { launch } from './helpers/browser.mjs';
+
+const PAGES = ['index.html', 'experience.html', '404.html'];
+const EMAIL = 'yatin.bodke@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+
+let server, browser, page, base;
+before(async () => {
+  server = await startServer(0);
+  base = `http://127.0.0.1:${server.address().port}`;
+  browser = await launch();
+  page = await browser.newPage();
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+const texts = (sel) => page.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e => e.textContent.replace(/\\s+/g, ' ').trim())`);
+const stationsWith = (sel) => page.eval(`[...document.querySelectorAll('.a-st')].filter(li => li.matches(${JSON.stringify(sel)})).map(li => li.dataset.name)`);
+
+test('AC1 Home shows every section with the approved content', async () => {
+  await page.goto(`${base}/index.html`);
+  assert.equal((await texts('h1'))[0], 'Yatin Bodke');
+  assert.match((await texts('.a-lede'))[0], /^Product manager, with 17 years across product management and business analysis\./);
+  assert.equal((await texts('#workflow h2'))[0], "Yatin's Product Builder Workflow");
+  assert.deepEqual(await texts('.a-facts li'), ['10 stages', '9 skills (playbooks)', '4 independent checkers I designed', '1 rulebook for the AI']);
+  assert.deepEqual(await page.eval(`[...document.querySelectorAll('.a-st')].map(li => li.dataset.name)`),
+    ['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story']);
+  assert.deepEqual(await stationsWith(':has(.a-pill)'), ['Check', 'Review', 'Test', 'Fresh eyes']);
+  assert.deepEqual(await stationsWith('.gate'), ['Think', 'Plan', 'Design', 'Test', 'Audit']);
+  assert.match((await texts('.a-return'))[0], /^The loop back\./);
+  assert.equal((await texts('#approach h2'))[0], 'How I build products');
+  assert.deepEqual(await texts('#approach .a-plate'), ['Agree the why with the people who fund it', 'Prove the problem before building',
+    'Start small, then grow', 'Write it down so everyone builds the same thing', 'One agreed way to decide what comes next',
+    'Let the data choose the next change', 'Check against reality, not assurances']);
+  assert.deepEqual(await texts('.a-nums strong'), ['17 years', '3M+', '50–60% to ~10–15%', '~98%', '15–20%', '~80%']);
+  assert.equal(await page.eval(`document.querySelector('.a-door').getAttribute('href')`), 'experience.html');
+  assert.match((await texts('.a-demo'))[0], /^A side note\..*no real users/);
+  assert.equal((await texts('#contact h2'))[0], 'Contact');
+});
+
+test('AC2 A tapped station shows its description; one at a time; keyboard works', async () => {
+  await page.goto(`${base}/index.html`);
+  const state = () => page.eval(`({ pressed: [...document.querySelectorAll('.a-st button[aria-pressed="true"]')].map(b => b.closest('li').dataset.name),
+    title: document.querySelector('#station-panel h3')?.textContent, body: document.querySelector('#station-panel')?.textContent })`);
+  let s = await state();
+  assert.deepEqual(s.pressed, ['Think']);
+  assert.equal(s.title, 'Think');
+  await page.click('.a-st[data-name="Test"] button');
+  s = await state();
+  assert.deepEqual(s.pressed, ['Test']);
+  assert.equal(s.title, 'Test');
+  assert.match(s.body, /A separate tester checks the step/);
+  assert.match(s.body, /Checked by a sub-agent I designed: the tester\./);
+  assert.match(s.body, /I accept each step\./);
+  await page.eval(`document.querySelector('.a-st[data-name="Plan"] button').focus()`);
+  await page.press('Enter');
+  s = await state();
+  assert.deepEqual(s.pressed, ['Plan']);
+  assert.match(s.body, /Make the product decisions/);
+});
+
+test('AC3 With JavaScript off, every station description is visible', async () => {
+  await page.goto(`${base}/index.html`, { js: false });
+  const shown = await page.eval(`[...document.querySelectorAll('.a-st .a-desc')].filter(d => d.offsetHeight > 0).length`);
+  assert.equal(shown, 10);
+  assert.equal(await page.eval(`!!document.querySelector('#station-panel:not([hidden])')`), false);
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.eval(`[...document.querySelectorAll('.a-st .a-desc')].filter(d => d.offsetHeight > 0).length`), 0);
+});
+
+test('AC4 Experience lists roles newest first, with the 2010–2015 block', async () => {
+  await page.goto(`${base}/experience.html`);
+  assert.deepEqual(await texts('.a-role > .a-role-meta .a-yrs'), ['2020–now', '2020', '2019–2020', '2018–2019', '2015–2018', '2010–2015']);
+  assert.deepEqual(await texts('.a-early .yr'), ['2013–2015', '2011–2013', '2010–2011']);
+  assert.deepEqual(await texts('.a-early h3'), ['Senior Business Analyst', 'Business Analyst and onsite project coordinator', 'Software Programmer']);
+});
+
+test('AC5 Email and LinkedIn are easy to find on every page; Copy email works', async () => {
+  for (const p of PAGES) {
+    await page.goto(`${base}/${p}`);
+    const c = await page.eval(`(() => {
+      const mail = [...document.querySelectorAll('a[href="mailto:${EMAIL}"]')].filter(a => a.offsetHeight > 0);
+      const navContact = [...document.querySelectorAll('header nav a')].find(a => a.textContent.trim() === 'Contact');
+      const target = navContact && document.querySelector(navContact.getAttribute('href'));
+      return { mailText: mail.map(a => a.textContent.trim()), linkedin: document.querySelectorAll('a[href="${LINKEDIN}"]').length,
+        navTargetHasEmail: !!target && target.contains(mail.at(-1)) };
+    })()`);
+    assert.ok(c.mailText.includes(EMAIL), `${p}: visible email address`);
+    assert.ok(c.linkedin >= 1, `${p}: LinkedIn link`);
+    assert.equal(c.navTargetHasEmail, true, `${p}: nav Contact leads to the email`);
+  }
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.eval(`!!document.querySelector('.a-hero a[href="mailto:${EMAIL}"]') && !!document.querySelector('.a-hero a[href="${LINKEDIN}"]')`), true);
+  await browser.grantClipboard(base);
+  await page.click('#contact [data-copy]');
+  await page.eval(`new Promise(r => setTimeout(r, 200))`);
+  assert.equal((await texts('#contact [role="status"]'))[0], 'Email copied');
+  assert.equal(await page.eval('navigator.clipboard.readText()'), EMAIL);
+});
+
+test('AC6 Every internal link and anchor works; outside links are only LinkedIn and email', () => {
+  for (const p of PAGES) {
+    const html = read(p);
+    const ids = (f) => new Set([...read(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, attr] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      if (/^https?:/.test(attr)) { assert.equal(attr, LINKEDIN, `${p}: unexpected outside link ${attr}`); continue; }
+      if (attr.startsWith('mailto:')) { assert.equal(attr, `mailto:${EMAIL}`, `${p}: mailto`); continue; }
+      const [file, hash] = attr.split('#');
+      const target = file || p;
+      assert.ok(existsSync(new URL(`../${target}`, import.meta.url)), `${p}: missing file ${attr}`);
+      if (hash) assert.ok(ids(target).has(hash), `${p}: missing anchor ${attr}`);
+    }
+  }
+});
+
+test('AC7 No requests to other sites and no console errors', async () => {
+  for (const p of PAGES) {
+    await page.goto(`${base}/${p}`);
+    const outside = page.requests().filter((u) => !u.startsWith(base) && !u.startsWith('data:'));
+    assert.deepEqual(outside, [], `${p}: outside requests`);
+    assert.deepEqual(page.errors(), [], `${p}: console errors`);
+  }
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.eval(`document.fonts.check('800 20px Archivo')`), true);
+  assert.ok(page.requests().some((u) => u.endsWith('/assets/fonts/archivo.woff2')));
+});
+
+test('AC8 No sideways scrolling from 320 to 1280 px; line turns at 760 px', async () => {
+  for (const p of PAGES) for (const width of [320, 360, 390, 768, 1024, 1280]) {
+    await page.goto(`${base}/${p}`, { width });
+    const over = await page.eval('document.documentElement.scrollWidth - document.documentElement.clientWidth');
+    assert.equal(over, 0, `${p} at ${width}px`);
+  }
+  await page.goto(`${base}/index.html`, { width: 759 });
+  assert.equal(await page.eval(`getComputedStyle(document.querySelector('.a-line')).display`), 'block');
+  await page.goto(`${base}/index.html`, { width: 760 });
+  assert.equal(await page.eval(`getComputedStyle(document.querySelector('.a-line')).display`), 'grid');
+});
+
+test('AC9 A missing page shows the not-found page with a way home', async () => {
+  const url = `${base}/no-such-page`;
+  await page.goto(url);
+  assert.equal(page.status(url), 404);
+  assert.match((await texts('h1'))[0], /Not on this line/);
+  await page.click('main a.a-door');
+  await page.waitFor('Page.loadEventFired').catch(() => {});
+  assert.equal(await page.eval('location.pathname'), '/index.html');
+});
+
+test('AC10 No phone number, city or employer names anywhere on the site', () => {
+  // Private terms are stored only as hashes, so this public repo never contains them.
+  const banned = new Set(''.split(','));
+  const h = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+  for (const f of [...PAGES, 'assets/site.js', 'assets/site.css']) {
+    const words = read(f).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const grams = [...words, ...words.slice(1).map((w, i) => `${words[i]} ${w}`)];
+    assert.deepEqual(grams.filter((g) => banned.has(h(g))).map(h), [], `${f}: private term found`);
+    assert.doesNotMatch(read(f), /(\+91[\s-]?)?\b[6-9]\d{9}\b/, `${f}: phone number`);
+  }
+});
+
+test('AC11 Accessibility basics on every page', async () => {
+  for (const p of PAGES) {
+    await page.goto(`${base}/${p}`);
+    const a = await page.eval(`({ lang: document.documentElement.lang, h1: document.querySelectorAll('h1').length,
+      skip: document.querySelector('a.skip')?.getAttribute('href'), main: !!document.querySelector('main#main'),
+      unnamed: [...document.querySelectorAll('button, a')].filter(e => !e.textContent.trim() && !e.getAttribute('aria-label')).length })`);
+    assert.deepEqual(a, { lang: 'en', h1: 1, skip: '#main', main: true, unnamed: 0 }, p);
+    await page.press('Tab');
+    const focus = await page.eval(`({ cls: document.activeElement.className, outline: getComputedStyle(document.activeElement).outlineStyle })`);
+    assert.equal(focus.cls, 'skip', `${p}: skip link is first`);
+    assert.notEqual(focus.outline, 'none', `${p}: focus is visible`);
+  }
+});

@@ -9,6 +9,7 @@ Restated: Home and Experience become one page in this order: Intro → Results �
 - **AC13** A menu stays at the top of the screen while scrolling, with links "Work with AI", "How I build", "Experience", "Contact" that jump to those sections. The link for the section on screen is marked as current. A section's heading is not hidden under the menu after a jump.
 - **AC14** The top menu has a "Copy email" button, visible as soon as the page opens; it copies the address and says "Email copied".
 - **AC15** The old address `experience.html` takes the reader to the Experience section of the home page.
+- **AC16** (added 14 Dec 2026, Yatin) Every page's footer says, in readable text (heading at least 22px, body at least 16px), "Built with Yatin's Product Builder Workflow", with a link to the workflow. The 2010–2015 block looks like the other roles (no shading, same year size).
 
 ## Decisions
 - The expense-tracker side note moves to the end of "How I work with AI": it is evidence for the toolkit, and the Experience door it followed is gone.
@@ -22,3 +23,4 @@ Restated: Home and Experience become one page in this order: Intro → Results �
 - [x] T05 `experience.html` (forwarding page to `index.html#experience`)
 - [x] T06 `404.html` (same top menu)
 - [x] T07 `README.md`, `CLAUDE.md`, `docs/learning.md`
+- [x] T08 `assets/site.css`, `index.html`, `404.html`, `tests/site.test.mjs` (AC16: built-with footer; 2010–2015 styled like other roles)

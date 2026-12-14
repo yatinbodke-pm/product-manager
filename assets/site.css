@@ -66,11 +66,11 @@ body{margin:0}
 .a-return{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--muted);border-radius:10px;font-size:15px}
 .a-return .ic{font-size:28px;flex:none}
 .a-plate{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:18px;font-stretch:108%;margin:0 0 8px;line-height:1.25}
-.a-proof{padding:48px 0 0}
-.a-nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:16px}
-.a-nums div{border-top:6px solid var(--ink);padding-top:8px}
-.a-nums strong{text-wrap:balance;display:block;font-size:34px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.a-nums span{font-size:14px;color:var(--muted);display:block;margin-top:6px}
+.a-proof{padding:40px 0 0}
+.a-nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.a-nums div{border-top:4px solid var(--ink);padding-top:8px}
+.a-nums strong{text-wrap:balance;display:block;font-size:28px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.a-nums span{font-size:13px;line-height:1.4;color:var(--muted);display:block;margin-top:4px}
 .a-door{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0;padding:24px 20px;background:var(--ink);color:#fff!important;text-decoration:none!important;border-radius:12px}
 .a-door strong{display:block;font-size:30px;font-weight:800;font-stretch:112%;line-height:1}
 .a-door span{display:block;margin-top:8px;font-size:15px;opacity:.85}
@@ -121,8 +121,9 @@ body{margin:0}
   .a-q{font-size:13px}
   .a-panel{margin:16px 0 0;display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;align-items:start;padding:20px 24px}
   .a-panel h3{font-size:24px}
-  .a-nums{grid-template-columns:repeat(3,1fr);gap:32px}
-  .a-nums strong{font-size:52px}
+  .a-nums{grid-template-columns:repeat(3,1fr);gap:24px 32px}
+  .a-nums strong{font-size:40px}
+  .a-nums span{font-size:14px}
   .a-door{padding:40px;margin-top:64px}
   .a-door strong{font-size:clamp(40px,4.4vw,56px)}
   .a-foot{padding:40px}
@@ -132,10 +133,7 @@ body{margin:0}
 }
 
 .a .a-yrs{font-size:40px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;margin:0 0 8px;letter-spacing:-.01em}
-.a-early{background:#F3F5F8;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;padding-bottom:16px}
-.a-early .a-yrs{font-size:56px}
 .a-early-lede{font-size:16px;margin:8px 0 4px;max-width:60ch}
-.a-early .a-stops li::after{background:#F3F5F8}
 .a-stops .yr{font-weight:800;font-stretch:85%;font-size:20px;margin:0;font-variant-numeric:tabular-nums}
 .a-stops .sec{color:var(--muted);font-size:14px;margin:0 0 4px}
 .a-how{padding:48px 0 0}
@@ -157,9 +155,7 @@ body{margin:0}
   .a-how{padding-top:72px}
   .a-404 h1{font-size:clamp(72px,9.4vw,120px)}
   .a-foot-in{max-width:1120px}
-  .a-early{margin-left:-40px;margin-right:-40px;padding:28px 40px 24px}
   .a .a-yrs{font-size:56px}
-  .a-early .a-yrs{font-size:88px}
 }
 
 /* ---- contact ---- */
@@ -173,7 +169,12 @@ body{margin:0}
 .a-copy-sm{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:6px 14px;min-height:40px;white-space:nowrap}
 .a-status{font-size:15px;color:var(--green);font-weight:700;min-height:1.5em}
 .a-foot .a-li{font-weight:700;font-size:18px;padding:8px 0}
-.a-foot .note{font-size:13px;color:var(--muted);margin:16px 0 0}
+.a-made{max-width:46ch;margin-top:32px}
+.a-made::before{content:"";display:block;width:96px;height:6px;border-radius:3px;margin-bottom:14px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--green) 33.3% 66.6%,var(--orange) 66.6%)}
+.a-foot .a-made-h{font-size:22px;line-height:1.15;font-weight:800;font-stretch:108%;color:var(--ink);margin:0;text-wrap:balance}
+.a-foot .a-made p:not(.a-made-h){font-size:16px;color:var(--ink);margin:8px 0 0;text-wrap:pretty}
+.a-made a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;padding:6px 0}
+@media (min-width:760px){.a-made{margin-top:0}.a-foot .a-made-h{font-size:28px}}
 .a-desc{display:block}
 .js .a-desc{display:none}
 .a-panel[hidden]{display:none}

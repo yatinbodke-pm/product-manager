@@ -79,6 +79,13 @@ test('AC4 Experience lists roles newest first, with the 2010–2015 block', asyn
   assert.deepEqual(await texts('.a-role > .a-role-meta .a-yrs'), ['2020–now', '2020', '2019–2020', '2018–2019', '2015–2018', '2010–2015']);
   assert.deepEqual(await texts('.a-early .yr'), ['2013–2015', '2011–2013', '2010–2011']);
   assert.deepEqual(await texts('.a-early .a-stops h4'), ['Senior Business Analyst', 'Business Analyst and onsite project coordinator', 'Software Programmer']);
+  for (const width of [390, 1280]) {
+    await page.goto(`${base}/index.html?w=${width}`, { width });
+    const look = await page.eval(`[document.querySelector('.a-role'), document.querySelector('.a-early')].map(r => {
+      const c = getComputedStyle(r), y = getComputedStyle(r.querySelector('.a-yrs'));
+      return [c.backgroundColor, c.marginLeft, c.paddingLeft, y.fontSize]; })`);
+    assert.deepEqual(look[1], look[0], `${width}px: 2010–2015 looks like the other roles`);
+  }
 });
 
 test('AC5 Email and LinkedIn are easy to find on every page; Copy email works', async () => {
@@ -230,5 +237,19 @@ test('AC15 The old Experience address lands on the Experience section', async ()
     const gap = await page.eval(`document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r(
       document.querySelector('#experience h2').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom))))`);
     assert.ok(gap >= 0 && gap <= 80, `${width}px: Experience heading lands just under the menu (gap ${gap})`);
+  }
+});
+
+test("AC16 Every page says, in readable text, that the site is built with Yatin's Product Builder Workflow", async () => {
+  for (const [p, link] of [['index.html', '#workflow'], ['404.html', 'index.html#workflow']]) {
+    await page.goto(`${base}/${p}`);
+    const made = await page.eval(`(() => { const m = document.querySelector('footer .a-made'); if (!m) return null;
+      const h = m.querySelector('.a-made-h');
+      return { title: h.textContent.trim(), size: parseFloat(getComputedStyle(h).fontSize), body: parseFloat(getComputedStyle(m.querySelector('p:not(.a-made-h)')).fontSize),
+        link: m.querySelector('a')?.getAttribute('href') }; })()`);
+    assert.ok(made, `${p}: built-with block`);
+    assert.equal(made.title, "Built with Yatin's Product Builder Workflow", p);
+    assert.ok(made.size >= 22 && made.body >= 16, `${p}: readable sizes (${made.size}px, ${made.body}px)`);
+    assert.equal(made.link, link, p);
   }
 });

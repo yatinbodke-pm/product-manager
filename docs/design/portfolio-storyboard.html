@@ -31,8 +31,10 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
 .state .step-h b{background:#C4500C}
 .frame{position:relative;width:390px;height:760px;overflow:auto;border-radius:28px;border:1px solid #C5CBD4;box-shadow:0 10px 30px rgba(20,24,31,.12);container-type:inline-size;background:#fff}
 .frame:focus-visible{outline:3px solid var(--d-focus);outline-offset:3px}
-.wide .step{width:100%;max-width:1280px}
-.wide .frame{width:100%;height:820px;border-radius:12px}
+.wide .step{width:100%;max-width:1280px;margin-right:0}
+.wide .arrow{display:none}
+.scaler{width:100%;overflow:hidden;border-radius:12px;border:1px solid #C5CBD4;box-shadow:0 10px 30px rgba(20,24,31,.12);background:#fff}
+.wide .frame{width:1280px;height:auto;overflow:visible;border:0;border-radius:0;box-shadow:none;transform-origin:0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -172,6 +174,13 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
 }
 
 /* ---- changes for the storyboard (Yatin, 14 Dec 2026) ---- */
+.a .a-yrs{font-size:40px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;margin:0 0 8px;letter-spacing:-.01em}
+.a-early{background:#F3F5F8;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;padding-bottom:16px}
+.a-early .a-yrs{font-size:56px}
+.a-early-lede{font-size:16px;margin:8px 0 4px;max-width:60ch}
+.a-early .a-stops li::after{background:#F3F5F8}
+.a-stops .yr{font-weight:800;font-stretch:85%;font-size:20px;margin:0;font-variant-numeric:tabular-nums}
+.a-stops .sec{color:var(--muted);font-size:14px;margin:0 0 4px}
 .a-how{padding:48px 0 0}
 .a-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:28px}
 .a-steps li{display:grid;gap:6px}
@@ -190,6 +199,10 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
   .a-steps{grid-template-columns:repeat(2,1fr);gap:40px 48px}
   .a-how{padding-top:72px}
   .a-404 h1{font-size:120px}
+  .a-foot-in{max-width:1120px}
+  .a-early{margin-left:-40px;margin-right:-40px;padding:28px 40px 24px}
+  .a-early .a-yrs{font-size:88px}
+  .a .a-yrs{font-size:56px}
 }
 </style>
 </head>
@@ -215,7 +228,8 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
   <h2>Phone (390 px)</h2>
   <div class="flow" id="flow"></div>
 
-  <h2>Desktop (1280 px)</h2>
+  <h2>Desktop (1280 px, full pages)</h2>
+  <p>Exactly what a laptop or desktop visitor sees, top to bottom. On a narrow screen it is shrunk to fit; nothing is rearranged.</p>
   <div class="flow wide" id="flow-wide"></div>
 </main>
 
@@ -331,8 +345,16 @@ const ROLES=[
   {h:'Recruitment ran on manual work',p:'Matching talent to roles took heavy manual effort.',did:'I led discovery and the redesign of an online talent-matching workflow, alongside a legacy system overhaul.',call:'Redesign the workflow, not just the screens.',res:'About 80% less manual effort.',big:'~80%'}
  ]}
 ];
-const EARLIER='Earlier: business analyst roles in software and capital markets (2011–2015), where end-of-day processing became 75% faster; software programmer (2010–2011).';
-
+ROLES.forEach(r=>r.stories.forEach(x=>{if(x.big==='½')x.big='50%';}));
+ROLES.splice(1,0,{role:'Manager',sector:'Data platforms, consulting',yrs:'2020',stories:[
+ {h:'Sales needed to show the product working',p:'Sales teams needed product demonstrations for prospective clients.',did:'I ran demonstrations and go-to-market conversations about solution fit, and integrated three new data sources into the platform.',res:'15+ client engagements supported, with better data accuracy and insight.',big:'15+'}]});
+const EARLY={yrs:'2010–2015',title:'Where it started',sub:'Business analysis and engineering',
+ lede:'My first five years: software programmer, then business analyst. I learned to turn business needs into clear, testable requirements, the habit behind how I write things down today.',
+ roles:[
+  {role:'Senior Business Analyst',sector:'Software product services',yrs:'2013–2015',did:'Worked with product owners, UX, engineering and QA to turn user and business needs into workflows, user stories and testable acceptance criteria.',res:'Kept releases on schedule.'},
+  {role:'Business Analyst and onsite project coordinator',sector:'Capital markets',yrs:'2011–2013',did:'Business analysis and onsite coordination for a high-volume capital markets product.',res:'End-of-day and start-of-day processing 75% faster, reporting 50% faster, deal submission improved by 30%.',big:'75%'},
+  {role:'Software Programmer',sector:'IT services, two companies',yrs:'2010–2011',did:'Front-end and back-end development and debugging.',res:''}
+ ]};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ic=id=>`<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
@@ -355,7 +377,9 @@ function mountHome(frame,opt){
 }
 function mountExp(frame){
   frame.append($('#t-exp').content.cloneNode(true));
-  $('.a-roles',frame).innerHTML=ROLES.map(r=>`<section class="a-role"><div class="a-role-meta"><h2>${r.role}</h2><p class="meta">${r.sector} · ${r.yrs}</p></div><ol class="a-stops">${r.stories.map(s=>`<li><h3>${s.h}</h3><p>${s.p} ${s.did}</p><p class="res">${s.big?`<strong>${s.big}</strong> · `:''}${s.res}</p></li>`).join('')}</ol></section>`).join('')+`<p class="a-demo">${EARLIER}</p>`;
+  const stop=s=>`<li><h3>${s.h}</h3><p>${s.p} ${s.did}</p><p class="res">${s.big?`<strong>${s.big}</strong> · `:''}${s.res}</p></li>`;
+  $('.a-roles',frame).innerHTML=ROLES.map(r=>`<section class="a-role"><div class="a-role-meta"><p class="a-yrs">${r.yrs}</p><h2>${r.role}</h2><p class="meta">${r.sector}</p></div><ol class="a-stops">${r.stories.map(stop).join('')}</ol></section>`).join('')
+   +`<section class="a-role a-early" data-sec="early"><div class="a-role-meta"><p class="a-yrs">${EARLY.yrs}</p><h2>${EARLY.title}</h2><p class="meta">${EARLY.sub}</p></div><div><p class="a-early-lede">${EARLY.lede}</p><ol class="a-stops">${EARLY.roles.map(r=>`<li><p class="yr">${r.yrs}</p><h3>${r.role}</h3><p class="sec">${r.sector}</p><p>${r.did}</p>${r.res?`<p class="res">${r.big?`<strong>${r.big}</strong> · `:''}${r.res}</p>`:''}</li>`).join('')}</ol></div></section>`;
 }
 function mount404(frame){frame.append($('#t-404').content.cloneNode(true));}
 
@@ -366,13 +390,13 @@ const PHONE=[
  {n:3,t:'Home · How I build products',p:'Your approach in 7 plain steps, each with a real example from your work.',m:f=>mountHome(f,{}),at:'how'},
  {n:4,t:'Home · results, Experience, contact',p:'Six real numbers, the door to Experience, one honest note on the demo, and contact.',m:f=>mountHome(f,{}),at:'proof'},
  {n:5,t:'Experience · top',p:'Its own page: roles by title and sector; each story is problem, what you did, result.',m:f=>mountExp(f),at:null},
- {n:6,t:'Experience · end',p:'Earlier roles in one line, then a way back to how you work, and contact.',m:f=>mountExp(f),at:'back'},
+ {n:6,t:'Experience · where it started',p:'2010–2015 in its own block, years shown large, so no one thinks your career starts in 2015.',m:f=>mountExp(f),at:'early'},
  {n:'S1',t:'State · page not found',p:'A wrong or old link. Says what happened and gives one clear way home.',m:f=>mount404(f),at:null,state:true},
  {n:'S2',t:'State · JavaScript off',p:'Tapping can\u2019t work, so every station shows its description openly. Nothing is hidden.',m:f=>mountHome(f,{nojs:true}),at:'line',state:true}
 ];
 const WIDE=[
- {n:1,t:'Desktop · Home',p:'Same content; the line runs across the page and the tapped station opens below it.',m:f=>mountHome(f,{station:6}),at:null},
- {n:5,t:'Desktop · Experience',p:'Role details stay pinned on the left while the stories scroll on the right.',m:f=>mountExp(f),at:null}
+ {n:'D1',t:'Desktop · Home, full page',p:'The whole home page at 1280 px wide, shown shrunk to fit your screen. The Test station is tapped.',m:f=>mountHome(f,{station:6}),at:null},
+ {n:'D2',t:'Desktop · Experience, full page',p:'The whole Experience page at 1280 px. Years lead every role; 2010–2015 has its own block at the end.',m:f=>mountExp(f),at:null}
 ];
 function build(list,host){
   list.forEach((s,i)=>{
@@ -380,13 +404,16 @@ function build(list,host){
     const st=document.createElement('section');st.className='step'+(s.state?' state':'');
     st.innerHTML=`<div class="step-h"><b>${s.n}</b><h3>${s.t}</h3></div><p>${s.p}</p>`;
     const f=document.createElement('div');f.className='frame';f.tabIndex=0;f.setAttribute('role','region');f.setAttribute('aria-label',`Screen ${s.n}: ${s.t}`);
-    st.append(f);host.append(st);s.m(f);s.frame=f;
+    if(host.classList.contains('wide')){const sc=document.createElement('div');sc.className='scaler';sc.append(f);st.append(sc);}else st.append(f);
+    host.append(st);s.m(f);s.frame=f;
     $$('a[href="#"]',f).forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
   });
 }
 build(PHONE,$('#flow'));build(WIDE,$('#flow-wide'));
 function scrollAll(){[...PHONE,...WIDE].forEach(s=>{if(s.at){const el=$(`[data-sec="${s.at}"]`,s.frame);s.frame.scrollTop=el.offsetTop-12;}})}
-(document.fonts?document.fonts.ready:Promise.resolve()).then(scrollAll);
+function fit(){$$('.wide .frame').forEach(f=>{const w=f.parentElement.clientWidth;const k=Math.min(1,w/1280);f.style.transform=`scale(${k})`;f.parentElement.style.height=Math.ceil(f.offsetHeight*k)+'px';})}
+fit();window.addEventListener('resize',fit);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{scrollAll();fit();});
 </script>
 </body>
 </html>

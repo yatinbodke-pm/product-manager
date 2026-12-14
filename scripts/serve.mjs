@@ -2,7 +2,7 @@
 // Run: npm start  (then open the address it prints)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -11,13 +11,18 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png',
 };
 
+const SITE = /^(index\.html|404\.html|experience\.html|robots\.txt|assets\/.+)$/;
+
 export function startServer(port = 4173) {
   const server = createServer(async (req, res) => {
     try {
       let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
       if (path.endsWith('/')) path += 'index.html';
       const file = normalize(join(ROOT, path));
-      if (!file.startsWith(ROOT)) throw new Error('outside root');
+      if (!file.startsWith(ROOT + sep)) throw new Error('outside root');
+      // Serve only the site, never docs, tests, .git or other files in this folder (matters when shared through a tunnel).
+      const rel = file.slice(ROOT.length + 1).split(sep).join('/');
+      if (!SITE.test(rel)) throw new Error('not part of the site');
       const info = await stat(file);
       if (!info.isFile()) throw new Error('not a file');
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });

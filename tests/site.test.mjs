@@ -2,7 +2,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { startServer } from '../scripts/serve.mjs';
 import { launch } from './helpers/browser.mjs';
 
@@ -163,15 +163,17 @@ test('AC9 A missing page shows the not-found page with a way home', async () => 
   assert.equal(await page.eval('location.pathname'), '/index.html');
 });
 
-test('AC10 No phone number, city or employer names anywhere on the site', () => {
-  // Private terms are stored only as hashes, so this public repo never contains them.
-  const banned = new Set(''.split(','));
-  const h = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
-  for (const f of [...PAGES, 'assets/site.js', 'assets/site.css']) {
-    const words = read(f).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    const grams = [...words, ...words.slice(1).map((w, i) => `${words[i]} ${w}`)];
-    assert.deepEqual(grams.filter((g) => banned.has(h(g))).map(h), [], `${f}: private term found`);
-    assert.doesNotMatch(read(f), /(\+91[\s-]?)?\b[6-9]\d{9}\b/, `${f}: phone number`);
+test('AC10 No phone number or private place names anywhere in the repo', () => {
+  // Private terms (one per line) live in .private-terms, which is gitignored: this public repo never contains them.
+  const file = new URL('../.private-terms', import.meta.url);
+  const terms = existsSync(file) ? read('.private-terms').toLowerCase().split('\n').map((x) => x.trim()).filter(Boolean) : [];
+  if (!terms.length) console.warn('AC10: no .private-terms file, so only the phone-number check ran');
+  const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' })
+    .split('\n').filter((f) => /\.(html|md|mjs|css|js|json|txt|svg)$/.test(f));
+  for (const f of tracked) {
+    const text = read(f);
+    assert.doesNotMatch(text, /(\+91[\s-]?)?\b[6-9]\d{9}\b/, `${f}: phone number`);
+    for (const term of terms) assert.ok(!text.toLowerCase().includes(term), `${f}: private term found`);
   }
 });
 

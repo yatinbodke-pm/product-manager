@@ -12,7 +12,7 @@ npm start
 Then open http://localhost:4173. Stop it with Ctrl+C.
 
 ## Test it
-Needs Google Chrome installed (set `CHROME_PATH` to use another Chrome or Chromium).
+Optional: a gitignored `.private-terms` file (one private word per line) makes the privacy test check them. Needs Google Chrome installed (set `CHROME_PATH` to use another Chrome or Chromium).
 
 ```bash
 npm test

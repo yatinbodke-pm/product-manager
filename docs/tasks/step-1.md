@@ -14,7 +14,7 @@ There is no plan file for this site (`/plan-app` was skipped, decided 13 Dec 202
 - **AC7** Pages make no requests to other sites when they load (the font is self-hosted) and have no console errors.
 - **AC8** No sideways scrolling at 360, 390 and 1280 px; the line turns horizontal from 760 px.
 - **AC9** A not-found page says what happened and links home.
-- **AC10** No private details: no phone number, city or employer names.
+- **AC10** No private details: no phone number or city. (Employer names allowed since 14 Dec 2026.)
 - **AC11** Basics of accessibility: `lang`, one `h1` per page, a skip link, visible focus, labelled controls.
 
 ## Tasks

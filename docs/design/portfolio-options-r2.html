@@ -75,6 +75,12 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
 .a-lede{font-size:20px;line-height:1.4;margin:0;max-width:34ch;text-wrap:pretty}
 .a-map{padding:40px 0 8px}
 .a-tag{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.a h2.a-wf{font-size:40px;line-height:.95;font-stretch:115%;margin:0 0 10px}
+.a-wf-sub{font-size:18px;font-weight:600;margin:0 0 8px}
+.a-facts{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.a-facts li{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.a-facts strong{font-weight:800;font-stretch:90%;font-size:16px;margin-right:2px}
+.a-pill{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;line-height:1.4;white-space:nowrap}
 .a-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
 .a-legend span{display:inline-flex;align-items:center;gap:6px}
 .a-legend i{display:inline-block;width:22px;height:6px;border-radius:3px}
@@ -107,7 +113,9 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
 .a-notice ul{list-style:none;margin:0;padding:0 16px 8px}
 .a-notice li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .a-notice li:last-child{border-bottom:0}
-.a-notice b{display:block;font-size:16px}
+.a-notice b{display:block;font-size:16px;margin-bottom:2px}
+.a-notice .why{display:block;color:var(--muted);margin-top:4px}
+.a-notice .why strong{color:var(--ink)}
 .a-notice h3{margin:4px 16px 0;padding-top:12px;border-top:2px solid var(--ink);font-size:17px}
 .a-think{padding:48px 0 0}
 .a-pr{margin:20px 0 0}
@@ -154,6 +162,9 @@ body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-sy
   .a-name{font-size:150px;margin:0}
   .a-lede{font-size:24px}
   .a-map{padding-top:64px}
+  .a h2.a-wf{font-size:72px}
+  .a-wf-sub{font-size:22px}
+  .a-nm{flex-wrap:wrap}
   .a-line{display:grid;grid-template-columns:repeat(10,1fr);margin-top:16px}
   .a-st::before{left:0;right:0;top:23px;bottom:auto;width:auto;height:6px}
   .a-st:first-child::before{left:50%;top:23px}
@@ -531,17 +542,20 @@ HOW I THINK  [plate] at work / with AI
         <div class="a-in">
           <section class="a-hero">
             <h1 class="a-name">Yatin<br>Bodke</h1>
-            <p class="a-lede">Product leader for 17 years. Now I build with AI: it does the work, independent checkers verify it, and I make every call.</p>
+            <p class="a-lede">Product manager, with 17 years across product management and business analysis. Now I build with AI: it does the work, independent checkers verify it, and I make every call.</p>
           </section>
           <section class="a-map" aria-labelledby="a-map-h">
-            <h2 id="a-map-h">How I work with AI</h2>
-            <p class="a-tag"><b>Yatin's Product Builder Workflow.</b> From idea to tested product, with a human deciding at every gate. Built on Claude Code. Tap a station.</p>
+            <h2 id="a-map-h" class="a-wf">Yatin's Product Builder Workflow</h2>
+            <p class="a-wf-sub">How I work with AI: my own AI toolkit, built on Claude Code.</p>
+            <p class="a-tag">From idea to tested product, with a human deciding at every gate. Tap a station to see what happens there.</p>
+            <ul class="a-facts" aria-label="What is in the toolkit"><li><strong>10</strong> stages</li><li><strong>9</strong> skills (playbooks)</li><li><strong>5</strong> sub-agents I designed</li><li><strong>1</strong> rulebook for the AI</li></ul>
             <div class="a-legend">
               <span><i style="background:var(--blue)"></i>Decide</span>
               <span><i style="background:var(--green)"></i>Make</span>
               <span><i style="background:var(--orange)"></i>Show</span>
               <span><b class="ix"></b>I decide here</span>
               <span><svg class="ic"><use href="#i-shield"/></svg>Checked independently</span>
+              <span><b class="a-pill">Sub-agent</b>An independent AI checker I designed</span>
             </div>
             <ol class="a-line" id="a-line"></ol>
             <div class="a-panel" id="a-panel" aria-live="polite"></div>
@@ -550,14 +564,14 @@ HOW I THINK  [plate] at work / with AI
           <div class="a-two">
             <section class="a-notice" aria-labelledby="a-chg-h">
               <h2 id="a-chg-h">Service changes</h2>
-              <p>How the workflow has changed, and what caused each change.</p>
+              <p>After every project I hold a short retro and change one thing at a time. Each change below says what changed, in plain words, and why.</p>
               <ul id="a-changes"></ul>
               <h3>Planned works</h3>
               <ul id="a-queue"></ul>
             </section>
             <section class="a-think" aria-labelledby="a-think-h">
               <h2 id="a-think-h">How I think</h2>
-              <p class="a-tag">The rules the line runs on. I kept them for 17 years before AI; the toolkit writes them down.</p>
+              <p class="a-tag">The rules the line runs on. I kept them long before AI; the toolkit writes them down.</p>
               <div class="a-prs" id="a-prs"></div>
             </section>
           </div>
@@ -576,7 +590,7 @@ HOW I THINK  [plate] at work / with AI
       <div class="site a">
         <header class="a-top"><a href="#a-home">Yatin Bodke</a><nav aria-label="Main"><a href="#a-home">How I work</a><a href="#a-contact">Contact</a></nav></header>
         <div class="a-in">
-          <section class="a-xh"><h1>Experience</h1><p>17 years, from engineering to product leadership. Each stop is a problem I was handed, what I did, and what changed. Employers are shown by sector.</p></section>
+          <section class="a-xh"><h1>Experience</h1><p>17 years across product management and business analysis. Each stop is a problem I was handed, what I did, and what changed. Employers are shown by sector.</p></section>
           <div id="a-roles"></div>
         </div>
       </div>
@@ -611,7 +625,7 @@ HOW I THINK  [plate] at work / with AI
       <div class="site b">
         <nav class="b-nav" aria-label="Main"><a href="#b-exp">Experience</a><a href="#b-contact">Contact</a></nav>
         <div class="b-in">
-          <header class="b-mast"><h1>Yatin Bodke</h1><p class="b-date">AI-native product leader · 17 years in product · Healthcare, payments, public services</p></header>
+          <header class="b-mast"><h1>Yatin Bodke</h1><p class="b-date">Product manager · 17 years in product and business analysis · Healthcare, payments, public services</p></header>
           <section class="b-hero" aria-labelledby="b-q">
             <h2 id="b-q">Half of all applicants gave up before they finished. Where would you start?</h2>
             <div>
@@ -704,7 +718,7 @@ Results table   |  Past experiments ▸</pre>
             <div>
               <section class="c-hero">
                 <h1>Yatin Bodke</h1>
-                <p class="c-lede">Product leader for 17 years. I build with AI, and I run the way I work like an experiment: <mark>every project tests it, every lesson changes it.</mark></p>
+                <p class="c-lede">Product manager, with 17 years across product management and business analysis. I build with AI, and I run the way I work like an experiment: <mark>every project tests it, every lesson changes it.</mark></p>
               </section>
               <div class="c-ver">
                 <div class="c-ver-h"><label for="c-range">How I work, version</label><output id="c-out" for="c-range">6</output></div>
@@ -790,26 +804,26 @@ Results table   |  Past experiments ▸</pre>
 <script>
 /* ---------- Content (one source for all options; facts from the CV and evidence file) ---------- */
 const STAGES=[
- {n:'Think',q:'What should we build, and why?',g:'decide',gate:'I decide: build it or drop it',out:'A sharp problem, a business case, sometimes a throwaway prototype.'},
- {n:'Plan',q:'How will we build it?',g:'decide',gate:'I approve the plan',out:'Product rules with exact acceptance criteria, and small testable steps.'},
- {n:'Design',q:'How will it look?',g:'decide',gate:'I pick the design',out:'Three different design options, then a storyboard of every screen.'},
- {n:'Check',q:'Are we ready to build?',g:'make',check:'A plan reviewer that reads only the documents, never the conversation.',out:'Gaps, conflicts and vague rules, ranked.'},
- {n:'Build',q:'Make one step real.',g:'make',out:'One small step at a time. The AI writes the code.'},
- {n:'Review',q:'Is the risky code right?',g:'make',check:'A read-only reviewer on high-risk steps. Every finding needs a concrete failing case.',out:'Fixes before anything moves on.'},
- {n:'Test',q:'Does it work?',g:'make',gate:'I accept each step',check:'A tester that never changes the app code, and a fresh test run.',out:'A dated test report for every step.'},
- {n:'Fresh eyes',q:'Is it easy to use?',g:'show',check:'A simulated first-time user at milestones. An AI persona, not user testing.',out:'Usability issues, ranked.'},
- {n:'Audit',q:'Is it safe to show?',g:'show',gate:'Nothing goes public without my OK',check:'A whole-codebase audit before anything is shown.',out:'Risks, shortcuts and what can be deleted.'},
- {n:'Story',q:'What did I build and learn?',g:'show',out:'A case study and a retro. The lessons feed the next version.'}
+ {n:'Think',q:'What should we build, and why?',g:'decide',gate:'I decide: build it or drop it',out:'Brainstorm the problem: who has it, how big it is, the risks, and whether it is worth building (a business case). If the idea needs testing, a quick throwaway prototype.'},
+ {n:'Plan',q:'How will we build it?',g:'decide',gate:'I approve the plan',out:'Make the product decisions: the rules the product must follow and exactly what each feature must do. Choose the technology and the architecture (how the parts fit together), then split the work into small steps that can each be tested.'},
+ {n:'Design',q:'How will it look?',g:'decide',gate:'I pick the design',out:'See three very different designs for the key screens and pick one. Then lay out every screen in order, including error and empty screens, before any code is written.'},
+ {n:'Check',q:'Are we ready to build?',g:'make',agent:'Plan reviewer',check:'A plan reviewer that reads only the documents, never the conversation.',out:'Before any code, a reviewer reads only the plan documents, never our conversation, so it can\u2019t share our assumptions. It flags gaps, conflicts and vague rules.'},
+ {n:'Build',q:'Make one step real.',g:'make',out:'The AI builds one small step at a time, with tests. I don\u2019t write the code; I decide what \u201cdone\u201d means for each step.'},
+ {n:'Review',q:'Is the risky code right?',g:'make',agent:'Code reviewer',check:'A read-only reviewer on high-risk steps. Every finding needs a concrete failing case.',out:'For risky steps (sign-in, payments, personal data, AI features), a reviewer checks the code but can\u2019t change it. Every problem it raises must show a real case where things break.'},
+ {n:'Test',q:'Does it work?',g:'make',agent:'Tester',gate:'I accept each step',check:'A tester that never changes the app code, and a fresh test run.',out:'A separate tester checks the step against what it must do, including in a real browser, and writes a dated report. It is never allowed to change the app\u2019s code.'},
+ {n:'Fresh eyes',q:'Is it easy to use?',g:'show',agent:'Simulated user',check:'A simulated first-time user at milestones. An AI persona, not user testing.',out:'At milestones, a simulated first-time user tries the product and reports what confused them. It is an AI persona, not real user testing.'},
+ {n:'Audit',q:'Is it safe to show?',g:'show',gate:'Nothing goes public without my OK',check:'A whole-codebase audit before anything is shown.',out:'Before anything is shown, a read-only check of the whole product: security holes, what could break under real use, shortcuts we took, and what can be deleted.'},
+ {n:'Story',q:'What did I build and learn?',g:'show',out:'Write up what was built and learned (a case study), hold a short retro, and decide what to change in the toolkit next.'}
 ];
 const CHANGES=[
- {v:1,what:'First version: ten stages, nine skills, five independent agents and one rulebook.',why:'One system from idea to tested product.',stage:-1},
- {v:2,what:'Honest tests and throwaway prototypes.',why:'Ideas from open-source AI-workflow projects, credited.',stage:6},
- {v:3,what:'After any change to the system, check every file it touches.',why:'Keep every part of the toolkit in step.',stage:-1},
- {v:4,what:'Plan checks: one full run, one narrow re-check, then build.',why:'Four plan checks in a row kept finding smaller items.',stage:3},
- {v:5,what:'A report format and a time budget for the simulated user.',why:'Lessons from three simulated-user runs.',stage:7},
- {v:6,what:'A design method: start from the audience’s world, always show the safe option, ban the signs of AI-made design.',why:'Designs looked generic.',tested:'This site. These options are round 2 because of it.',stage:2}
+ {v:1,title:'The first version',what:'Ten stages from idea to tested product, each with its own playbook, plus independent AI checkers and a rulebook of what the AI must ask me first.',why:'I wanted one repeatable way to go from an idea to a tested product.',stage:-1},
+ {v:2,title:'Honest tests, quick prototypes',what:'The AI may never weaken a test just to make it pass. And I can ask for a quick throwaway prototype to try an idea before planning it.',why:'Good ideas I saw in open-source AI projects (credited).',stage:6},
+ {v:3,title:'Change one part, check every part',what:'When I change one playbook, everything that mentions it is checked too, so the parts never contradict each other.',why:'With many parts, it is easy for one to go out of date.',stage:-1},
+ {v:4,title:'Stop reviewing the plan when it stops paying off',what:'One full review of the plan, one quick re-check, then start building.',why:'On my first project, four plan reviews found 20, then 11, 13 and only 4 issues. After that, real tests find problems better.',stage:3},
+ {v:5,title:'Clearer reports from the simulated user',what:'The simulated user now reports in a fixed, easy-to-read format, with a limit on how long it explores, so its feedback stays focused.',why:'What I learned from three simulated-user runs.',stage:7},
+ {v:6,title:'Designs that don\u2019t look AI-made',what:'Every design now starts from the audience\u2019s world, always shows the usual safe option for comparison, and avoids the common signs of AI-made design. Everything is explained in simple words.',why:'Early designs looked generic.',tested:'This site. These options are round 2 because of it.',stage:2}
 ];
-const QUEUE=['Prefer real users over AI personas.','Make the case study part of “done”.','Prove risky settings in the very first step.'];
+const QUEUE=['Test with real people, not only AI personas.','Make the write-up (case study) part of finishing a project.','Try out risky settings in the very first build step.'];
 const PRINCIPLES=[
  {t:'Prove the problem before building',work:'Discovery and an alpha stage, with user interviews and prototypes, gave a business case real backing before we committed to build.',ai:'Every project starts at Think. Throwaway prototypes come before any plan.',hl:'before we committed to build'},
  {t:'Let the data choose the next change',work:'I set KPIs for completion and drop-off by stage, then fixed the worst step first. Abandonment fell from 50–60% to about 10–15%.',ai:'Plan checks found 20, 11, 13, then 4 items. After the fourth, I stopped: real tests check better from there.',hl:'fixed the worst step first'},
@@ -818,7 +832,7 @@ const PRINCIPLES=[
  {t:'Plain words for every audience',work:'Updates every two weeks and roadmap reviews every two months for leaders and sponsors, on one KPI snapshot.',ai:'Each project leaves a summary for stakeholders, exact rules for developers and dated test reports for quality.',hl:'one KPI snapshot'}
 ];
 const PROOF=[
- ['17 years','in product and delivery, from engineering to product leadership'],
+ ['17 years','across product management and business analysis'],
  ['3M+','applications a year on a national platform I led from zero to one'],
  ['50–60% → ~10–15%','applicants abandoning, held across a year of tracking'],
  ['~98%','faster critical reports, now fully accurate'],
@@ -851,15 +865,15 @@ const ic=id=>`<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const hl=(txt,part)=>part&&txt.includes(part)?txt.replace(part,`<mark>${part}</mark>`):txt;
 
 /* ---------- Option A ---------- */
-$('#a-line').innerHTML=STAGES.map((s,i)=>`<li class="a-st g-${s.g}${s.gate?' gate':''}"><button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="a-dw"><span class="a-dot"></span></span><span class="a-nm">${s.n}${s.check?ic('shield'):''}${s.gate?'<span class="sr"> (I decide here)</span>':''}${s.check?'<span class="sr"> (checked independently)</span>':''}</span><span class="a-q">${s.q}</span></button></li>`).join('');
+$('#a-line').innerHTML=STAGES.map((s,i)=>`<li class="a-st g-${s.g}${s.gate?' gate':''}"><button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="a-dw"><span class="a-dot"></span></span><span class="a-nm">${s.n}${s.check?ic('shield'):''}${s.agent?'<b class="a-pill">Sub-agent</b>':''}${s.gate?'<span class="sr"> (I decide here)</span>':''}${s.check?'<span class="sr"> (checked independently)</span>':''}</span><span class="a-q">${s.q}</span></button></li>`).join('');
 const aPanel=$('#a-panel');
 function aShow(i){const s=STAGES[i];
-  aPanel.innerHTML=`<h3>${s.n}</h3><p>${s.out}</p><div>${s.check?`<p class="gt">${ic('shield')}<span>${s.check}</span></p>`:''}${s.gate?`<p class="gt">${ic('user')}<span>${s.gate}.</span></p>`:''}${!s.check&&!s.gate?'<p>No gate here: the work flows on.</p>':''}</div>`;
+  aPanel.innerHTML=`<h3>${s.n}</h3><p>${s.out}</p><div>${s.agent?`<p class="gt">${ic('shield')}<span>Checked by a sub-agent I designed: the ${s.agent.toLowerCase()}. It works separately from the AI that builds.</span></p>`:(s.check?`<p class="gt">${ic('shield')}<span>A read-only check, separate from the build.</span></p>`:'')}${s.gate?`<p class="gt">${ic('user')}<span>${s.gate}.</span></p>`:''}${!s.check&&!s.gate?'<p>No gate here: the work flows on.</p>':''}</div>`;
   $$('#a-line button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));aPlace();}
 function aPlace(){const wide=$('#a-home').clientWidth>=760;const li=$('#a-line [aria-pressed="true"]').closest('li');
   if(wide){$('#a-line').after(aPanel)}else{li.append(aPanel)}}
 $('#a-line').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aShow(+b.dataset.i)});
-$('#a-changes').innerHTML=CHANGES.slice().reverse().map(c=>`<li><b>Version ${c.v}</b>${c.what} <span style="color:var(--muted)">Because: ${c.why}</span>${c.tested?` <i>Tested on: ${c.tested}</i>`:''}</li>`).join('');
+$('#a-changes').innerHTML=CHANGES.slice().reverse().map(c=>`<li><b>Version ${c.v}: ${c.title}</b>${c.what}<span class="why"><strong>Why:</strong> ${c.why}</span>${c.tested?`<span class="why"><strong>Tested on:</strong> ${c.tested}</span>`:''}</li>`).join('');
 $('#a-queue').innerHTML=QUEUE.map(q=>`<li>${q}</li>`).join('');
 $('#a-prs').innerHTML=PRINCIPLES.map(p=>`<div class="a-pr"><h3 class="a-plate">${p.t}</h3><dl><dt>At work</dt><dd>${p.work}</dd><dt>With AI</dt><dd>${p.ai}</dd></dl></div>`).join('');
 $('#a-nums').innerHTML=PROOF.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: design options, round 2</title>
+<!-- shortcut: fonts load from Google for this review page only; the real site self-hosts them (build step). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Public+Sans:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400..800;1,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ Review deck (not the site) ============ */
+:root{--d-bg:#ECEEF2;--d-ink:#1A1D22;--d-muted:#555C69;--d-line:#D3D8DF;--d-card:#fff;--d-focus:#1559C7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.deck{max-width:1320px;margin:0 auto;padding:32px 20px 80px}
+.deck > h1{font-size:32px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.deck > h2{font-size:22px;margin:40px 0 12px}
+.deck > p,.d-card p,.d-card li{max-width:75ch;text-wrap:pretty}
+.deck > p a,.d-card a{color:var(--d-focus)}
+.d-bar :focus-visible,.deck > p :focus-visible,.opt-head :focus-visible,.frame:focus-visible{outline:3px solid var(--d-focus);outline-offset:2px}
+.d-lede{font-size:18px;color:var(--d-muted)}
+.d-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.d-card{background:var(--d-card);border:1px solid var(--d-line);border-radius:12px;padding:20px}
+.d-card h3{margin:0 0 8px;font-size:17px}
+.d-card ul,.d-card ol{margin:0;padding-left:20px}
+.d-card li{margin:4px 0}
+.d-ia{display:grid;gap:8px;margin-top:8px}
+.d-ia div{border:1px solid var(--d-line);border-radius:8px;padding:8px 12px;background:#F7F8FA}
+.d-ia .main{background:#E8F0FD;border-color:#B9CDF3;font-weight:600}
+.d-ia small{display:block;font-weight:400;color:var(--d-muted)}
+.d-bar{position:sticky;top:0;z-index:5;background:rgba(236,238,242,.96);border-bottom:1px solid var(--d-line);padding:12px 0;margin:40px 0 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--d-line);border-radius:999px;background:#fff;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--d-ink);min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--d-ink);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--d-focus);outline-offset:2px}
+.tabs{display:none}
+.is-desktop .tabs{display:inline-flex}
+.d-hint{font-size:14px;color:var(--d-muted)}
+.opts{display:flex;flex-wrap:wrap;gap:40px 32px;justify-content:center;align-items:flex-start}
+.opt{width:390px}
+.opt-head h2{margin:0 0 4px;font-size:22px}
+.opt-head .idea{margin:0 0 8px;font-size:16px}
+.opt-head .risk{font-size:14px;color:var(--d-muted);margin:0 0 8px}
+.opt-head details{font-size:14px;background:#fff;border:1px solid var(--d-line);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+.opt-head summary{cursor:pointer;font-weight:600;min-height:28px}
+.opt-head pre{font-size:12px;line-height:1.35;overflow:auto;background:#F4F5F7;padding:8px;border-radius:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15);margin-right:4px}
+.frame-label{font-size:13px;font-weight:600;color:var(--d-muted);margin:16px 0 6px}
+.frame{width:390px;height:800px;overflow:auto;border-radius:28px;border:1px solid #C5CBD4;box-shadow:0 10px 30px rgba(20,24,31,.12);container-type:inline-size;background:#fff;scroll-behavior:smooth}
+.is-desktop .opts{display:block}
+.is-desktop .opt{width:100%;display:none}
+.is-desktop .opt.on{display:block}
+.is-desktop .frame{width:100%;max-width:1280px;height:820px;border-radius:12px;margin:0 auto}
+.is-desktop .opt-head{max-width:1280px;margin:0 auto}
+.usual .frame{height:640px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ============ Option A · The Line ============ */
+.a{--paper:#FFFFFF;--ink:#111418;--muted:#555D6B;--rule:#E2E5EA;--blue:#1559C7;--green:#0B7A47;--orange:#C4500C;
+  font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100%}
+.a ::selection{background:var(--blue);color:#fff}
+.a a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.a :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.a h2{font-size:28px;line-height:1.1;font-weight:800;font-stretch:108%;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.a-in{padding:0 20px;max-width:1200px;margin:0 auto}
+.a-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule);font-weight:600;font-size:15px}
+.a-top nav{display:flex;gap:20px}
+.a-top a{text-decoration:none;padding:10px 0}
+.a-top a:hover{text-decoration:underline}
+.a-hero{padding:44px 0 8px}
+.a-name{font-size:72px;line-height:.86;font-weight:800;font-stretch:118%;letter-spacing:-.025em;margin:0 0 24px;text-transform:uppercase}
+.a-lede{font-size:20px;line-height:1.4;margin:0;max-width:34ch;text-wrap:pretty}
+.a-map{padding:40px 0 8px}
+.a-tag{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.a-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.a-legend span{display:inline-flex;align-items:center;gap:6px}
+.a-legend i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.a-legend .ix{width:16px;height:16px;border-radius:50%;border:4px solid var(--ink);background:#fff}
+.a-line{list-style:none;margin:8px 0 0;padding:0}
+.a-st{position:relative}
+.a-st.g-decide{--c:var(--blue)} .a-st.g-make{--c:var(--green)} .a-st.g-show{--c:var(--orange)}
+.a-st::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:6px;background:var(--c)}
+.a-st:first-child::before{top:26px}
+.a-st:last-child::before{bottom:calc(100% - 26px)}
+.a-st button{appearance:none;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;display:grid;grid-template-columns:30px 1fr;column-gap:14px;padding:6px 0;border-radius:6px}
+.a-dw{grid-row:span 2;height:40px;display:grid;place-items:center;position:relative;z-index:1}
+.a-dot{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--c);transition:transform .15s ease-out}
+.gate .a-dot{width:30px;height:30px;border:6px solid var(--ink)}
+.a-nm{font-weight:700;font-size:19px;font-stretch:106%;display:flex;align-items:center;gap:6px;padding-top:6px}
+.a-q{color:var(--muted);font-size:14px;line-height:1.35}
+.a-st button:hover .a-dot{transform:scale(1.15)}
+.a-st button[aria-pressed="true"] .a-nm{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--c)}
+.a-st button[aria-pressed="true"] .a-dot{background:var(--c)}
+.gate button[aria-pressed="true"] .a-dot{background:var(--ink)}
+.a-panel{margin:8px 0 12px 44px;padding:16px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:15px}
+.a-panel h3{margin:0 0 6px;font-size:18px;font-stretch:106%}
+.a-panel p{margin:6px 0}
+.a-panel .gt{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.a-return{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--muted);border-radius:10px;font-size:15px}
+.a-return .ic{font-size:28px;flex:none}
+.a-notice{margin:40px 0 0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.a-notice > h2{background:var(--ink);color:#fff;margin:0;padding:12px 16px;font-size:22px}
+.a-notice > p{margin:0;padding:12px 16px 0;color:var(--muted);font-size:15px}
+.a-notice ul{list-style:none;margin:0;padding:0 16px 8px}
+.a-notice li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.a-notice li:last-child{border-bottom:0}
+.a-notice b{display:block;font-size:16px}
+.a-notice h3{margin:4px 16px 0;padding-top:12px;border-top:2px solid var(--ink);font-size:17px}
+.a-think{padding:48px 0 0}
+.a-pr{margin:20px 0 0}
+.a-plate{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:18px;font-stretch:108%;margin:0 0 8px;line-height:1.25}
+.a-pr dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 12px;font-size:15px}
+.a-pr dt{font-weight:700;color:var(--muted)}
+.a-pr dd{margin:0}
+.a-proof{padding:48px 0 0}
+.a-nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:16px}
+.a-nums div{border-top:6px solid var(--ink);padding-top:8px}
+.a-nums strong{text-wrap:balance;display:block;font-size:34px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.a-nums span{font-size:14px;color:var(--muted);display:block;margin-top:6px}
+.a-door{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0;padding:24px 20px;background:var(--ink);color:#fff!important;text-decoration:none!important;border-radius:12px}
+.a-door strong{display:block;font-size:30px;font-weight:800;font-stretch:112%;line-height:1}
+.a-door span{display:block;margin-top:8px;font-size:15px;opacity:.85}
+.a-door .ic{font-size:32px}
+.a-door:hover strong{text-decoration:underline}
+.a-demo{margin:40px 0 0;font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--rule)}
+.a-demo b{color:var(--ink)}
+.a-foot{margin-top:40px;padding:28px 20px 40px;border-top:6px solid var(--ink)}
+.a-foot h2{font-size:22px}
+.a-foot nav{display:flex;gap:24px;font-weight:700;font-size:18px}
+.a-foot nav a{padding:8px 0}
+.a-foot p{font-size:13px;color:var(--muted);margin:16px 0 0}
+/* A · experience */
+.a-xh{padding:40px 0 16px}
+.a-xh h1{font-size:44px;line-height:.9;font-weight:800;font-stretch:112%;text-transform:uppercase;margin:0 0 16px;letter-spacing:-.02em}
+.a-xh p{font-size:17px;max-width:52ch;margin:0}
+.a-role{padding:28px 0 8px;border-top:6px solid var(--ink);margin-top:24px}
+.a-role h2{font-size:22px;margin:0}
+.a-role .meta{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.a-stops{list-style:none;margin:0;padding:0}
+.a-stops li{position:relative;padding:12px 0 16px 34px}
+.a-stops li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:4px;background:var(--rule)}
+.a-stops li::after{content:"";position:absolute;left:0;top:16px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box}
+.a-stops h3{font-size:18px;margin:0 0 4px;font-stretch:104%;line-height:1.25}
+.a-stops p{margin:4px 0;font-size:15px}
+.a-stops .res{font-weight:700}
+.a-stops .res strong{font-size:22px;font-stretch:85%;font-weight:800}
+@container (min-width:760px){
+  .a-top{padding:18px 40px}
+  .a-in{padding:0 40px}
+  .a-hero{padding:72px 0 16px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+  .a-name{font-size:150px;margin:0}
+  .a-lede{font-size:24px}
+  .a-map{padding-top:64px}
+  .a-line{display:grid;grid-template-columns:repeat(10,1fr);margin-top:16px}
+  .a-st::before{left:0;right:0;top:23px;bottom:auto;width:auto;height:6px}
+  .a-st:first-child::before{left:50%;top:23px}
+  .a-st:last-child::before{right:50%;bottom:auto}
+  .a-st button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 4px;row-gap:6px}
+  .a-dw{grid-row:auto;height:52px}
+  .a-nm{padding-top:0;font-size:17px;justify-content:center}
+  .a-q{font-size:13px}
+  .a-panel{margin:16px 0 0;display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;align-items:start;padding:20px 24px}
+  .a-panel h3{font-size:24px}
+  .a-two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .a-notice{margin-top:64px}
+  .a-think{padding-top:64px}
+  .a-prs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px}
+  .a-pr dl{grid-template-columns:1fr;gap:0}
+  .a-pr dd{margin-bottom:8px}
+  .a-nums{grid-template-columns:repeat(3,1fr);gap:32px}
+  .a-nums strong{font-size:52px}
+  .a-door{padding:40px;margin-top:64px}
+  .a-door strong{font-size:56px}
+  .a-foot{padding:40px}
+  .a-foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .a-xh h1{font-size:120px}
+  .a-role{display:grid;grid-template-columns:300px 1fr;gap:40px}
+  .a-role-meta{position:sticky;top:16px;align-self:start}
+}
+
+/* ============ Option B · The Working Paper ============ */
+.b{--paper:#FAFAF7;--ink:#16161A;--pen:#1F3FB8;--rule:#D9D8D2;--muted:#5E5D58;
+  font-family:'Public Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100%}
+.b ::selection{background:#D6DDF7}
+.b a{color:inherit;text-underline-offset:3px}
+.b :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.b-serif,.b h1,.b h2,.b h3{font-family:'Newsreader',Georgia,serif}
+.b-in{padding:0 20px;max-width:1080px;margin:0 auto}
+.b-nav{display:flex;justify-content:flex-end;gap:20px;font-size:14px;font-weight:600;padding:12px 20px 0}
+.b-nav a{text-decoration:none;padding:8px 0}
+.b-nav a:hover{text-decoration:underline}
+.b-mast{text-align:center;padding:16px 0 0}
+.b-mast h1{font-size:60px;line-height:1;font-weight:500;letter-spacing:-.015em;margin:0;font-optical-sizing:auto}
+.b-date{font-size:13px;letter-spacing:.02em;color:var(--muted);margin:10px 0 0;padding:10px 0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.b-hero{padding:36px 0 8px}
+.b-hero h2{font-size:34px;line-height:1.1;font-weight:500;margin:0 0 20px;text-wrap:balance}
+.b-choices{display:grid;gap:10px}
+.b-choices button{font:inherit;font-weight:600;font-size:16px;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;cursor:pointer;min-height:48px}
+.b-choices button:hover{background:#F0F0EB}
+.b-choices button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.b-answer{margin-top:16px;min-height:1px}
+.b-answer p{font-family:'Newsreader',serif;font-size:21px;line-height:1.4;margin:0 0 8px}
+.b-answer .ink{color:var(--pen);font-style:italic}
+.b-answer .first{font-size:16px;font-family:'Public Sans',sans-serif;color:var(--muted)}
+.b-sec{padding:40px 0 0;margin-top:32px;border-top:1px solid var(--rule)}
+.b-sec > h2{font-size:32px;line-height:1.1;font-weight:500;margin:0 0 12px}
+.b-stand{font-family:'Newsreader',serif;font-size:21px;line-height:1.4;margin:0 0 12px;max-width:36ch}
+.b-body p{font-family:'Newsreader',serif;font-size:18px;line-height:1.55;max-width:62ch;margin:0 0 12px;text-wrap:pretty}
+.b-fig{margin:24px 0 0}
+.b-fig figcaption{font-size:14px;color:var(--muted);padding:8px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--rule)}
+.b-fig figcaption b{color:var(--ink)}
+.b-lad{list-style:none;margin:0;padding:0}
+.b-lad li{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.b-lad h3,.b-lad .q{grid-column:2}
+.b-lad .n{font-family:'Newsreader',serif;font-size:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.b-lad h3{font-size:21px;font-weight:600;margin:0;line-height:1.2}
+.b-lad .q{font-family:'Newsreader',serif;font-style:italic;font-size:17px;margin:2px 0 0;color:var(--muted)}
+.b-lad .notes{grid-column:2;font-size:14px;margin-top:6px;display:grid;gap:4px}
+.b-lad .gate{color:var(--pen);font-weight:600;display:flex;gap:6px;align-items:flex-start}
+.b-lad .chk{display:flex;gap:6px;align-items:flex-start;color:var(--ink)}
+.b-key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin-top:10px}
+.b-key span{display:inline-flex;gap:6px;align-items:center}
+.b-key .pen{color:var(--pen);font-weight:600}
+.b-rev{margin:32px 0 0;border:1.5px solid var(--ink);padding:16px 18px;background:#fff}
+.b-rev h3{font-size:22px;font-weight:600;margin:0 0 4px}
+.b-rev > p{font-size:15px;color:var(--muted);margin:0 0 8px}
+.b-rev ul{list-style:none;margin:0;padding:0}
+.b-rev li{padding:10px 0;border-top:1px solid var(--rule);font-family:'Newsreader',serif;font-size:17px;line-height:1.45}
+.b-rev li b{font-family:'Public Sans',sans-serif;font-size:14px}
+.b-rev .pend b{color:var(--pen)}
+.b-rules{display:grid;gap:24px;margin-top:8px}
+.b-rule h3{font-size:24px;font-weight:600;margin:0 0 6px;line-height:1.15}
+.b-rule p{font-family:'Newsreader',serif;font-size:17px;margin:0 0 6px;max-width:60ch}
+.b-rule p b{font-family:'Public Sans',sans-serif;font-size:14px}
+.b-tbl{width:100%;border-collapse:collapse;margin-top:8px}
+.b-tbl th,.b-tbl td{text-align:left;padding:12px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.b-tbl th{font-family:'Newsreader',serif;font-size:30px;font-weight:500;padding-right:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+.b-tbl td{font-size:15px}
+.b-door{display:block;margin-top:40px;padding:24px 0;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);text-decoration:none!important}
+.b-door strong{font-family:'Newsreader',serif;font-weight:500;font-size:32px;line-height:1.1;display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.b-door span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+.b-door:hover strong{text-decoration-thickness:2px}
+.b-note{margin-top:32px;font-size:14px;color:var(--muted);max-width:62ch}
+.b-note b{color:var(--ink)}
+.b-foot{margin-top:40px;padding:24px 20px 40px;border-top:1px solid var(--ink);text-align:center}
+.b-foot h2{font-size:24px;font-weight:500;margin:0 0 8px}
+.b-foot nav{display:flex;justify-content:center;gap:24px;font-weight:600}
+.b-foot nav a{padding:8px 0}
+.b-foot p{font-size:13px;color:var(--muted);margin:16px 0 0}
+/* B · experience */
+.b-xh{padding:28px 0 8px;text-align:center}
+.b-xh h1{font-size:52px;font-weight:500;margin:0;line-height:1}
+.b-xh p{font-family:'Newsreader',serif;font-size:19px;margin:12px auto 0;max-width:40ch;color:var(--muted)}
+.b-art{padding:28px 0;border-top:1px solid var(--rule)}
+.b-art:first-of-type{border-top:3px double var(--ink);margin-top:20px}
+.b-art h2{font-size:28px;font-weight:500;line-height:1.15;margin:0}
+.b-art .by{font-size:13px;color:var(--muted);margin:8px 0 12px}
+.b-art p{font-family:'Newsreader',serif;font-size:18px;margin:0 0 10px;max-width:62ch}
+.b-art .call{color:var(--pen);font-style:italic}
+.b-art .res{font-family:'Public Sans',sans-serif;font-size:16px;font-weight:700}
+@container (min-width:760px){
+  .b-nav{padding:16px 40px 0}
+  .b-in{padding:0 40px}
+  .b-mast h1{font-size:112px}
+  .b-date{font-size:14px}
+  .b-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding-top:56px;align-items:start}
+  .b-hero h2{font-size:52px}
+  .b-sec{display:grid;grid-template-columns:1fr 300px;gap:0 56px;padding-top:56px}
+  .b-sec > h2{grid-column:1/-1;font-size:44px}
+  .b-side{grid-column:2;grid-row:2 / span 3}
+  .b-main{grid-column:1}
+  .b-lad li{grid-template-columns:36px 180px 1fr;align-items:baseline}
+  .b-lad .notes{grid-column:3;grid-row:1 / span 2;margin-top:0}
+  .b-lad .n{grid-row:1 / span 2}
+  .b-lad .q{grid-column:2}
+  .b-lad h3{grid-column:2}
+  .b-lad li{grid-template-areas:none}
+  .b-rules{grid-template-columns:1fr 1fr;gap:32px 48px}
+  .b-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .b-xh h1{font-size:96px}
+  .b-art{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+}
+
+/* ============ Option C · The Experiment Log ============ */
+.c{--paper:#FCFCFA;--grid:#E6ECF2;--ink:#1C2026;--pencil:#59616C;--hl:#FFE066;--red:#B8322A;
+  font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+  color:var(--ink);line-height:1.55;min-height:100%}
+.c ::selection{background:var(--hl)}
+.c a{color:inherit;text-underline-offset:3px}
+.c :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c h1,.c h2,.c h3,.c-hand{font-family:'Crimson Pro',Georgia,serif}
+.c h2{font-size:34px;line-height:1.05;font-weight:600;margin:0 0 8px}
+.c mark{background:linear-gradient(transparent 18%,var(--hl) 18%,var(--hl) 90%,transparent 90%);color:inherit;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.c-in{padding:0 20px;max-width:1200px;margin:0 auto}
+.c-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15px;font-weight:700;background:var(--paper);border-bottom:1px solid var(--grid)}
+.c-top nav{display:flex;gap:20px}
+.c-top a{text-decoration:none;padding:10px 0}
+.c-top a:hover{text-decoration:underline}
+.c-hero{padding:40px 0 0}
+.c-hero h1{font-size:66px;line-height:.95;font-weight:600;margin:0 0 16px;letter-spacing:-.01em}
+.c-lede{font-size:19px;line-height:1.45;margin:0;max-width:36ch}
+.c-ver{margin:28px 0 0;background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:16px 18px}
+.c-ver-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.c-ver-h label{font-weight:700;font-size:16px}
+.c-ver output{font-family:'Crimson Pro',serif;font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.c-ver input{width:100%;accent-color:var(--ink);margin:12px 0 4px;height:28px;cursor:pointer}
+.c-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--pencil);padding:0 2px}
+.c-ver dl{margin:12px 0 0;display:grid;gap:8px}
+.c-ver dt{font-size:13px;font-weight:700;color:var(--pencil)}
+.c-ver dd{margin:0;font-size:16px}
+.c-ver .proof{color:var(--ink);font-family:'Crimson Pro',serif;font-style:italic;font-size:19px}
+.c-method{padding:48px 0 0}
+.c-sub{color:var(--pencil);margin:0 0 12px;max-width:60ch}
+.c-ring{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+.c-ring text{font-family:'Atkinson Hyperlegible',sans-serif;fill:var(--ink)}
+.c-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:8px 0 0}
+.c-key span{display:inline-flex;gap:6px;align-items:center}
+.c-key .hlk{background:var(--hl);padding:0 6px;border-radius:2px;font-weight:700}
+.c-key .rk{color:var(--red);font-weight:700}
+.c-steps{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.c-steps li{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:10px 0;border-bottom:1px solid #CBD3DC;background:var(--paper)}
+.c-steps li > :not(.n){grid-column:2}
+.c-steps .n{font-family:'Crimson Pro',serif;font-size:20px;font-weight:600;color:var(--pencil);font-variant-numeric:tabular-nums;grid-row:span 3}
+.c-steps b{font-size:17px}
+.c-steps .q{color:var(--pencil);font-size:15px}
+.c-steps .who{font-size:14px}
+.c-steps .who.r{color:var(--red)}
+.c-steps .chg-now{box-shadow:inset 0 0 0 2px var(--ink);padding-left:8px;padding-right:8px}
+.c-next{margin:16px 0 0;font-size:15px;background:#fff;border:1px dashed var(--pencil);padding:12px 14px;border-radius:4px}
+.c-next b{display:block;margin-bottom:4px}
+.c-next ul{margin:0;padding-left:18px}
+.c-find{padding:48px 0 0}
+.c-f{background:#fff;border:1px solid #CBD3DC;border-radius:4px;padding:16px 18px;margin-top:16px}
+.c-f h3{font-size:26px;font-weight:600;margin:0 0 8px;line-height:1.1}
+.c-f p{margin:6px 0;font-size:16px}
+.c-f p b{font-size:14px;color:var(--pencil);display:block}
+.c-res{padding:48px 0 0}
+.c-res table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink)}
+.c-res th,.c-res td{padding:10px 12px;border-bottom:1px solid #CBD3DC;text-align:left;vertical-align:baseline}
+.c-res th{font-family:'Crimson Pro',serif;font-size:26px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.c-res td{font-size:15px}
+.c-door{display:block;margin:48px 0 0;padding:22px 20px;background:var(--ink);color:#fff!important;text-decoration:none!important;border-radius:4px}
+.c-door strong{font-family:'Crimson Pro',serif;font-size:34px;font-weight:600;line-height:1;display:flex;justify-content:space-between;align-items:center}
+.c-door span{display:block;font-size:15px;margin-top:8px;opacity:.85}
+.c-door:hover strong{text-decoration:underline}
+.c-side{margin:32px 0 0;font-size:15px;color:var(--pencil);background:var(--paper);border-top:1px solid #CBD3DC;padding-top:12px}
+.c-side b{color:var(--ink)}
+.c-foot{margin-top:40px;padding:28px 20px 40px;background:#fff;border-top:1.5px solid var(--ink)}
+.c-foot h2{font-size:26px}
+.c-foot nav{display:flex;gap:24px;font-weight:700;font-size:17px}
+.c-foot nav a{padding:8px 0}
+.c-foot p{font-size:13px;color:var(--pencil);margin:14px 0 0}
+/* C · experience */
+.c-xh{padding:40px 0 8px}
+.c-xh h1{font-size:60px;font-weight:600;line-height:.95;margin:0 0 12px}
+.c-xh p{font-size:17px;max-width:48ch;margin:0}
+.c-role{margin-top:28px}
+.c-role > h2{font-size:26px;margin:0}
+.c-role .meta{color:var(--pencil);font-size:14px;margin:2px 0 0;background:var(--paper);display:inline-block}
+.c-e{background:#fff;border:1px solid #CBD3DC;border-radius:4px;padding:16px 18px;margin-top:12px}
+.c-e h3{font-size:23px;font-weight:600;margin:0 0 8px;line-height:1.15}
+.c-e dl{margin:0;display:grid;gap:8px}
+.c-e dt{font-size:13px;font-weight:700;color:var(--pencil)}
+.c-e dd{margin:0;font-size:16px}
+.c-e .res{font-weight:700}
+@container (min-width:760px){
+  .c-top{padding:18px 40px}
+  .c-in{padding:0 40px}
+  .c-spread{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;padding-top:24px}
+  .c-hero{padding-top:56px}
+  .c-hero h1{font-size:120px}
+  .c-lede{font-size:22px}
+  .c-method{padding-top:56px}
+  .c-steps{columns:2;column-gap:40px}
+  .c-steps li{break-inside:avoid}
+  .c-fs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+  .c-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+  .c-door{margin-top:56px;padding:32px}
+  .c-door strong{font-size:52px}
+  .c-foot{padding:32px 40px}
+  .c-xh h1{font-size:104px}
+  .c-es{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px}
+}
+
+/* ============ The usual ============ */
+.u{font-family:system-ui,sans-serif;background:#fff;color:#222;min-height:100%}
+.u-top{display:flex;justify-content:space-between;padding:16px 20px;font-weight:600;font-size:14px}
+.u-top span{color:#4F46E5}
+.u-hero{text-align:center;padding:24px 20px;background:linear-gradient(180deg,#EEF2FF,#fff)}
+.u-av{width:96px;height:96px;border-radius:50%;background:#C7D2FE;margin:0 auto 12px;display:grid;place-items:center;font-weight:700;color:#3730A3;font-size:28px}
+.u-hero h1{font-size:30px;margin:0}
+.u-hero p{color:#555;margin:8px 0 16px}
+.u-btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#4F46E5;color:#fff;font-weight:600;font-size:14px;margin:4px}
+.u-btn.o{background:#fff;color:#4F46E5;border:1px solid #4F46E5}
+.u-sec{padding:20px}
+.u-sec h2{font-size:20px;margin:0 0 10px}
+.u-chips{display:flex;flex-wrap:wrap;gap:6px}
+.u-chips span{background:#F3F4F6;border-radius:999px;padding:4px 10px;font-size:13px}
+.u-cards{display:grid;gap:12px}
+.u-card{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+.u-card div{height:70px;background:linear-gradient(135deg,#818CF8,#C084FC)}
+.u-card p{margin:0;padding:10px 12px;font-size:14px;font-weight:600}
+@container (min-width:760px){.u-cards{grid-template-columns:repeat(3,1fr)}.u-hero{padding:56px}}
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (ISC licence), drawn once, used everywhere. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+</svg>
+
+<main class="deck" id="deck">
+  <h1>Portfolio · design options, round 2</h1>
+  <p class="d-lede">Three new directions, built on your new structure: your name up front, how you work with AI as the main story, how you think right beside it, and Experience on its own page. Pick one, mix them, or name changes. Round 1 is kept for comparison: <a href="home-options.html">round 1 options</a>.</p>
+
+  <h2>The structure I recommend</h2>
+  <div class="d-grid">
+    <div class="d-card">
+      <h3>Home (one scrolling page)</h3>
+      <div class="d-ia">
+        <div>Your name, big, with one line on how you work<small>The first thing anyone sees.</small></div>
+        <div class="main">How I work with AI: the toolkit<small>10 stages, where you decide, where an independent checker steps in. Tap for detail. No instructions shown.</small></div>
+        <div class="main">How it keeps improving<small>What changed, and what caused it. Plus what is queued next.</small></div>
+        <div class="main">How I think<small>5 principles. Each has one example from your work and one from the toolkit.</small></div>
+        <div>Results: 6 real numbers from your CV</div>
+        <div>A door to Experience<small>Opens the separate page.</small></div>
+        <div>One small, honest line about the expense tracker demo · Contact</div>
+      </div>
+    </div>
+    <div class="d-card">
+      <h3>Experience (its own page)</h3>
+      <div class="d-ia">
+        <div>Roles by title and sector, newest first. No company names.</div>
+        <div class="main">Each story: the problem → what you did → the result (with the number)</div>
+        <div>Shown: 7 stories from 4 roles. Earlier roles summed up in one line.</div>
+      </div>
+      <h3 style="margin-top:16px">Your question: one tile or two?</h3>
+      <p><b>Answer: two sections, side by side, that point at each other.</b> Your principles came first (17 years); the toolkit is those same principles written down for AI. Showing both proves the AI work grows from real product judgement, not hype. Confidence: medium-high. What would change my mind: if hiring managers you talk to only skim for AI, the toolkit already comes first.</p>
+    </div>
+  </div>
+
+  <h2>Suggestions for the portfolio</h2>
+  <div class="d-card">
+    <ul>
+      <li><b>Lead the AI story with control, not speed.</b> Senior hiring managers worry about AI risk. Show where you decide and what gets checked independently. That is rarer than "AI built it fast".</li>
+      <li><b>Show the toolkit as a picture you can tap,</b> not a wall of text: the stages, the gates, the checkers. Depth on tap, never the instructions.</li>
+      <li><b>Show the improvement loop as "what changed, and why".</b> It proves the toolkit is alive and that you run retros on your own tools.</li>
+      <li><b>Pair each principle with two real examples</b> (work + toolkit). This joins your 17 years to the AI work.</li>
+      <li><b>Experience as problems solved, with numbers.</b> No duty lists. Readers who want depth click in; others never have to.</li>
+      <li><b>Keep the demo small and honest:</b> one labelled note, with "what this doesn't prove yet".</li>
+      <li><b>Once built, add "How this site was made".</b> The site itself went through the workflow (round 2 exists because of one of your own toolkit changes).</li>
+      <li><b>Later, not now:</b> a 60–90 second screen recording of one real gate (you picking a design) would beat any text. Estimate, not tested.</li>
+      <li><b>Watch out (risk):</b> the toolkit's change history runs 10–14 Dec 2026. Real dates show it is days old. I used version numbers instead of dates. You decide.</li>
+    </ul>
+  </div>
+
+  <h2>How I found the look (the method)</h2>
+  <div class="d-grid">
+    <div class="d-card">
+      <h3>Your one unique thing</h3>
+      <p>A 17-year product leader who built his own AI product system, where AI does the work, independent AI checkers verify it, and he decides at every gate. And the system improves after every project.</p>
+      <h3>The rut (both ends)</h3>
+      <p>The usual PM site: "Hi, I'm…", a photo, a skills list, three case-study cards. Its predictable opposite: a dark, neon "AI" terminal look. Both are avoided.</p>
+    </div>
+    <div class="d-card">
+      <h3>7 things hiring managers know by heart</h3>
+      <ul>
+        <li>A metro map and its service-change notices (signage)</li>
+        <li>A long-read article or strategy memo (publication)</li>
+        <li>A lab notebook / experiment log (document)</li>
+        <li>Release notes and changelogs (document)</li>
+        <li>A decision log with "revisit when" (document)</li>
+        <li>A planning wall of sticky notes (ritual, material)</li>
+        <li>A pilot's checklist: pilot decides, co-pilot cross-checks (ritual)</li>
+      </ul>
+      <p>The first three were strongest and differ most in kind: a diagram, an argument, an experiment.</p>
+    </div>
+  </div>
+
+  <div class="d-bar" role="toolbar" aria-label="View controls">
+    <div class="seg" aria-label="View">
+      <button type="button" data-view="phone" aria-pressed="true">Phone, side by side</button>
+      <button type="button" data-view="desktop" aria-pressed="false">Desktop</button>
+    </div>
+    <div class="seg tabs" aria-label="Option to show">
+      <button type="button" data-show="a" aria-pressed="true">A · The Line</button>
+      <button type="button" data-show="b" aria-pressed="false">B · Working Paper</button>
+      <button type="button" data-show="c" aria-pressed="false">C · Experiment Log</button>
+      <button type="button" data-show="u" aria-pressed="false">The usual</button>
+    </div>
+    <span class="d-hint">Each phone scrolls on its own. Home first, Experience below.</span>
+  </div>
+
+  <div class="opts">
+
+  <!-- ===================== OPTION A ===================== -->
+  <article class="opt on" data-opt="a">
+    <div class="opt-head">
+      <h2>A · The Line</h2>
+      <p class="idea">Your way of working drawn as a metro line, from idea to tested product. Interchanges are where you decide.</p>
+      <p class="risk"><b>Honest risk:</b> a map can read as a gimmick to some leaders, and 10 stations is dense on a phone.</p>
+      <details><summary>Design plan</summary>
+        <p><b>Colours:</b> <span class="sw" style="background:#fff"></span>Paper #FFFFFF · <span class="sw" style="background:#111418"></span>Signage black #111418 · <span class="sw" style="background:#1559C7"></span>Decide blue #1559C7 · <span class="sw" style="background:#0B7A47"></span>Make green #0B7A47 · <span class="sw" style="background:#C4500C"></span>Show orange #C4500C · <span class="sw" style="background:#555D6B"></span>Muted #555D6B</p>
+        <p><b>Type:</b> Archivo for everything. Extra-wide and heavy for your name (station-sign style), normal width for reading, narrow for numbers.</p>
+        <p><b>Layout:</b> your name as a giant sign; the line runs straight below it (across on desktop, down on a phone); everything after it is a notice board.</p>
+<pre>YATIN
+BODKE            One line: AI does the work,
+                 checkers verify, I decide.
+●━━●━━◎━━●━━●━━●━━◎━━●━━◎━━●
+[ tapped station: in / out / who checks ]
+↺ after every project: retro → change → prove
+SERVICE CHANGES  (what changed, why)
+HOW I THINK  [plate] at work / with AI
+17 yrs · 3M+ · 50–60%→~10–15% …
+[ EXPERIENCE ▸ ]</pre>
+        <p><b>Principles:</b> colour means stage group, nothing else. A ringed "interchange" always means a human gate. The shield always means an independent checker.</p>
+        <p><b>Changed after the "any similar page?" check:</b> round 1's diamonds became real interchange symbols; "Service changes" replaced a generic changelog.</p>
+      </details>
+    </div>
+    <p class="frame-label">Home</p>
+    <div class="frame" id="a-home" tabindex="0" aria-label="Option A, Home page">
+      <div class="site a">
+        <header class="a-top"><a href="#a-home">Yatin Bodke</a><nav aria-label="Main"><a href="#a-exp">Experience</a><a href="#a-contact">Contact</a></nav></header>
+        <div class="a-in">
+          <section class="a-hero">
+            <h1 class="a-name">Yatin<br>Bodke</h1>
+            <p class="a-lede">Product leader for 17 years. Now I build with AI: it does the work, independent checkers verify it, and I make every call.</p>
+          </section>
+          <section class="a-map" aria-labelledby="a-map-h">
+            <h2 id="a-map-h">How I work with AI</h2>
+            <p class="a-tag"><b>Yatin's Product Builder Workflow.</b> From idea to tested product, with a human deciding at every gate. Built on Claude Code. Tap a station.</p>
+            <div class="a-legend">
+              <span><i style="background:var(--blue)"></i>Decide</span>
+              <span><i style="background:var(--green)"></i>Make</span>
+              <span><i style="background:var(--orange)"></i>Show</span>
+              <span><b class="ix"></b>I decide here</span>
+              <span><svg class="ic"><use href="#i-shield"/></svg>Checked independently</span>
+            </div>
+            <ol class="a-line" id="a-line"></ol>
+            <div class="a-panel" id="a-panel" aria-live="polite"></div>
+            <p class="a-return"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg><span><b>The loop back.</b> After every project: a short retro, one change at a time, proven on the next project.</span></p>
+          </section>
+          <div class="a-two">
+            <section class="a-notice" aria-labelledby="a-chg-h">
+              <h2 id="a-chg-h">Service changes</h2>
+              <p>How the workflow has changed, and what caused each change.</p>
+              <ul id="a-changes"></ul>
+              <h3>Planned works</h3>
+              <ul id="a-queue"></ul>
+            </section>
+            <section class="a-think" aria-labelledby="a-think-h">
+              <h2 id="a-think-h">How I think</h2>
+              <p class="a-tag">The rules the line runs on. I kept them for 17 years before AI; the toolkit writes them down.</p>
+              <div class="a-prs" id="a-prs"></div>
+            </section>
+          </div>
+          <section class="a-proof" aria-labelledby="a-proof-h">
+            <h2 id="a-proof-h">Results from 17 years</h2>
+            <div class="a-nums" id="a-nums"></div>
+          </section>
+          <a class="a-door" href="#a-exp"><span><strong>Experience</strong><span>The problems I solved, what I did, and what changed.</span></span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+          <p class="a-demo" id="a-demo"></p>
+        </div>
+        <footer class="a-foot" id="a-contact"><div class="a-foot-in"><div><h2>Contact</h2><nav aria-label="Contact"><a href="https://www.linkedin.com/in/yatinbodke">LinkedIn</a><a href="#a-contact">Email</a></nav></div><p>This site is being made with the same workflow.</p></div></footer>
+      </div>
+    </div>
+    <p class="frame-label">Experience page</p>
+    <div class="frame" id="a-exp" tabindex="0" aria-label="Option A, Experience page">
+      <div class="site a">
+        <header class="a-top"><a href="#a-home">Yatin Bodke</a><nav aria-label="Main"><a href="#a-home">How I work</a><a href="#a-contact">Contact</a></nav></header>
+        <div class="a-in">
+          <section class="a-xh"><h1>Experience</h1><p>17 years, from engineering to product leadership. Each stop is a problem I was handed, what I did, and what changed. Employers are shown by sector.</p></section>
+          <div id="a-roles"></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== OPTION B ===================== -->
+  <article class="opt" data-opt="b">
+    <div class="opt-head">
+      <h2>B · The Working Paper</h2>
+      <p class="idea">Reads like a sharp long-read about how you make decisions. Your own calls are marked in pen blue.</p>
+      <p class="risk"><b>Honest risk:</b> more text than A or C; a 30-second skimmer must rely on the headings and the opening question.</p>
+      <details><summary>Design plan</summary>
+        <p><b>Colours:</b> <span class="sw" style="background:#FAFAF7"></span>Paper #FAFAF7 · <span class="sw" style="background:#16161A"></span>Ink #16161A · <span class="sw" style="background:#1F3FB8"></span>Pen blue #1F3FB8 · <span class="sw" style="background:#D9D8D2"></span>Rule #D9D8D2 · <span class="sw" style="background:#5E5D58"></span>Muted #5E5D58</p>
+        <p><b>Type:</b> Newsreader (a newspaper serif) for your name, headlines and the essay; Public Sans for buttons, notes and small print.</p>
+        <p><b>Layout:</b> a masthead with your name; the opening is a real decision the reader makes; then an essay with a figure and margin notes.</p>
+<pre>        Yatin Bodke
+ ═══ AI-native product leader · 17 yrs ═══
+ Half of applicants quit. Where would you start?
+ [Redesign the journey] [Measure where they drop off]
+ → your answer, then mine (in pen blue)
+ How I work with AI     | margin:
+ essay + Fig. 1 ladder  |  revisions box
+ Rules I keep (2 cols)
+ By the numbers   |  Read the experience ▸</pre>
+        <p><b>Principles:</b> pen blue only ever marks a decision I made. Double rules open a major part, single rules separate items. The reader acts in the first view.</p>
+        <p><b>Changed after the check:</b> dropped the small "Decision:" labels above headings from round 1; the "Corrections and revisions" box became the improvement loop.</p>
+      </details>
+    </div>
+    <p class="frame-label">Home</p>
+    <div class="frame" id="b-home" tabindex="0" aria-label="Option B, Home page">
+      <div class="site b">
+        <nav class="b-nav" aria-label="Main"><a href="#b-exp">Experience</a><a href="#b-contact">Contact</a></nav>
+        <div class="b-in">
+          <header class="b-mast"><h1>Yatin Bodke</h1><p class="b-date">AI-native product leader · 17 years in product · Healthcare, payments, public services</p></header>
+          <section class="b-hero" aria-labelledby="b-q">
+            <h2 id="b-q">Half of all applicants gave up before they finished. Where would you start?</h2>
+            <div>
+              <div class="b-choices" role="group" aria-labelledby="b-q">
+                <button type="button" data-b="redesign" aria-pressed="false">Redesign the whole journey</button>
+                <button type="button" data-b="measure" aria-pressed="false">Measure where they drop off</button>
+              </div>
+              <div class="b-answer" id="b-answer" aria-live="polite"></div>
+            </div>
+          </section>
+          <section class="b-sec" aria-labelledby="b-ai-h">
+            <h2 id="b-ai-h">How I work with AI</h2>
+            <div class="b-main">
+              <p class="b-stand">I built my own product workflow with AI. The AI recommends and does the work, separate AI checkers verify it, and I decide at every gate.</p>
+              <div class="b-body">
+                <p>It takes an idea through ten stages to a tested product. It runs on Claude Code: nine skills, five independent agents and one rulebook for what the AI must ask me first and must never do. I don't publish the instructions, but here is its shape.</p>
+              </div>
+              <figure class="b-fig">
+                <figcaption><b>Fig. 1. Yatin's Product Builder Workflow.</b> From idea to tested product, with a human deciding at every gate.</figcaption>
+                <ol class="b-lad" id="b-lad"></ol>
+              </figure>
+              <div class="b-key"><span class="pen"><svg class="ic"><use href="#i-user"/></svg>Pen blue: I decide</span><span><svg class="ic"><use href="#i-shield"/></svg>Checked by an independent agent</span></div>
+            </div>
+            <aside class="b-side">
+              <div class="b-rev">
+                <h3>Revisions</h3>
+                <p>The workflow is revised after every project.</p>
+                <ul id="b-rev"></ul>
+              </div>
+            </aside>
+          </section>
+          <section class="b-sec" aria-labelledby="b-rules-h">
+            <h2 id="b-rules-h">How I think: rules I keep</h2>
+            <div class="b-main b-rules" id="b-rules" style="grid-column:1/-1"></div>
+          </section>
+          <section class="b-sec" aria-labelledby="b-num-h" style="display:block">
+            <div class="b-two">
+              <div>
+                <h2 id="b-num-h" style="font-size:32px;font-weight:500;margin:0 0 8px">By the numbers</h2>
+                <table class="b-tbl"><tbody id="b-tbl"></tbody></table>
+              </div>
+              <a class="b-door" href="#b-exp"><strong>Read the experience</strong><span>Seven problems from 17 years: what was wrong, what I did, what changed.</span></a>
+            </div>
+            <p class="b-note" id="b-demo"></p>
+          </section>
+        </div>
+        <footer class="b-foot" id="b-contact"><h2>Write to me</h2><nav aria-label="Contact"><a href="https://www.linkedin.com/in/yatinbodke">LinkedIn</a><a href="#b-contact">Email</a></nav><p>This site is being made with the same workflow.</p></footer>
+      </div>
+    </div>
+    <p class="frame-label">Experience page</p>
+    <div class="frame" id="b-exp" tabindex="0" aria-label="Option B, Experience page">
+      <div class="site b">
+        <nav class="b-nav" aria-label="Main"><a href="#b-home">Yatin Bodke</a><a href="#b-contact">Contact</a></nav>
+        <div class="b-in">
+          <header class="b-xh"><h1>Experience</h1><p>Seven problems from 17 years, newest first. Employers are shown by sector.</p></header>
+          <div id="b-arts"></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== OPTION C ===================== -->
+  <article class="opt" data-opt="c">
+    <div class="opt-head">
+      <h2>C · The Experiment Log</h2>
+      <p class="idea">You run the way you work like an experiment: each project tests it, each lesson changes it. Slide through the versions.</p>
+      <p class="risk"><b>Honest risk:</b> graph paper can feel academic; the yellow highlight only works if it stays rare.</p>
+      <details><summary>Design plan</summary>
+        <p><b>Colours:</b> <span class="sw" style="background:#FCFCFA"></span>Paper #FCFCFA · <span class="sw" style="background:#E6ECF2"></span>Grid #E6ECF2 · <span class="sw" style="background:#1C2026"></span>Ink #1C2026 · <span class="sw" style="background:#59616C"></span>Pencil #59616C · <span class="sw" style="background:#FFE066"></span>Highlighter #FFE066 · <span class="sw" style="background:#B8322A"></span>Red pen #B8322A</p>
+        <p><b>Type:</b> Crimson Pro (a book serif) for your name and headings; Atkinson Hyperlegible (built for readability) for everything else.</p>
+        <p><b>Layout:</b> a notebook spread: your name and the version slider on the left page, the method drawn as a loop on the right.</p>
+<pre>Yatin Bodke          |   The method (a loop)
+I run how I work     |     Think ○ Plan
+like an experiment.  |   Story       ○ Design
+[ version ●───── v6 ]|   Audit   ⟲    ○ Check
+changed / because /  |   Fresh ○      ○ Build
+tested on            |     Test ○ Review
+Findings: how I think  (evidence at work / with AI)
+Results table   |  Past experiments ▸</pre>
+        <p><b>Principles:</b> yellow highlight = a call I made; red pen = an independent checker. Nothing else gets either colour.</p>
+        <p><b>Changed after the check:</b> the loop replaced a straight pipeline, because improvement is the point of this option; mono "technical" labels were cut.</p>
+      </details>
+    </div>
+    <p class="frame-label">Home</p>
+    <div class="frame" id="c-home" tabindex="0" aria-label="Option C, Home page">
+      <div class="site c">
+        <header class="c-top"><a href="#c-home">Yatin Bodke</a><nav aria-label="Main"><a href="#c-exp">Experience</a><a href="#c-contact">Contact</a></nav></header>
+        <div class="c-in">
+          <div class="c-spread">
+            <div>
+              <section class="c-hero">
+                <h1>Yatin Bodke</h1>
+                <p class="c-lede">Product leader for 17 years. I build with AI, and I run the way I work like an experiment: <mark>every project tests it, every lesson changes it.</mark></p>
+              </section>
+              <div class="c-ver">
+                <div class="c-ver-h"><label for="c-range">How I work, version</label><output id="c-out" for="c-range">6</output></div>
+                <input type="range" id="c-range" min="1" max="6" value="6" step="1" aria-describedby="c-vcard">
+                <div class="c-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+                <dl id="c-vcard" aria-live="polite"></dl>
+              </div>
+            </div>
+            <section class="c-method" aria-labelledby="c-m-h">
+              <h2 id="c-m-h">The method</h2>
+              <p class="c-sub"><b>Yatin's Product Builder Workflow.</b> From idea to tested product, with a human deciding at every gate. Built on Claude Code.</p>
+              <svg class="c-ring" id="c-ring" viewBox="-30 -10 420 380" role="img" aria-labelledby="c-ring-t"><title id="c-ring-t">The ten stages as a loop. I decide at Think, Plan, Design, Test and Audit. Independent agents check at Check, Review, Test, Fresh eyes and Audit.</title></svg>
+              <div class="c-key"><span class="hlk">Yellow: I decide</span><span class="rk">Red pen circle: an independent agent checks</span></div>
+            </section>
+          </div>
+          <ol class="c-steps" id="c-steps"></ol>
+          <div class="c-next"><b>Next on the list (lessons not yet applied)</b><ul id="c-queue"></ul></div>
+          <section class="c-find" aria-labelledby="c-f-h">
+            <h2 id="c-f-h">Findings: how I think</h2>
+            <p class="c-sub">Each principle has evidence from 17 years of work, and from the toolkit.</p>
+            <div class="c-fs" id="c-fs"></div>
+          </section>
+          <div class="c-bottom">
+            <section class="c-res" aria-labelledby="c-r-h">
+              <h2 id="c-r-h">Results</h2>
+              <table><tbody id="c-tbl"></tbody></table>
+            </section>
+            <div>
+              <a class="c-door" href="#c-exp"><strong>Past experiments <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></strong><span>My experience: the problem, what I tried, and the result.</span></a>
+              <p class="c-side" id="c-demo"></p>
+            </div>
+          </div>
+        </div>
+        <footer class="c-foot" id="c-contact"><h2>Contact</h2><nav aria-label="Contact"><a href="https://www.linkedin.com/in/yatinbodke">LinkedIn</a><a href="#c-contact">Email</a></nav><p>This site is being made with the same workflow.</p></footer>
+      </div>
+    </div>
+    <p class="frame-label">Experience page</p>
+    <div class="frame" id="c-exp" tabindex="0" aria-label="Option C, Experience page">
+      <div class="site c">
+        <header class="c-top"><a href="#c-home">Yatin Bodke</a><nav aria-label="Main"><a href="#c-home">How I work</a><a href="#c-contact">Contact</a></nav></header>
+        <div class="c-in">
+          <section class="c-xh"><h1>Past experiments</h1><p>17 years of problems: what was wrong, what I tried, and the result. <mark>Highlighted: the call I made.</mark> Employers are shown by sector.</p></section>
+          <div id="c-roles"></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===================== THE USUAL ===================== -->
+  <article class="opt usual" data-opt="u">
+    <div class="opt-head">
+      <h2>The usual</h2>
+      <p class="idea">The standard PM portfolio, played straight, so you can see the safe choice. Not recommended.</p>
+      <p class="risk"><b>Why not:</b> it looks like hundreds of others, and it hides the toolkit, your strongest difference, in a grid of cards.</p>
+    </div>
+    <p class="frame-label">Home</p>
+    <div class="frame" id="u-home" tabindex="0" aria-label="The usual, Home page">
+      <div class="site u">
+        <div class="u-top">Yatin<span>About · Work · Contact</span></div>
+        <div class="u-hero"><div class="u-av" aria-hidden="true">YB</div><h1>Hi, I'm Yatin</h1><p>Product Manager · 17+ years · Passionate about building products users love</p><span class="u-btn">View my work</span><span class="u-btn o">Download CV</span></div>
+        <div class="u-sec"><h2>Skills</h2><div class="u-chips"><span>Product strategy</span><span>Roadmaps</span><span>Agile</span><span>Stakeholders</span><span>Gen AI</span><span>Jira</span></div></div>
+        <div class="u-sec"><h2>Case studies</h2><div class="u-cards"><div class="u-card"><div></div><p>Reducing application drop-off</p></div><div class="u-card"><div></div><p>Fixing critical reports</p></div><div class="u-card"><div></div><p>My AI toolkit</p></div></div></div>
+      </div>
+    </div>
+  </article>
+  </div>
+
+  <h2>What I need from you</h2>
+  <div class="d-card">
+    <ol>
+      <li><b>Pick an option, or a mix</b> (for example "A's line with C's version slider").</li>
+      <li><b>The structure:</b> OK with Home (toolkit, loop, principles side by side) and Experience as its own page?</li>
+      <li><b>Your one line under your name.</b> Each option has a draft; all are proposals for your approval.</li>
+      <li><b>Toolkit history:</b> show dates (10–14 Dec 2026) or version numbers only? I used versions.</li>
+      <li><b>"AI-native product leader"</b> (used in B's masthead): keep the phrase?</li>
+      <li><b>The Now/next strip ("Next: Head of Product…")</b> is left out of round 2, so your current employer sees no job search. Confirm dropping it.</li>
+      <li><b>Option B's opening question and answer</b> are drafted from your CV; the reason given for not redesigning first is my wording. Approve or change.</li>
+    </ol>
+    <p class="d-hint">Labels: every number comes from your CV or evidence file. The "why" behind each toolkit change is a likely trigger (an inference), to confirm. Fonts load from Google on this review page only; the real site will host them itself.</p>
+  </div>
+</main>
+
+<script>
+/* ---------- Content (one source for all options; facts from the CV and evidence file) ---------- */
+const STAGES=[
+ {n:'Think',q:'What should we build, and why?',g:'decide',gate:'I decide: build it or drop it',out:'A sharp problem, a business case, sometimes a throwaway prototype.'},
+ {n:'Plan',q:'How will we build it?',g:'decide',gate:'I approve the plan',out:'Product rules with exact acceptance criteria, and small testable steps.'},
+ {n:'Design',q:'How will it look?',g:'decide',gate:'I pick the design',out:'Three different design options, then a storyboard of every screen.'},
+ {n:'Check',q:'Are we ready to build?',g:'make',check:'A plan reviewer that reads only the documents, never the conversation.',out:'Gaps, conflicts and vague rules, ranked.'},
+ {n:'Build',q:'Make one step real.',g:'make',out:'One small step at a time. The AI writes the code.'},
+ {n:'Review',q:'Is the risky code right?',g:'make',check:'A read-only reviewer on high-risk steps. Every finding needs a concrete failing case.',out:'Fixes before anything moves on.'},
+ {n:'Test',q:'Does it work?',g:'make',gate:'I accept each step',check:'A tester that never changes the app code, and a fresh test run.',out:'A dated test report for every step.'},
+ {n:'Fresh eyes',q:'Is it easy to use?',g:'show',check:'A simulated first-time user at milestones. An AI persona, not user testing.',out:'Usability issues, ranked.'},
+ {n:'Audit',q:'Is it safe to show?',g:'show',gate:'Nothing goes public without my OK',check:'A whole-codebase audit before anything is shown.',out:'Risks, shortcuts and what can be deleted.'},
+ {n:'Story',q:'What did I build and learn?',g:'show',out:'A case study and a retro. The lessons feed the next version.'}
+];
+const CHANGES=[
+ {v:1,what:'First version: ten stages, nine skills, five independent agents and one rulebook.',why:'One system from idea to tested product.',stage:-1},
+ {v:2,what:'Honest tests and throwaway prototypes.',why:'Ideas from open-source AI-workflow projects, credited.',stage:6},
+ {v:3,what:'After any change to the system, check every file it touches.',why:'Keep every part of the toolkit in step.',stage:-1},
+ {v:4,what:'Plan checks: one full run, one narrow re-check, then build.',why:'Four plan checks in a row kept finding smaller items.',stage:3},
+ {v:5,what:'A report format and a time budget for the simulated user.',why:'Lessons from three simulated-user runs.',stage:7},
+ {v:6,what:'A design method: start from the audience’s world, always show the safe option, ban the signs of AI-made design.',why:'Designs looked generic.',tested:'This site. These options are round 2 because of it.',stage:2}
+];
+const QUEUE=['Prefer real users over AI personas.','Make the case study part of “done”.','Prove risky settings in the very first step.'];
+const PRINCIPLES=[
+ {t:'Prove the problem before building',work:'Discovery and an alpha stage, with user interviews and prototypes, gave a business case real backing before we committed to build.',ai:'Every project starts at Think. Throwaway prototypes come before any plan.',hl:'before we committed to build'},
+ {t:'Let the data choose the next change',work:'I set KPIs for completion and drop-off by stage, then fixed the worst step first. Abandonment fell from 50–60% to about 10–15%.',ai:'Plan checks found 20, 11, 13, then 4 items. After the fourth, I stopped: real tests check better from there.',hl:'fixed the worst step first'},
+ {t:'Evidence over assurance',work:'I traced 8–9 wrong reports against the real data before rebuilding them. They became accurate and about 98% faster.',ai:'An agent’s “done” counts only after I check the real change and a fresh test run.',hl:'against the real data'},
+ {t:'Challenge once, then commit',work:'Business, engineering, architecture and data wanted different things first. We agreed one prioritisation method and kept to it.',ai:'The AI proposed a sign-up limit. I declined it for a small demo audience and recorded it as a known limit.',hl:'agreed one prioritisation method'},
+ {t:'Plain words for every audience',work:'Updates every two weeks and roadmap reviews every two months for leaders and sponsors, on one KPI snapshot.',ai:'Each project leaves a summary for stakeholders, exact rules for developers and dated test reports for quality.',hl:'one KPI snapshot'}
+];
+const PROOF=[
+ ['17 years','in product and delivery, from engineering to product leadership'],
+ ['3M+','applications a year on a national platform I led from zero to one'],
+ ['50–60% → ~10–15%','applicants abandoning, held across a year of tracking'],
+ ['~98%','faster critical reports, now fully accurate'],
+ ['15–20%','faster visa processing across countries'],
+ ['~80%','less manual work in recruitment']
+];
+const DEMO='<b>A side note.</b> The toolkit’s first full test was a hobby project, an expense tracker: 8 independently tested steps, 337 passing tests, about two days. It is a demo with no real users; AI wrote the code and I made every product decision. What it doesn’t prove yet: the toolkit has been used end to end on one build.';
+const ROLES=[
+ {role:'Lead Product Manager',sector:'Healthcare, national scale',yrs:'2020–now',stories:[
+  {h:'Half of applicants gave up before finishing',p:'50–60% of candidates abandoned their applications.',did:'I set KPIs for completion, drop-off by stage and time to fill. With UX and engineers I ran research and journey experiments and fixed the journey step by step.',call:'Measure where they drop off, then fix the worst step first.',res:'Abandonment fell to about 10–15% and held across a year.',big:'~10–15%'},
+  {h:'One national platform, from zero',p:'Healthcare employers needed one place to manage vacancies and reach candidates.',did:'I defined the MVP, owned the roadmap, requirements and strategy, and supported the go-to-market and onboarding.',call:'Define a small MVP first, then grow it.',res:'35,000+ job postings a month and 3M+ applications a year.',big:'3M+'},
+  {h:'Critical reports showed the wrong figures',p:'8–9 critical reports were wrong because of flawed query logic.',did:'With engineers, I traced each report against the real data, then rebuilt the logic with realistic test scenarios.',call:'Trace every report against real data before rebuilding.',res:'Fully accurate, and about 98% faster: from over a minute to a few seconds.',big:'~98%'},
+  {h:'Every team wanted something different first',p:'Business, engineering, architecture and data teams each had their own priorities.',did:'I agreed a prioritisation method with architecture and data, and agreed the data-protection policies for sensitive data.',call:'One agreed way to decide what comes first.',res:'One agreed way of deciding what comes first, and a backlog aligned to the roadmap.',big:''}
+ ]},
+ {role:'Senior Manager, Products and Solutions',sector:'Payments and fleet loyalty',yrs:'2019–2020',stories:[
+  {h:'Campaigns were slow to set up',p:'Setting up a loyalty campaign took too long.',did:'With UX and marketing I redesigned campaign management, and designed a tiered loyalty engine for wallet reloads.',call:'Redesign the setup flow with the people who use it.',res:'Campaign setup time halved, with better targeting.',big:'½'}
+ ]},
+ {role:'Senior Manager, Business Transformation',sector:'Visa services, many countries',yrs:'2018–2019',stories:[
+  {h:'Every country ran on a different system',p:'Fragmented systems made delivery inconsistent across countries.',did:'I led the move to one common platform with configurable workflows, and redesigned key steps from direct user feedback.',call:'One platform, configured per country, not one build per country.',res:'Processing time down 15–20%; drop-offs down about 15%.',big:'15–20%'}
+ ]},
+ {role:'Product Owner',sector:'Recruitment and online exams',yrs:'2015–2018',stories:[
+  {h:'Recruitment ran on manual work',p:'Matching talent to roles took heavy manual effort.',did:'I led discovery and the redesign of an online talent-matching workflow, alongside a legacy system overhaul.',call:'Redesign the workflow, not just the screens.',res:'About 80% less manual effort.',big:'~80%'}
+ ]}
+];
+const EARLIER='Earlier: business analyst roles in software and capital markets (2011–2015), where end-of-day processing became 75% faster; software programmer (2010–2011).';
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=id=>`<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const hl=(txt,part)=>part&&txt.includes(part)?txt.replace(part,`<mark>${part}</mark>`):txt;
+
+/* ---------- Option A ---------- */
+$('#a-line').innerHTML=STAGES.map((s,i)=>`<li class="a-st g-${s.g}${s.gate?' gate':''}"><button type="button" aria-pressed="${i===0}" data-i="${i}"><span class="a-dw"><span class="a-dot"></span></span><span class="a-nm">${s.n}${s.check?ic('shield'):''}${s.gate?'<span class="sr"> (I decide here)</span>':''}${s.check?'<span class="sr"> (checked independently)</span>':''}</span><span class="a-q">${s.q}</span></button></li>`).join('');
+const aPanel=$('#a-panel');
+function aShow(i){const s=STAGES[i];
+  aPanel.innerHTML=`<h3>${s.n}</h3><p>${s.out}</p><div>${s.check?`<p class="gt">${ic('shield')}<span>${s.check}</span></p>`:''}${s.gate?`<p class="gt">${ic('user')}<span>${s.gate}.</span></p>`:''}${!s.check&&!s.gate?'<p>No gate here: the work flows on.</p>':''}</div>`;
+  $$('#a-line button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));aPlace();}
+function aPlace(){const wide=$('#a-home').clientWidth>=760;const li=$('#a-line [aria-pressed="true"]').closest('li');
+  if(wide){$('#a-line').after(aPanel)}else{li.append(aPanel)}}
+$('#a-line').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aShow(+b.dataset.i)});
+$('#a-changes').innerHTML=CHANGES.slice().reverse().map(c=>`<li><b>Version ${c.v}</b>${c.what} <span style="color:var(--muted)">Because: ${c.why}</span>${c.tested?` <i>Tested on: ${c.tested}</i>`:''}</li>`).join('');
+$('#a-queue').innerHTML=QUEUE.map(q=>`<li>${q}</li>`).join('');
+$('#a-prs').innerHTML=PRINCIPLES.map(p=>`<div class="a-pr"><h3 class="a-plate">${p.t}</h3><dl><dt>At work</dt><dd>${p.work}</dd><dt>With AI</dt><dd>${p.ai}</dd></dl></div>`).join('');
+$('#a-nums').innerHTML=PROOF.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
+$('#a-demo').innerHTML=DEMO;
+$('#a-roles').innerHTML=ROLES.map(r=>`<section class="a-role"><div class="a-role-meta"><h2>${r.role}</h2><p class="meta">${r.sector} · ${r.yrs}</p></div><ol class="a-stops">${r.stories.map(s=>`<li><h3>${s.h}</h3><p>${s.p} ${s.did}</p><p class="res">${s.big?`<strong>${s.big}</strong> · `:''}${s.res}</p></li>`).join('')}</ol></section>`).join('')+`<p class="a-demo">${EARLIER}</p>`;
+aShow(0);
+
+/* ---------- Option B ---------- */
+const B_ANS={redesign:'<p class="first">Most people start there. I didn’t: a full redesign changes everything at once, so you can’t tell what worked.</p>',measure:'<p class="first">That was my call too.</p>'};
+$('.b-choices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('.b-choices button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#b-answer').innerHTML=B_ANS[b.dataset.b]+'<p class="ink">I measured first: completion and drop-off at every stage. Then I fixed the worst step, then the next.</p><p>Abandonment fell from 50–60% to about 10–15%, and held across a year of tracking.</p>';});
+$('#b-lad').innerHTML=STAGES.map((s,i)=>`<li><span class="n">${i+1}</span><h3>${s.n}</h3><p class="q">${s.q}</p><div class="notes">${s.gate?`<span class="gate">${ic('user')}${s.gate}</span>`:''}${s.check?`<span class="chk">${ic('shield')}${s.check}</span>`:''}${!s.gate&&!s.check?`<span style="color:var(--muted)">${s.out}</span>`:''}</div></li>`).join('');
+$('#b-rev').innerHTML=CHANGES.slice().reverse().map(c=>`<li><b>Version ${c.v}.</b> ${c.what} <i>Reason: ${c.why}</i></li>`).join('')+QUEUE.map(q=>`<li class="pend"><b>Pending.</b> ${q}</li>`).join('');
+$('#b-rules').innerHTML=PRINCIPLES.map(p=>`<div class="b-rule"><h3>${p.t}</h3><p><b>At work.</b> ${p.work}</p><p><b>With AI.</b> ${p.ai}</p></div>`).join('');
+$('#b-tbl').innerHTML=PROOF.map(([n,l])=>`<tr><th scope="row">${n}</th><td>${l}</td></tr>`).join('');
+$('#b-demo').innerHTML=DEMO;
+$('#b-arts').innerHTML=ROLES.flatMap(r=>r.stories.map(s=>`<article class="b-art"><div><h2>${s.h}</h2><p class="by">${r.role} · ${r.sector} · ${r.yrs}</p></div><div><p>${s.p} ${s.did}</p><p class="call">The call: ${s.call}</p><p class="res">${s.res}</p></div></article>`)).join('')+`<p class="b-note">${EARLIER}</p>`;
+
+/* ---------- Option C ---------- */
+function cRing(){const cx=180,cy=180,r=112,lr=136;let o=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1C2026" stroke-width="2"/>`;
+  // direction arrow on the loop, between Story and Think
+  const a0=(-90-18)*Math.PI/180;const ax=cx+r*Math.cos(a0),ay=cy+r*Math.sin(a0);
+  o+=`<path d="M${ax-7} ${ay-7} L${ax+3} ${ay} L${ax-7} ${ay+7}" fill="none" stroke="#1C2026" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="Crimson Pro" font-style="italic" font-size="22">A human decides</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="Crimson Pro" font-style="italic" font-size="22">at every gate</text>`;
+  STAGES.forEach((s,i)=>{const a=(-90+i*36)*Math.PI/180;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const lx=cx+lr*Math.cos(a),ly=cy+lr*Math.sin(a);
+    const c=Math.cos(a);const anc=Math.abs(c)<.2?'middle':(c>0?'start':'end');const dy=Math.sin(a)<-.5?-2:(Math.sin(a)>.5?12:5);
+    if(s.gate)o+=`<circle cx="${x}" cy="${y}" r="17" fill="#FFE066"/>`;
+o+=`<circle class="node" data-i="${i}" cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#1C2026" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700">${i+1}</text>`;
+    o+=`<text x="${lx}" y="${ly+dy}" text-anchor="${anc}" font-size="15" font-weight="700">${s.n}</text>`;
+    if(s.check)o+=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#B8322A" stroke-width="2.4" stroke-dasharray="70 6" transform="rotate(${i*47} ${x} ${y})"/>`;
+  });
+  $('#c-ring').insertAdjacentHTML('beforeend',o);}
+cRing();
+$('#c-steps').innerHTML=STAGES.map((s,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><b>${s.gate?`<mark>${s.n}</mark>`:s.n}</b><span class="q">${s.q}</span>${s.gate?`<span class="who">Gate: ${s.gate}.</span>`:''}${s.check?`<span class="who r">Checked: ${s.check}</span>`:''}</li>`).join('');
+$('#c-queue').innerHTML=QUEUE.map(q=>`<li>${q}</li>`).join('');
+function cVer(v){const c=CHANGES[v-1];$('#c-out').value=v;$('#c-out').textContent=v;
+  $('#c-vcard').innerHTML=`<div><dt>What changed</dt><dd>${c.what}</dd></div><div><dt>Because</dt><dd>${c.why}</dd></div>${c.tested?`<div><dt>Tested on</dt><dd class="proof">${c.tested}</dd></div>`:''}${c.stage>=0?`<div><dt>Stage changed</dt><dd>${c.stage+1}. ${STAGES[c.stage].n}</dd></div>`:''}`;
+  $$('#c-ring .node').forEach(n=>{const on=+n.dataset.i===c.stage;n.setAttribute('stroke-width',on?5:2);n.setAttribute('r',on?13:10)});
+  $$('#c-steps li').forEach(li=>li.classList.toggle('chg-now',+li.dataset.i===c.stage));}
+$('#c-range').addEventListener('input',e=>cVer(+e.target.value));cVer(6);
+$('#c-fs').innerHTML=PRINCIPLES.map(p=>`<div class="c-f"><h3>${p.t}</h3><p><b>Evidence at work</b>${hl(p.work,p.hl)}</p><p><b>Evidence with AI</b>${p.ai}</p></div>`).join('');
+$('#c-tbl').innerHTML=PROOF.map(([n,l])=>`<tr><th scope="row">${n}</th><td>${l}</td></tr>`).join('');
+$('#c-demo').innerHTML=DEMO;
+$('#c-roles').innerHTML=ROLES.map(r=>`<section class="c-role"><h2>${r.role}</h2><p class="meta">${r.sector} · ${r.yrs}</p><div class="c-es">${r.stories.map(s=>`<div class="c-e"><h3>${s.h}</h3><dl><div><dt>Problem</dt><dd>${s.p}</dd></div><div><dt>What I tried</dt><dd>${s.did} <mark>${s.call}</mark></dd></div><div><dt>Result</dt><dd class="res">${s.res}</dd></div></dl></div>`).join('')}</div></section>`).join('')+`<p class="c-side">${EARLIER}</p>`;
+
+/* ---------- Deck controls ---------- */
+const deck=$('#deck');
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  deck.classList.toggle('is-desktop',b.dataset.view==='desktop');aPlace();}));
+$$('[data-show]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-show]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.opt').forEach(o=>o.classList.toggle('on',o.dataset.opt===b.dataset.show));aPlace();}));
+window.addEventListener('resize',aPlace);
+</script>
+</body>
+</html>

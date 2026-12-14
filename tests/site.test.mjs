@@ -26,7 +26,7 @@ const stationsWith = (sel) => page.eval(`[...document.querySelectorAll('.a-st')]
 test('AC1 Home shows every section with the approved content', async () => {
   await page.goto(`${base}/index.html`);
   assert.equal((await texts('h1'))[0], 'Yatin Bodke');
-  assert.match((await texts('.a-lede'))[0], /^Product manager, with 17 years across product management and business analysis\./);
+  assert.match((await texts('.a-lede'))[0], /^Lead product manager, with 17 years across product management and business analysis\./);
   assert.equal((await texts('#workflow h2'))[0], "Yatin's Product Builder Workflow");
   assert.deepEqual(await texts('.a-facts li'), ['10 stages', '9 skills (playbooks)', '4 independent checkers I designed', '1 rulebook for the AI']);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('.a-st')].map(li => li.dataset.name)`),

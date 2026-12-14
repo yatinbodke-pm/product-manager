@@ -26,7 +26,8 @@ Not approved yet. See `docs/design/home-options.html`.
   - **B · Decision dossier:** an editorial serif look, a decision memo on Home, a ledger with "Decision:" rows.
   - **C · Control room:** a console with an outcome board, a pipeline with amber "Human gate" and green "Checked" labels, and a Now/next strip.
 - **Decided 13 Dec 2026:** skip `/plan-app` and go straight to design. Hosting is GitHub Pages only. The Expense Tracker is a hobby demo, never the highlight. The Home opener and proof come from the CV (the abandonment call, 3M+, ~98%, 15–20%, ~80%). There is no "Open to roles" line, so the current employer doesn't see a job search.
-- **Next session (Yatin asked):** show the round-1 options again (open `docs/design/home-options.html` in the browser pane, with a 3-line recap of A/B/C), then let him pick or mix. After the pick: storyboard all 6 sections, then record the tokens here.
+- **Update 14 Dec 2026:** `ui-design` and `design-options` were upgraded (audience's-world method, "the usual" card, ban list, real fonts, quality bar). Round 1 breaks some of the new rules (side bars on boxes, small labels above headings, monospace stage numbers, a ◆ symbol as an icon, system fonts), so it gets rebuilt as round 2 before Yatin picks, with his OK.
+- **Next session (Yatin asked):** show the options again (open `docs/design/home-options.html` in the browser pane, with a 3-line recap of A/B/C), then let him pick or mix. After the pick: storyboard all 6 sections, then record the tokens here.
 - **Open, for Yatin to decide:**
   1. Which option, or which mix.
   2. Approve the opener wording ("Where do you start?" with "Redesign the whole journey" / "Measure where they drop off"; the first is the reader's guess, not a rejected option from the CV).

@@ -71,13 +71,13 @@ body{margin:0}
 .a-plate{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:18px;font-stretch:108%;margin:0 0 8px;line-height:1.25}
 .a-proof{padding:40px 0 0}
 .a-nums{display:grid;grid-template-columns:1fr;gap:24px;margin-top:12px}
-.a-nums div{border-top:4px solid var(--ink);padding-top:8px}
+.a-nums>div{border-top:4px solid var(--ink);padding-top:8px}
+.a-nums h3{margin:0;font-size:inherit}
+.a-nums dl{margin:12px 0 0;display:grid;grid-template-columns:78px 1fr;gap:8px 12px;font-size:15px;line-height:1.5}
+.a-nums dt{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.a-nums dd{margin:0;color:var(--ink)}
+.a-nums dd.w{font-weight:800}
 .a-nums strong{text-wrap:balance;display:block;font-size:28px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.a-nums h3{font-size:16px;margin:8px 0 0}
-.a-nums p{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0}
-.a-flow{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px}
-.a-flow li{font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;color:var(--ink)}
-.a-flow li+li::before{content:'→ ';color:var(--muted)}
 .a-door{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0;padding:24px 20px;background:var(--ink);color:#fff!important;text-decoration:none!important;border-radius:12px}
 .a-door strong{display:block;font-size:30px;font-weight:800;font-stretch:112%;line-height:1}
 .a-door span{display:block;margin-top:8px;font-size:15px;opacity:.85}
@@ -128,9 +128,7 @@ body{margin:0}
   .a-panel h3{font-size:24px}
   .a-nums{grid-template-columns:repeat(2,1fr);gap:32px 40px}
   .a-nums strong{font-size:40px}
-  .a-nums p{font-size:15px}
-  .a-nums h3{font-size:18px}
-  .a-door{padding:40px;margin-top:64px}
+      .a-door{padding:40px;margin-top:64px}
   .a-door strong{font-size:clamp(40px,4.4vw,56px)}
   .a-foot{padding:40px}
   .a-foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}

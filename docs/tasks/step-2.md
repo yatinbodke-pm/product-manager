@@ -12,7 +12,7 @@ Restated: Home and Experience become one page in this order: Intro → Results �
 - **AC16** (added 14 Dec 2026, Yatin) Every page's footer says, in readable text (heading at least 22px, body at least 16px), "Built with Yatin's Product Builder Workflow", with a link to the workflow. The 2010–2015 block looks like the other roles (no shading, same year size).
 
 ## Decisions
-- The expense-tracker side note moves to the end of "How I work with AI": it is evidence for the toolkit, and the Experience door it followed is gone.
+- The expense-tracker side note moved to the end of "How I work with AI"; Yatin then removed it (14 Dec 2026).
 - On narrow phones the four menu links scroll sideways inside the menu (the page itself never scrolls sideways).
 
 ## Tasks

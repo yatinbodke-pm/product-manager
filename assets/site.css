@@ -77,8 +77,6 @@ body{margin:0}
 .a-door span{display:block;margin-top:8px;font-size:15px;opacity:.85}
 .a-door .ic{font-size:32px}
 .a-door:hover strong{text-decoration:underline}
-.a-demo{margin:40px 0 0;font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--rule)}
-.a-demo b{color:var(--ink)}
 .a-foot{margin-top:40px;padding:28px 20px 40px;border-top:6px solid var(--ink)}
 .a-foot h2{font-size:22px}
 .a-foot nav{display:flex;gap:24px;font-weight:700;font-size:18px}

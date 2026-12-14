@@ -43,7 +43,7 @@ test('AC1 Home shows every section with the approved content', async () => {
     'Let the data choose the next change', 'Check against reality, not assurances']);
   assert.deepEqual(await texts('.a-nums strong'), ['17 years', '3M+', '50–60% to ~10–15%', '~98%', '15–20%', '~80%']);
   assert.equal((await texts('#experience h2'))[0], 'Experience');
-  assert.match((await texts('.a-demo'))[0], /^A side note\..*no real users/);
+  assert.equal(await page.eval(`document.body.textContent.includes('side note')`), false, 'side note removed (Yatin, 14 Dec 2026)');
   assert.equal((await texts('#contact h2'))[0], 'Contact');
 });
 

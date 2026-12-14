@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: storyboard, option A (The Line)</title>
+<!-- shortcut: fonts load from Google for this review page only; the real site self-hosts them (build step). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* ============ Storyboard deck (not the site) ============ */
+:root{--d-bg:#ECEEF2;--d-ink:#1A1D22;--d-muted:#555C69;--d-line:#D3D8DF;--d-focus:#1559C7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--d-bg);color:var(--d-ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.deck{max-width:1360px;margin:0 auto;padding:32px 20px 80px}
+.deck > h1{font-size:32px;line-height:1.15;margin:0 0 8px}
+.deck > h2{font-size:22px;margin:48px 0 8px}
+.deck > p{max-width:75ch;color:var(--d-muted)}
+.deck > p a{color:var(--d-focus)}
+.d-card{background:#fff;border:1px solid var(--d-line);border-radius:12px;padding:16px 20px;max-width:900px}
+.d-card ul{margin:0;padding-left:20px}
+.flow{display:flex;flex-wrap:wrap;gap:24px 0;align-items:flex-start}
+.step{width:390px;margin-right:12px}
+.arrow{width:36px;align-self:center;color:var(--d-muted);margin-right:12px;flex:none}
+.arrow svg{width:36px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step-h{display:flex;gap:10px;align-items:baseline;margin:0 0 4px}
+.step-h b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--d-ink);color:#fff;font-size:14px}
+.step-h > h3{margin:0;font-size:17px}
+.step > p{margin:0 0 8px;font-size:14px;color:var(--d-muted);min-height:42px}
+.state .step-h b{background:#C4500C}
+.frame{position:relative;width:390px;height:760px;overflow:auto;border-radius:28px;border:1px solid #C5CBD4;box-shadow:0 10px 30px rgba(20,24,31,.12);container-type:inline-size;background:#fff}
+.frame:focus-visible{outline:3px solid var(--d-focus);outline-offset:3px}
+.wide .step{width:100%;max-width:1280px}
+.wide .frame{width:100%;height:820px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ============ Option A · The Line ============ */
+.a{--paper:#FFFFFF;--ink:#111418;--muted:#555D6B;--rule:#E2E5EA;--blue:#1559C7;--green:#0B7A47;--orange:#C4500C;
+  font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100%}
+.a ::selection{background:var(--blue);color:#fff}
+.a a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.a :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.a h2{font-size:28px;line-height:1.1;font-weight:800;font-stretch:108%;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.a-in{padding:0 20px;max-width:1200px;margin:0 auto}
+.a-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule);font-weight:600;font-size:15px}
+.a-top nav{display:flex;gap:20px}
+.a-top a{text-decoration:none;padding:10px 0}
+.a-top a:hover{text-decoration:underline}
+.a-hero{padding:44px 0 8px}
+.a-name{font-size:72px;line-height:.86;font-weight:800;font-stretch:118%;letter-spacing:-.025em;margin:0 0 24px;text-transform:uppercase}
+.a-lede{font-size:20px;line-height:1.4;margin:0;max-width:34ch;text-wrap:pretty}
+.a-map{padding:40px 0 8px}
+.a-tag{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.a h2.a-wf{font-size:40px;line-height:.95;font-stretch:115%;margin:0 0 10px}
+.a-wf-sub{font-size:18px;font-weight:600;margin:0 0 8px}
+.a-facts{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.a-facts li{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.a-facts strong{font-weight:800;font-stretch:90%;font-size:16px;margin-right:2px}
+.a-pill{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;line-height:1.4;white-space:nowrap}
+.a-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.a-legend span{display:inline-flex;align-items:center;gap:6px}
+.a-legend i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.a-legend .ix{width:16px;height:16px;border-radius:50%;border:4px solid var(--ink);background:#fff}
+.a-line{list-style:none;margin:8px 0 0;padding:0}
+.a-st{position:relative}
+.a-st.g-decide{--c:var(--blue)} .a-st.g-make{--c:var(--green)} .a-st.g-show{--c:var(--orange)}
+.a-st::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:6px;background:var(--c)}
+.a-st:first-child::before{top:26px}
+.a-st:last-child::before{bottom:calc(100% - 26px)}
+.a-st button{appearance:none;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;display:grid;grid-template-columns:30px 1fr;column-gap:14px;padding:6px 0;border-radius:6px}
+.a-dw{grid-row:span 2;height:40px;display:grid;place-items:center;position:relative;z-index:1}
+.a-dot{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--c);transition:transform .15s ease-out}
+.gate .a-dot{width:30px;height:30px;border:6px solid var(--ink)}
+.a-nm{font-weight:700;font-size:19px;font-stretch:106%;display:flex;align-items:center;gap:6px;padding-top:6px}
+.a-q{color:var(--muted);font-size:14px;line-height:1.35}
+.a-st button:hover .a-dot{transform:scale(1.15)}
+.a-st button[aria-pressed="true"] .a-nm{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--c)}
+.a-st button[aria-pressed="true"] .a-dot{background:var(--c)}
+.gate button[aria-pressed="true"] .a-dot{background:var(--ink)}
+.a-panel{margin:8px 0 12px 44px;padding:16px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-size:15px}
+.a-panel h3{margin:0 0 6px;font-size:18px;font-stretch:106%}
+.a-panel p{margin:6px 0}
+.a-panel .gt{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.a-return{display:flex;gap:12px;align-items:center;margin:20px 0 0;padding:14px 16px;border:2px dashed var(--muted);border-radius:10px;font-size:15px}
+.a-return .ic{font-size:28px;flex:none}
+.a-notice{margin:40px 0 0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.a-notice > h2{background:var(--ink);color:#fff;margin:0;padding:12px 16px;font-size:22px}
+.a-notice > p{margin:0;padding:12px 16px 0;color:var(--muted);font-size:15px}
+.a-notice ul{list-style:none;margin:0;padding:0 16px 8px}
+.a-notice li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.a-notice li:last-child{border-bottom:0}
+.a-notice b{display:block;font-size:16px;margin-bottom:2px}
+.a-notice .why{display:block;color:var(--muted);margin-top:4px}
+.a-notice .why strong{color:var(--ink)}
+.a-notice h3{margin:4px 16px 0;padding-top:12px;border-top:2px solid var(--ink);font-size:17px}
+.a-think{padding:48px 0 0}
+.a-pr{margin:20px 0 0}
+.a-plate{display:inline-block;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:18px;font-stretch:108%;margin:0 0 8px;line-height:1.25}
+.a-pr dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:4px 12px;font-size:15px}
+.a-pr dt{font-weight:700;color:var(--muted)}
+.a-pr dd{margin:0}
+.a-proof{padding:48px 0 0}
+.a-nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:16px}
+.a-nums div{border-top:6px solid var(--ink);padding-top:8px}
+.a-nums strong{text-wrap:balance;display:block;font-size:34px;line-height:1;font-weight:800;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.a-nums span{font-size:14px;color:var(--muted);display:block;margin-top:6px}
+.a-door{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0;padding:24px 20px;background:var(--ink);color:#fff!important;text-decoration:none!important;border-radius:12px}
+.a-door strong{display:block;font-size:30px;font-weight:800;font-stretch:112%;line-height:1}
+.a-door span{display:block;margin-top:8px;font-size:15px;opacity:.85}
+.a-door .ic{font-size:32px}
+.a-door:hover strong{text-decoration:underline}
+.a-demo{margin:40px 0 0;font-size:15px;color:var(--muted);padding-top:16px;border-top:1px solid var(--rule)}
+.a-demo b{color:var(--ink)}
+.a-foot{margin-top:40px;padding:28px 20px 40px;border-top:6px solid var(--ink)}
+.a-foot h2{font-size:22px}
+.a-foot nav{display:flex;gap:24px;font-weight:700;font-size:18px}
+.a-foot nav a{padding:8px 0}
+.a-foot p{font-size:13px;color:var(--muted);margin:16px 0 0}
+/* A · experience */
+.a-xh{padding:40px 0 16px}
+.a-xh h1{font-size:44px;line-height:.9;font-weight:800;font-stretch:112%;text-transform:uppercase;margin:0 0 16px;letter-spacing:-.02em}
+.a-xh p{font-size:17px;max-width:52ch;margin:0}
+.a-role{padding:28px 0 8px;border-top:6px solid var(--ink);margin-top:24px}
+.a-role h2{font-size:22px;margin:0}
+.a-role .meta{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.a-stops{list-style:none;margin:0;padding:0}
+.a-stops li{position:relative;padding:12px 0 16px 34px}
+.a-stops li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:4px;background:var(--rule)}
+.a-stops li::after{content:"";position:absolute;left:0;top:16px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ink);box-sizing:border-box}
+.a-stops h3{font-size:18px;margin:0 0 4px;font-stretch:104%;line-height:1.25}
+.a-stops p{margin:4px 0;font-size:15px}
+.a-stops .res{font-weight:700}
+.a-stops .res strong{font-size:22px;font-stretch:85%;font-weight:800}
+@container (min-width:760px){
+  .a-top{padding:18px 40px}
+  .a-in{padding:0 40px}
+  .a-hero{padding:72px 0 16px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+  .a-name{font-size:150px;margin:0}
+  .a-lede{font-size:24px}
+  .a-map{padding-top:64px}
+  .a h2.a-wf{font-size:72px}
+  .a-wf-sub{font-size:22px}
+  .a-nm{flex-wrap:wrap}
+  .a-line{display:grid;grid-template-columns:repeat(10,1fr);margin-top:16px}
+  .a-st::before{left:0;right:0;top:23px;bottom:auto;width:auto;height:6px}
+  .a-st:first-child::before{left:50%;top:23px}
+  .a-st:last-child::before{right:50%;bottom:auto}
+  .a-st button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 4px;row-gap:6px}
+  .a-dw{grid-row:auto;height:52px}
+  .a-nm{padding-top:0;font-size:17px;justify-content:center}
+  .a-q{font-size:13px}
+  .a-panel{margin:16px 0 0;display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;align-items:start;padding:20px 24px}
+  .a-panel h3{font-size:24px}
+  .a-two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .a-notice{margin-top:64px}
+  .a-think{padding-top:64px}
+  .a-prs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px}
+  .a-pr dl{grid-template-columns:1fr;gap:0}
+  .a-pr dd{margin-bottom:8px}
+  .a-nums{grid-template-columns:repeat(3,1fr);gap:32px}
+  .a-nums strong{font-size:52px}
+  .a-door{padding:40px;margin-top:64px}
+  .a-door strong{font-size:56px}
+  .a-foot{padding:40px}
+  .a-foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .a-xh h1{font-size:120px}
+  .a-role{display:grid;grid-template-columns:300px 1fr;gap:40px}
+  .a-role-meta{position:sticky;top:16px;align-self:start}
+}
+
+/* ---- changes for the storyboard (Yatin, 14 Dec 2026) ---- */
+.a-how{padding:48px 0 0}
+.a-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:28px}
+.a-steps li{display:grid;gap:6px}
+.a-steps .a-plate{justify-self:start}
+.a-steps p{margin:0;font-size:16px;max-width:60ch;text-wrap:pretty}
+.a-steps .ex{font-size:15px;padding-top:8px;border-top:2px solid var(--ink)}
+.a-steps .ex strong{font-weight:800}
+.a-nojs .a-st button{cursor:default}
+.a-nojs .a-desc{font-size:14px;margin:0 0 10px 44px;color:var(--ink)}
+@container (min-width:760px){.a-nojs .a-desc{margin:0 6px;text-align:center;font-size:12px}}
+.a-404{padding-top:64px;padding-bottom:40px}
+.a-404 h1{font-size:64px;line-height:.9;font-weight:800;font-stretch:118%;text-transform:uppercase;margin:0 0 16px}
+.a-404 p{font-size:18px;max-width:34ch}
+.a-404 .a-door{margin-top:24px}
+@container (min-width:760px){
+  .a-steps{grid-template-columns:repeat(2,1fr);gap:40px 48px}
+  .a-how{padding-top:72px}
+  .a-404 h1{font-size:120px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+</svg>
+<main class="deck">
+  <h1>Portfolio · storyboard · A · The Line</h1>
+  <p>Every screen of the site in the chosen design, in the order a visitor meets them. Numbers in black are screens; numbers in orange are special states. Each phone scrolls on its own. The previous version is kept: <a href="portfolio-options-r2.html">round 2 options</a> (also in git history).</p>
+  <div class="d-card">
+    <b>Changed from round 2, as you asked:</b>
+    <ul>
+      <li>A is the chosen direction.</li>
+      <li>"Service changes" (the version history) is removed. One short "loop back" line stays, so the toolkit still reads as something that improves.</li>
+      <li>"How I think" is now <b>"How I build products"</b>: 7 plain steps of how real product work happens, each with a real example from your CV. No "At work / With AI" split, and no AI links.</li>
+    </ul>
+  </div>
+
+  <h2>Phone (390 px)</h2>
+  <div class="flow" id="flow"></div>
+
+  <h2>Desktop (1280 px)</h2>
+  <div class="flow wide" id="flow-wide"></div>
+</main>
+
+<template id="t-home">
+  <div class="site a">
+    <header class="a-top"><a href="#">Yatin Bodke</a><nav aria-label="Main"><a href="#" data-go="exp">Experience</a><a href="#" data-go="contact">Contact</a></nav></header>
+    <div class="a-in">
+      <section class="a-hero">
+        <h1 class="a-name">Yatin<br>Bodke</h1>
+        <p class="a-lede">Product manager, with 17 years across product management and business analysis. Now I build with AI: it does the work, independent checkers verify it, and I make every call.</p>
+      </section>
+      <section class="a-map" data-sec="map">
+        <h2 class="a-wf">Yatin's Product Builder Workflow</h2>
+        <p class="a-wf-sub">How I work with AI: my own AI toolkit, built on Claude Code.</p>
+        <p class="a-tag">From idea to tested product, with a human deciding at every gate. Tap a station to see what happens there.</p>
+        <ul class="a-facts" aria-label="What is in the toolkit"><li><strong>10</strong> stages</li><li><strong>9</strong> skills (playbooks)</li><li><strong>5</strong> sub-agents I designed</li><li><strong>1</strong> rulebook for the AI</li></ul>
+        <div class="a-legend" data-sec="line">
+          <span><i style="background:var(--blue)"></i>Decide</span>
+          <span><i style="background:var(--green)"></i>Make</span>
+          <span><i style="background:var(--orange)"></i>Show</span>
+          <span><b class="ix"></b>I decide here</span>
+          <span><svg class="ic"><use href="#i-shield"/></svg>Checked independently</span>
+          <span><b class="a-pill">Sub-agent</b>An independent AI checker I designed</span>
+        </div>
+        <ol class="a-line"></ol>
+        <div class="a-panel" aria-live="polite"></div>
+        <p class="a-return"><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg><span><b>The loop back.</b> After every project: a short retro, one change at a time, proven on the next project.</span></p>
+      </section>
+      <section class="a-how" data-sec="how">
+        <h2>How I build products</h2>
+        <p class="a-tag">My approach, from the first conversation with leaders to results we can measure.</p>
+        <ol class="a-steps"></ol>
+      </section>
+      <section class="a-proof" data-sec="proof">
+        <h2>Results from 17 years</h2>
+        <div class="a-nums"></div>
+      </section>
+      <a class="a-door" href="#" data-go="exp"><span><strong>Experience</strong><span>The problems I solved, what I did, and what changed.</span></span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+      <p class="a-demo"></p>
+    </div>
+    <footer class="a-foot" data-sec="contact"><div class="a-foot-in"><div><h2>Contact</h2><nav aria-label="Contact"><a href="https://www.linkedin.com/in/yatinbodke">LinkedIn</a><a href="#">Email</a></nav></div><p>This site is being made with the same workflow.</p></div></footer>
+  </div>
+</template>
+
+<template id="t-exp">
+  <div class="site a">
+    <header class="a-top"><a href="#">Yatin Bodke</a><nav aria-label="Main"><a href="#">How I work</a><a href="#">Contact</a></nav></header>
+    <div class="a-in">
+      <section class="a-xh"><h1>Experience</h1><p>17 years across product management and business analysis. Each stop is a problem I was handed, what I did, and what changed. Employers are shown by sector.</p></section>
+      <div class="a-roles"></div>
+      <a class="a-door" href="#" data-sec="back"><span><strong>How I work</strong><span>Back to the workflow and my approach.</span></span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+    </div>
+    <footer class="a-foot"><div class="a-foot-in"><div><h2>Contact</h2><nav aria-label="Contact"><a href="https://www.linkedin.com/in/yatinbodke">LinkedIn</a><a href="#">Email</a></nav></div></div></footer>
+  </div>
+</template>
+
+<template id="t-404">
+  <div class="site a">
+    <header class="a-top"><a href="#">Yatin Bodke</a><nav aria-label="Main"><a href="#">Experience</a><a href="#">Contact</a></nav></header>
+    <div class="a-in a-404">
+      <h1>Not on<br>this line</h1>
+      <p>This page doesn't exist, or the link is old. Everything on the site is one tap from the home page.</p>
+      <a class="a-door" href="#"><span><strong>Home</strong><span>The workflow, my approach and my experience.</span></span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+    </div>
+  </div>
+</template>
+
+<script>
+const STAGES=[
+ {n:'Think',q:'What should we build, and why?',g:'decide',gate:'I decide: build it or drop it',out:'Brainstorm the problem: who has it, how big it is, the risks, and whether it is worth building (a business case). If the idea needs testing, a quick throwaway prototype.'},
+ {n:'Plan',q:'How will we build it?',g:'decide',gate:'I approve the plan',out:'Make the product decisions: the rules the product must follow and exactly what each feature must do. Choose the technology and the architecture (how the parts fit together), then split the work into small steps that can each be tested.'},
+ {n:'Design',q:'How will it look?',g:'decide',gate:'I pick the design',out:'See three very different designs for the key screens and pick one. Then lay out every screen in order, including error and empty screens, before any code is written.'},
+ {n:'Check',q:'Are we ready to build?',g:'make',agent:'Plan reviewer',check:'A plan reviewer that reads only the documents, never the conversation.',out:'Before any code, a reviewer reads only the plan documents, never our conversation, so it can\u2019t share our assumptions. It flags gaps, conflicts and vague rules.'},
+ {n:'Build',q:'Make one step real.',g:'make',out:'The AI builds one small step at a time, with tests. I don\u2019t write the code; I decide what \u201cdone\u201d means for each step.'},
+ {n:'Review',q:'Is the risky code right?',g:'make',agent:'Code reviewer',check:'A read-only reviewer on high-risk steps. Every finding needs a concrete failing case.',out:'For risky steps (sign-in, payments, personal data, AI features), a reviewer checks the code but can\u2019t change it. Every problem it raises must show a real case where things break.'},
+ {n:'Test',q:'Does it work?',g:'make',agent:'Tester',gate:'I accept each step',check:'A tester that never changes the app code, and a fresh test run.',out:'A separate tester checks the step against what it must do, including in a real browser, and writes a dated report. It is never allowed to change the app\u2019s code.'},
+ {n:'Fresh eyes',q:'Is it easy to use?',g:'show',agent:'Simulated user',check:'A simulated first-time user at milestones. An AI persona, not user testing.',out:'At milestones, a simulated first-time user tries the product and reports what confused them. It is an AI persona, not real user testing.'},
+ {n:'Audit',q:'Is it safe to show?',g:'show',gate:'Nothing goes public without my OK',check:'A whole-codebase audit before anything is shown.',out:'Before anything is shown, a read-only check of the whole product: security holes, what could break under real use, shortcuts we took, and what can be deleted.'},
+ {n:'Story',q:'What did I build and learn?',g:'show',out:'Write up what was built and learned (a case study), hold a short retro, and decide what to change in the toolkit next.'}
+];
+const APPROACH=[
+ {t:'Agree the why with the people who fund it',d:'I start with senior stakeholders and sponsors: the vision, the goal and what success looks like. Then I turn it into a roadmap everyone can see, and keep it alive with product updates every two weeks and roadmap reviews every two months.',ex:'Kept leaders, sponsors and delivery teams across the UK and India agreed on priorities and trade-offs.'},
+ {t:'Prove the problem before building',d:'Discovery first: user research, interviews, personas and design workshops, with prototypes tested over several sessions. Then an alpha stage to check the problem is practical to solve. Only then do we commit to build.',ex:'A business case with solid backing from users before we committed to build.'},
+ {t:'Start small, then grow',d:'I define the smallest product that proves the idea (the MVP), launch it, onboard users and grow it from what we learn.',ex:'A national healthcare platform taken from zero to 35,000+ job postings a month and 3M+ applications a year.'},
+ {t:'Write it down so everyone builds the same thing',d:'This comes from my years as a business analyst. I write epics, user stories and clear acceptance criteria, so engineers, testers and designers share one picture of “done”.',ex:'Role-based access, a volunteer portal and eligibility questions that screen people before manual review, all specified before the build.'},
+ {t:'One agreed way to decide what comes next',d:'When business, engineering, architecture and data teams all want different things first, I agree one prioritisation method with them, and settle sensitive-data rules with the data-protection team early.',ex:'One agreed way of deciding what came first, with the backlog aligned to the roadmap.'},
+ {t:'Let the data choose the next change',d:'I set clear measures (completion rate, drop-off at each step, time to fill), fix the worst step first, then the next, and keep tracking to make sure the gain is real.',ex:'Applicants giving up fell from 50–60% to about 10–15%, and held across a year.'},
+ {t:'Check against reality, not assurances',d:'When numbers look wrong, I trace them against the real data with engineers before anyone rebuilds anything, and test with realistic scenarios.',ex:'8–9 critical reports made fully accurate, and about 98% faster.'}
+];
+const PROOF=[
+ ['17 years','across product management and business analysis'],
+ ['3M+','applications a year on a national platform I led from zero to one'],
+ ['50–60% → ~10–15%','applicants abandoning, held across a year of tracking'],
+ ['~98%','faster critical reports, now fully accurate'],
+ ['15–20%','faster visa processing across countries'],
+ ['~80%','less manual work in recruitment']
+];
+const DEMO='<b>A side note.</b> The toolkit’s first full test was a hobby project, an expense tracker: 8 independently tested steps, 337 passing tests, about two days. It is a demo with no real users; AI wrote the code and I made every product decision. What it doesn’t prove yet: the toolkit has been used end to end on one build.';
+const ROLES=[
+ {role:'Lead Product Manager',sector:'Healthcare, national scale',yrs:'2020–now',stories:[
+  {h:'Half of applicants gave up before finishing',p:'50–60% of candidates abandoned their applications.',did:'I set KPIs for completion, drop-off by stage and time to fill. With UX and engineers I ran research and journey experiments and fixed the journey step by step.',call:'Measure where they drop off, then fix the worst step first.',res:'Abandonment fell to about 10–15% and held across a year.',big:'~10–15%'},
+  {h:'One national platform, from zero',p:'Healthcare employers needed one place to manage vacancies and reach candidates.',did:'I defined the MVP, owned the roadmap, requirements and strategy, and supported the go-to-market and onboarding.',call:'Define a small MVP first, then grow it.',res:'35,000+ job postings a month and 3M+ applications a year.',big:'3M+'},
+  {h:'Critical reports showed the wrong figures',p:'8–9 critical reports were wrong because of flawed query logic.',did:'With engineers, I traced each report against the real data, then rebuilt the logic with realistic test scenarios.',call:'Trace every report against real data before rebuilding.',res:'Fully accurate, and about 98% faster: from over a minute to a few seconds.',big:'~98%'},
+  {h:'Every team wanted something different first',p:'Business, engineering, architecture and data teams each had their own priorities.',did:'I agreed a prioritisation method with architecture and data, and agreed the data-protection policies for sensitive data.',call:'One agreed way to decide what comes first.',res:'One agreed way of deciding what comes first, and a backlog aligned to the roadmap.',big:''}
+ ]},
+ {role:'Senior Manager, Products and Solutions',sector:'Payments and fleet loyalty',yrs:'2019–2020',stories:[
+  {h:'Campaigns were slow to set up',p:'Setting up a loyalty campaign took too long.',did:'With UX and marketing I redesigned campaign management, and designed a tiered loyalty engine for wallet reloads.',call:'Redesign the setup flow with the people who use it.',res:'Campaign setup time halved, with better targeting.',big:'½'}
+ ]},
+ {role:'Senior Manager, Business Transformation',sector:'Visa services, many countries',yrs:'2018–2019',stories:[
+  {h:'Every country ran on a different system',p:'Fragmented systems made delivery inconsistent across countries.',did:'I led the move to one common platform with configurable workflows, and redesigned key steps from direct user feedback.',call:'One platform, configured per country, not one build per country.',res:'Processing time down 15–20%; drop-offs down about 15%.',big:'15–20%'}
+ ]},
+ {role:'Product Owner',sector:'Recruitment and online exams',yrs:'2015–2018',stories:[
+  {h:'Recruitment ran on manual work',p:'Matching talent to roles took heavy manual effort.',did:'I led discovery and the redesign of an online talent-matching workflow, alongside a legacy system overhaul.',call:'Redesign the workflow, not just the screens.',res:'About 80% less manual effort.',big:'~80%'}
+ ]}
+];
+const EARLIER='Earlier: business analyst roles in software and capital markets (2011–2015), where end-of-day processing became 75% faster; software programmer (2010–2011).';
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=id=>`<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+function detail(s){
+  return `<p>${s.out}</p><div>${s.agent?`<p class="gt">${ic('shield')}<span>Checked by a sub-agent I designed: the ${s.agent.toLowerCase()}. It works separately from the AI that builds.</span></p>`:(s.check?`<p class="gt">${ic('shield')}<span>A read-only check, separate from the build.</span></p>`:'')}${s.gate?`<p class="gt">${ic('user')}<span>${s.gate}.</span></p>`:''}${!s.check&&!s.gate?'<p>No gate here: the work flows on.</p>':''}</div>`;
+}
+function mountHome(frame,opt){
+  frame.append($('#t-home').content.cloneNode(true));
+  const root=frame, line=$('.a-line',root), panel=$('.a-panel',root);
+  line.innerHTML=STAGES.map((s,i)=>`<li class="a-st g-${s.g}${s.gate?' gate':''}"><button type="button" aria-pressed="false" data-i="${i}"><span class="a-dw"><span class="a-dot"></span></span><span class="a-nm">${s.n}${s.check?ic('shield'):''}${s.agent?'<b class="a-pill">Sub-agent</b>':''}${s.gate?'<span class="sr"> (I decide here)</span>':''}</span><span class="a-q">${s.q}</span></button>${opt.nojs?`<div class="a-desc">${s.out}</div>`:''}</li>`).join('');
+  function show(i){const s=STAGES[i];panel.innerHTML=`<h3>${s.n}</h3>`+detail(s);
+    $$('button',line).forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+    const li=$('[aria-pressed="true"]',line).closest('li');
+    if(frame.clientWidth>=760) line.after(panel); else li.append(panel);}
+  if(opt.nojs){root.firstElementChild.classList.add('a-nojs');panel.remove();}
+  else{line.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(opt.station??0);}
+  $('.a-steps',root).innerHTML=APPROACH.map(a=>`<li><h3 class="a-plate">${a.t}</h3><p>${a.d}</p><p class="ex"><strong>For example:</strong> ${a.ex}</p></li>`).join('');
+  $('.a-nums',root).innerHTML=PROOF.map(([n,l])=>`<div><strong>${n}</strong><span>${l}</span></div>`).join('');
+  $('.a-demo',root).innerHTML=DEMO;
+}
+function mountExp(frame){
+  frame.append($('#t-exp').content.cloneNode(true));
+  $('.a-roles',frame).innerHTML=ROLES.map(r=>`<section class="a-role"><div class="a-role-meta"><h2>${r.role}</h2><p class="meta">${r.sector} · ${r.yrs}</p></div><ol class="a-stops">${r.stories.map(s=>`<li><h3>${s.h}</h3><p>${s.p} ${s.did}</p><p class="res">${s.big?`<strong>${s.big}</strong> · `:''}${s.res}</p></li>`).join('')}</ol></section>`).join('')+`<p class="a-demo">${EARLIER}</p>`;
+}
+function mount404(frame){frame.append($('#t-404').content.cloneNode(true));}
+
+const ARROW='<div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h30"/><path d="m24 5 8 7-8 7"/></svg></div>';
+const PHONE=[
+ {n:1,t:'Home · first view',p:'Your name, who you are in one line, and the workflow heading with its facts.',m:f=>mountHome(f,{}),at:null},
+ {n:2,t:'Home · the line, a station tapped',p:'The visitor taps Test: what happens there, the sub-agent that checks it, and your gate.',m:f=>mountHome(f,{station:6}),at:'line'},
+ {n:3,t:'Home · How I build products',p:'Your approach in 7 plain steps, each with a real example from your work.',m:f=>mountHome(f,{}),at:'how'},
+ {n:4,t:'Home · results, Experience, contact',p:'Six real numbers, the door to Experience, one honest note on the demo, and contact.',m:f=>mountHome(f,{}),at:'proof'},
+ {n:5,t:'Experience · top',p:'Its own page: roles by title and sector; each story is problem, what you did, result.',m:f=>mountExp(f),at:null},
+ {n:6,t:'Experience · end',p:'Earlier roles in one line, then a way back to how you work, and contact.',m:f=>mountExp(f),at:'back'},
+ {n:'S1',t:'State · page not found',p:'A wrong or old link. Says what happened and gives one clear way home.',m:f=>mount404(f),at:null,state:true},
+ {n:'S2',t:'State · JavaScript off',p:'Tapping can\u2019t work, so every station shows its description openly. Nothing is hidden.',m:f=>mountHome(f,{nojs:true}),at:'line',state:true}
+];
+const WIDE=[
+ {n:1,t:'Desktop · Home',p:'Same content; the line runs across the page and the tapped station opens below it.',m:f=>mountHome(f,{station:6}),at:null},
+ {n:5,t:'Desktop · Experience',p:'Role details stay pinned on the left while the stories scroll on the right.',m:f=>mountExp(f),at:null}
+];
+function build(list,host){
+  list.forEach((s,i)=>{
+    if(i) host.insertAdjacentHTML('beforeend',ARROW);
+    const st=document.createElement('section');st.className='step'+(s.state?' state':'');
+    st.innerHTML=`<div class="step-h"><b>${s.n}</b><h3>${s.t}</h3></div><p>${s.p}</p>`;
+    const f=document.createElement('div');f.className='frame';f.tabIndex=0;f.setAttribute('role','region');f.setAttribute('aria-label',`Screen ${s.n}: ${s.t}`);
+    st.append(f);host.append(st);s.m(f);s.frame=f;
+    $$('a[href="#"]',f).forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+  });
+}
+build(PHONE,$('#flow'));build(WIDE,$('#flow-wide'));
+function scrollAll(){[...PHONE,...WIDE].forEach(s=>{if(s.at){const el=$(`[data-sec="${s.at}"]`,s.frame);s.frame.scrollTop=el.offsetTop-12;}})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(scrollAll);
+</script>
+</body>
+</html>

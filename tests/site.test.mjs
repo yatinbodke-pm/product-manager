@@ -9,6 +9,7 @@ import { launch } from './helpers/browser.mjs';
 const PAGES = ['index.html', '404.html'];
 const EMAIL = 'yatin.bodke@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
+const GOOGLE_POLICY = 'https://policies.google.com/technologies/partner-sites';
 const SITE_URL = 'https://yatinbodke-pm.github.io/product-manager/';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
@@ -118,13 +119,13 @@ test('AC5 Email and LinkedIn are easy to find on every page; Copy email works', 
   assert.equal(await page.eval('navigator.clipboard.readText()'), EMAIL);
 });
 
-test('AC6 Every internal link and anchor works; outside links are only LinkedIn and email', () => {
+test('AC6 Every internal link and anchor works; outside links are only LinkedIn, the Google privacy page and email', () => {
   for (const p of PAGES) {
     const html = read(p);
     const ids = (f) => new Set([...read(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, attr] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (attr === SITE_URL) continue; // canonical address, not a link a reader follows
-      if (/^https?:/.test(attr)) { assert.equal(attr, LINKEDIN, `${p}: unexpected outside link ${attr}`); continue; }
+      if (/^https?:/.test(attr)) { assert.ok([LINKEDIN, GOOGLE_POLICY].includes(attr), `${p}: unexpected outside link ${attr}`); continue; }
       if (attr.startsWith('mailto:')) { assert.equal(attr, `mailto:${EMAIL}`, `${p}: mailto`); continue; }
       const [file, hash] = attr.split('#');
       const target = file || p;

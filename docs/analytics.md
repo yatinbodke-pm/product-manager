@@ -1,6 +1,6 @@
 # Analytics plan (step 4)
 
-**Google Analytics 4 only, and only for visitors who click Accept** (Yatin, 15 Dec 2026). Visitors who decline are not counted at all. Details and rules: `docs/tasks/step-4.md`. Status: planned, not built.
+**Google Analytics 4 only, and only for visitors who click Accept** (Yatin, 15 Dec 2026). Visitors who decline are not counted at all. Details and rules: `docs/tasks/step-4.md`. Status: built 15 Dec 2026, not yet live. Allowed values for tests: `tests/fixtures/analytics-values.mjs`.
 
 ## Naming
 GA4 event names only allow letters, digits and underscores, so they use `object_verb` in snake_case (`section_viewed`). That is a deliberate change from the usual "Title Case" naming. Parameters are snake_case. Values are fixed lists only: no names, email or free text.
@@ -9,7 +9,7 @@ Global properties are left out: there is one site, one environment (local never 
 ## Events (only after Accept)
 | Event | Parameters | When |
 |---|---|---|
-| `page_view` (built in) | `page_location` = arrival address with utm codes | After Accept, or on load when already accepted |
+| `page_view` (built in) | `page_location` = site address + only `utm_source` (`linkedin`, `naukri`, `cv`) and `utm_medium` (`referral`); nothing else from the arrival address | After Accept, or on load when already accepted |
 | `element_clicked` | `element_name` (list below) | Click on a tracked element |
 | `section_viewed` | `section_name` | Once per page view, first time on screen |
 | `section_read` | `section_name`, `seconds` (whole number ≥ 1) | When the tab is hidden: active seconds since the last send |

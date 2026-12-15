@@ -29,6 +29,9 @@ npm test
 | `tests/` | Acceptance tests (headless Chrome, no packages) |
 | `docs/design/` | Design options and the approved storyboard |
 
+## Analytics (Google Analytics 4, only after Accept)
+A banner asks each visitor first; nothing from Google loads or is stored before "Accept", and the footer's Privacy section lets them change their mind. It never runs on `localhost` or `127.0.0.1`. Events and rules: `docs/analytics.md`, `docs/tasks/step-4.md`. The tests use `portfolio.test` (mapped to this machine) with Google's script replaced by a stand-in.
+
 ## Share with an interviewer
 To show the site before it is published, use a temporary Cloudflare quick tunnel from your Mac. Starting a tunnel makes the site public while it runs, so decide first.
 1. Terminal window 1, in this folder: `npm start` (port **4173**).

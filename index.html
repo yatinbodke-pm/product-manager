@@ -24,6 +24,11 @@
 </head>
 <body class="a">
 <a class="skip" href="#main">Skip to content</a>
+<div class="a-consent" id="consent" role="region" aria-label="Cookie choice" tabindex="-1" hidden>
+  <h2>Can I count your visit?</h2>
+  <p>I’d love to see which parts of my profile people find useful, so I can keep making them better. Google Analytics sets cookies for this, and I never see who you are. <a href="#privacy">Privacy</a></p>
+  <div class="btns"><button type="button" class="a-copy" data-consent="granted">Accept</button><button type="button" class="a-copy" data-consent="denied">Decline</button></div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <!-- Icons: Lucide (ISC licence) -->
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
@@ -33,15 +38,15 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
 </svg><header class="a-top"><div class="a-top-in">
   <a class="a-brand" href="#top">Yatin Bodke<span class="role"><span class="sr">, </span>Product Manager</span></a>
-  <nav aria-label="Sections"><a href="#workflow">Work with AI</a><a href="#approach">How I build</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-  <div class="a-topcopy"><button type="button" class="a-copy a-copy-sm" data-copy="yatin.bodke@gmail.com" data-status="copy-top" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="lbl">Copy email</span></button><span class="sr" id="copy-top" role="status" aria-live="polite"></span></div>
+  <nav aria-label="Sections"><a href="#workflow" data-track="menu-work-with-ai">Work with AI</a><a href="#approach" data-track="menu-how-i-build">How I build</a><a href="#experience" data-track="menu-experience">Experience</a><a href="#contact" data-track="menu-contact">Contact</a></nav>
+  <div class="a-topcopy"><button type="button" class="a-copy a-copy-sm" data-copy="yatin.bodke@gmail.com" data-status="copy-top" data-track="copy-email-top" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="lbl">Copy email</span></button><span class="sr" id="copy-top" role="status" aria-live="polite"></span></div>
 </div></header>
 <main id="main"><div class="a-in">
   <section class="a-hero" id="top" aria-label="Introduction">
     <h1 class="a-name">Yatin <br>Bodke</h1>
     <div>
       <p class="a-lede">AI-native product manager, with 17 years across product management and business analysis. I build with AI through my own <a href="#workflow">Product Builder Workflow</a>: ideas become tested products faster, checked independently at the key stages, with <span class="a-hl">every product decision still mine</span>.</p>
-      <p class="a-reach"><a href="mailto:yatin.bodke@gmail.com"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>yatin.bodke@gmail.com</a><a href="https://www.linkedin.com/in/yatinbodke/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-go"/></svg>LinkedIn<span class="sr"> (opens in a new tab)</span></a></p>
+      <p class="a-reach"><a href="mailto:yatin.bodke@gmail.com" data-track="email-intro"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>yatin.bodke@gmail.com</a><a href="https://www.linkedin.com/in/yatinbodke/" target="_blank" rel="noopener" data-track="linkedin-intro"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-go"/></svg>LinkedIn<span class="sr"> (opens in a new tab)</span></a></p>
     </div>
   </section>
   <section class="a-proof" id="results" aria-labelledby="proof-h">
@@ -86,14 +91,22 @@
   <div class="a-contact">
     <h2>Contact</h2>
     <p class="lead">The quickest way to reach me is email.</p>
-    <div class="row"><a class="a-email" href="mailto:yatin.bodke@gmail.com">yatin.bodke@gmail.com</a><button type="button" class="a-copy a-copy-sm" data-copy="yatin.bodke@gmail.com" data-status="copy-foot" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="lbl">Copy email</span></button><span class="sr" id="copy-foot" role="status" aria-live="polite"></span></div>
-    <a class="a-li" href="https://www.linkedin.com/in/yatinbodke/" target="_blank" rel="noopener">LinkedIn: linkedin.com/in/yatinbodke<span class="sr"> (opens in a new tab)</span></a>
+    <div class="row"><a class="a-email" href="mailto:yatin.bodke@gmail.com" data-track="email-footer">yatin.bodke@gmail.com</a><button type="button" class="a-copy a-copy-sm" data-copy="yatin.bodke@gmail.com" data-status="copy-foot" data-track="copy-email-footer" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span class="lbl">Copy email</span></button><span class="sr" id="copy-foot" role="status" aria-live="polite"></span></div>
+    <a class="a-li" href="https://www.linkedin.com/in/yatinbodke/" target="_blank" rel="noopener" data-track="linkedin-footer">LinkedIn: linkedin.com/in/yatinbodke<span class="sr"> (opens in a new tab)</span></a>
   </div>
   <div class="a-made">
     <p class="a-made-h">Built with Yatin's Product Builder Workflow</p>
     <p>This portfolio was designed, built and tested with my own AI toolkit: the same stages, human gates and independent checkers. AI wrote the code; I made every product decision.</p>
-    <a href="#workflow">See the workflow<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-go"/></svg></a>
+    <a href="#workflow" data-track="see-the-workflow">See the workflow<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-go"/></svg></a>
   </div>
-</div></footer>
+</div>
+  <div class="a-privacy" id="privacy">
+    <span class="a-ptag">Privacy</span>
+    <p>I’d love to know which parts of my profile are useful to you, so I can keep making them better. Nothing is counted unless you say yes. If you do, Google Analytics keeps small cookies in your browser for up to 13 months and shows me which sections people read, for how long, how far they scroll and what they click, plus where they came from, their approximate location and their device. Google deletes the detailed data after 2 months, and I never see your name or anything you type.</p>
+    <p>This site is run by me, Yatin Bodke. Google processes this data for me and may do so outside your country. Thank you for visiting.</p>
+    <div class="row"><button type="button" class="a-copy a-copy-sm" id="cookie-settings" hidden>Cookie settings</button><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data<span class="sr"> (opens in a new tab)</span></a></div>
+    <p class="st" id="consent-status" role="status" aria-live="polite"></p>
+  </div>
+</footer>
 </body>
 </html>

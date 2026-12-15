@@ -76,18 +76,20 @@ class Page extends Session {
     const r = this.events.find((e) => e.method === 'Network.responseReceived' && e.params.response.url === url);
     return r?.params.response.status;
   }
-  errors() {
+  // ignoreUrl: one address that a test blocks on purpose; the browser's own "failed to load" line for it is not an error.
+  errors(ignoreUrl) {
     return this.events.filter((e) => e.method === 'Runtime.exceptionThrown'
       || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')
       || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error'))
-      .map((e) => JSON.stringify(e.params).slice(0, 300));
+      .map((e) => JSON.stringify(e.params).slice(0, 300))
+      .filter((m) => !(ignoreUrl && m.includes(ignoreUrl)));
   }
 }
 
 export async function launch() {
   const dir = mkdtempSync(join(tmpdir(), 'portfolio-chrome-'));
   const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-    '--remote-debugging-port=0', `--user-data-dir=${dir}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--remote-debugging-port=0', '--host-resolver-rules=MAP portfolio.test 127.0.0.1', `--user-data-dir=${dir}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, fail) => {
     let buf = '';
     const t = setTimeout(() => fail(new Error('Chrome did not start')), 20000);

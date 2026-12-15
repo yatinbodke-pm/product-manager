@@ -15,7 +15,7 @@ Global properties are left out: there is one site, one environment (local never 
 | `section_read` | `section_name`, `seconds` (whole number ≥ 1) | When the tab is hidden: active seconds since the last send |
 | `scroll_depth` | `percent`: 25, 50, 75, 100 | Once per threshold per page view |
 
-**`element_name` values:** `copy-email-top`, `copy-email-footer`, `email-intro`, `email-footer`, `linkedin-intro`, `linkedin-footer`, `menu-work-with-ai`, `menu-how-i-build`, `menu-experience`, `menu-contact`, `station-<name>` (the 10 station names in lower case, spaces as `-`), `see-the-workflow`.
+**`element_name` values:** `copy-email-top`, `copy-email-footer`, `email-intro`, `email-footer`, `linkedin-intro`, `linkedin-footer`, `menu-work-with-ai`, `menu-how-i-build`, `menu-experience`, `menu-contact`, `station-<name>` (the 10 station names in lower case, spaces as `-`), `see-the-workflow`, `github-intro`, `github-workflow`, `github-footer` (the public workflow repository).
 **`section_name` values:** `intro`, `recent-wins`, `workflow`, `how-i-build`, `experience`, `contact`.
 
 ## Source codes

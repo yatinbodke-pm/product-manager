@@ -41,6 +41,10 @@ body{margin:0}
 .a-facts{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .a-facts li{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
 .a-facts strong{font-weight:800;font-stretch:90%;font-size:16px;margin-right:2px}
+.a-repo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 20px}
+.a-repo a{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;text-decoration:none}
+.a-repo a:hover{background:#fff;color:var(--ink)}
+.a-repo .note{font-size:14px;color:var(--muted);max-width:44ch}
 .a-pill{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;line-height:1.4;white-space:nowrap}
 .a-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
 .a-legend span{display:inline-flex;align-items:center;gap:6px}
@@ -180,6 +184,7 @@ body{margin:0}
 .a-foot .a-made-h{font-size:22px;line-height:1.15;font-weight:800;font-stretch:108%;color:var(--ink);margin:0;text-wrap:balance}
 .a-foot .a-made p:not(.a-made-h){font-size:16px;color:var(--ink);margin:8px 0 0;text-wrap:pretty}
 .a-made a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;padding:6px 0}
+.a-made .links{display:flex;flex-wrap:wrap;gap:0 20px}
 @media (min-width:760px){.a-made{margin-top:0}.a-foot .a-made-h{font-size:28px}}
 .a-desc{display:block}
 .js .a-desc{display:none}

@@ -87,6 +87,7 @@ body{margin:0}
 .a-foot nav{display:flex;gap:24px;font-weight:700;font-size:18px}
 .a-foot nav a{padding:8px 0}
 .a-foot p{font-size:13px;color:var(--muted);margin:16px 0 0}
+.a-foot p.a-count{flex-basis:100%;font-size:11px;margin:0}
 /* A · experience */
 .a-xp{padding:48px 0 0}
 .a-role{padding:28px 0 8px;border-top:6px solid var(--ink);margin-top:24px}

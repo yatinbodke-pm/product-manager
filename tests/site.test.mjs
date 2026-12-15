@@ -9,6 +9,7 @@ import { launch } from './helpers/browser.mjs';
 const PAGES = ['index.html', '404.html'];
 const EMAIL = 'yatin.bodke@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
+const GOATCOUNTER_SCRIPT = 'https://gc.zgo.at/count.js'; // the one outside script, added in step 3
 const SITE_URL = 'https://yatinbodke-pm.github.io/product-manager/';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
@@ -123,7 +124,7 @@ test('AC6 Every internal link and anchor works; outside links are only LinkedIn 
     const html = read(p);
     const ids = (f) => new Set([...read(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, attr] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-      if (attr === SITE_URL) continue; // canonical address, not a link a reader follows
+      if (attr === SITE_URL || attr === GOATCOUNTER_SCRIPT) continue; // canonical address and the counting script, not links a reader follows
       if (/^https?:/.test(attr)) { assert.equal(attr, LINKEDIN, `${p}: unexpected outside link ${attr}`); continue; }
       if (attr.startsWith('mailto:')) { assert.equal(attr, `mailto:${EMAIL}`, `${p}: mailto`); continue; }
       const [file, hash] = attr.split('#');
@@ -134,13 +135,20 @@ test('AC6 Every internal link and anchor works; outside links are only LinkedIn 
   }
 });
 
-test('AC7 No requests to other sites and no console errors', async () => {
+test('AC7 No requests to other sites (except the GoatCounter script) and no console errors', async () => {
+  // Step 3 adds one outside request, the counting script. It is answered here with an empty script so the test needs no network.
+  const answer = (m) => { if (m.method === 'Fetch.requestPaused') page.send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, body: '',
+    responseHeaders: [{ name: 'content-type', value: 'application/javascript' }] }); };
+  page.listeners.add(answer);
+  await page.send('Fetch.enable', { patterns: [{ urlPattern: 'https://gc.zgo.at/*' }] });
   for (const p of PAGES) {
     await page.goto(`${base}/${p}`);
     const outside = page.requests().filter((u) => !u.startsWith(base) && !u.startsWith('data:'));
-    assert.deepEqual(outside, [], `${p}: outside requests`);
+    assert.deepEqual(outside, [GOATCOUNTER_SCRIPT], `${p}: outside requests`);
     assert.deepEqual(page.errors(), [], `${p}: console errors`);
   }
+  await page.send('Fetch.disable');
+  page.listeners.delete(answer);
   await page.goto(`${base}/index.html`);
   assert.equal(await page.eval(`document.fonts.check('800 20px Archivo')`), true);
   assert.ok(page.requests().some((u) => u.endsWith('/assets/fonts/archivo.woff2')));

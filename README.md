@@ -26,7 +26,7 @@ npm test
 | `404.html` | The not-found page (GitHub Pages uses it automatically) |
 | `assets/` | Styles, script, icon and the self-hosted font |
 | `scripts/serve.mjs` | The local preview server |
-| `tests/` | Acceptance tests (headless Chrome, no packages) |
+| `tests/` | Acceptance tests (headless Chrome, no packages); `tests/fixtures/` holds a copy of GoatCounter's script for them |
 | `docs/design/` | Design options and the approved storyboard |
 
 ## Share with an interviewer

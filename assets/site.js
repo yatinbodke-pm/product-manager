@@ -1,4 +1,4 @@
-// Station panel on the workflow line, Copy email buttons, the top menu and visit counting. The site works without this file.
+// Station panel on the workflow line, Copy email buttons and the top menu. The site works without this file.
 const line = document.querySelector('.a-line');
 const panel = document.getElementById('station-panel');
 if (line && panel) {
@@ -67,40 +67,4 @@ if (header && links.length) {
   // The browser jumps to #section before the font loads; jump again once the layout has settled.
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target) document.fonts.ready.then(() => target.scrollIntoView({ behavior: 'instant' }));
-}
-
-// Visit counting (GoatCounter; the page works the same if its script is blocked). The script runs with no_onload,
-// so the first page view is sent from here, while a ref code is still in the address. Then the code is removed.
-const gc = new Promise((ok) => {
-  let tries = 0;
-  const wait = setInterval(() => {
-    if (window.goatcounter?.count) { clearInterval(wait); ok(window.goatcounter); }
-    else if (++tries > 50) { clearInterval(wait); ok(null); } // shortcut: gives up after 5 s (blocked script), no retry
-  }, 100);
-  document.querySelector('script[data-goatcounter]')?.addEventListener('error', () => { clearInterval(wait); ok(null); });
-});
-const params = new URLSearchParams(location.search);
-const code = params.get('ref');
-gc.then((g) => {
-  if (!g) return;
-  g.count(/^[\w-]{1,20}$/.test(code ?? '') ? { referrer: code } : {});
-  g.bind_events();
-  // Each section is counted once, the first time it is within the top 80% of the screen.
-  const names = { results: 'recent-wins', workflow: 'workflow', approach: 'how-i-build', experience: 'experience', contact: 'contact' };
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      seen.unobserve(e.target);
-      g.count({ path: `view-${names[e.target.id]}`, title: names[e.target.id], event: true });
-    }
-  }, { rootMargin: '0px 0px -20% 0px' });
-  for (const id in names) { const el = document.getElementById(id); if (el) seen.observe(el); }
-});
-if (code !== null) {
-  // Wait for the count (or for the script to be given up on) before tidying the address bar.
-  gc.then(() => {
-    params.delete('ref');
-    const query = params.toString();
-    history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
-  });
 }

@@ -1,4 +1,6 @@
-# Step 3: visit analytics (GoatCounter)
+# Step 3: visit analytics (GoatCounter): REMOVED 15 Dec 2026
+
+Yatin removed all tracking on 15 Dec 2026 (GoatCounter shows no time on page or per section). The build is in git commit 87b1917 and can be reused by any tool. Everything below is the old plan, kept for reference.
 
 Yatin decided 15 Dec 2026 (planned on Opus; build on Sonnet). Risk: Medium (adds a third-party script to the public site; privacy). Nothing is published without Yatin's OK.
 

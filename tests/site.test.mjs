@@ -264,3 +264,16 @@ test("AC16 Every page says, in readable text, that the site is built with Yatin'
     assert.equal(made.link, link, p);
   }
 });
+
+test('search: sitemap, robots and profile markup name the live address', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = (f) => readFile(new URL(`../${f}`, import.meta.url), 'utf8');
+  const home = 'https://www.yatinbodke.com/';
+  assert.ok((await read('sitemap.xml')).includes(`<loc>${home}</loc>`));
+  assert.ok((await read('robots.txt')).includes(`Sitemap: ${home}sitemap.xml`));
+  const [, json] = (await read('index.html')).match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+  const person = JSON.parse(json).mainEntity;
+  assert.equal(person.name, 'Yatin Bodke');
+  assert.equal(person.url, home);
+  assert.ok(person.sameAs.includes('https://www.linkedin.com/in/yatinbodke/'));
+});

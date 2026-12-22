@@ -5,6 +5,8 @@ This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secr
 ## Status
 Stage: **live** at https://www.yatinbodke.com/ (custom domain connected 22 Dec 2026, DNS at Hostinger, keep the `CNAME` file; the old github.io address forwards; repo yatinbodke-pm/product-manager, GitHub Pages from main; top bar says Product Manager). To update: edit, `npm test`, commit, push only on Yatin's OK. Steps 1, 2 and 4 Verified and accepted by Yatin (reports in `docs/test-reports/`; tasks in `docs/tasks/`). Step 3 (GoatCounter) was built and removed 15 Dec 2026 (commit 87b1917). Last tidy: 15 Dec 2026 (unused screenshots removed, this Status shortened).
 
+Search (22 Dec 2026): `yatinbodke.com` is a verified Domain property in Google Search Console; keep the `google-site-verification` TXT record at Hostinger. `sitemap.xml` lists the home page; `index.html` carries ProfilePage markup.
+
 **Full dated decision log, word for word, nothing dropped: `docs/decisions-log.md`. Read it before changing any wording, layout, analytics or privacy choice.**
 
 **Decisions (Yatin; keep):**

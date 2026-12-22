@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /docs/
 Disallow: /tests/
 Disallow: /scripts/
+
+Sitemap: https://www.yatinbodke.com/sitemap.xml

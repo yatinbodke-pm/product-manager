@@ -36,7 +36,8 @@ test('AC1 Home shows every section with the approved content', async () => {
   assert.deepEqual(await texts('.a-facts li'), ['10 stages', '9 skills (playbooks)', '4 independent checkers I designed', '1 rulebook for the AI']);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('.a-st')].map(li => li.dataset.name)`),
     ['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story']);
-  assert.deepEqual(await stationsWith(':has(.a-pill)'), ['Check', 'Review', 'Test', 'Fresh eyes']);
+  assert.deepEqual(await stationsWith(':has(.k-agent)'), ['Check', 'Review', 'Test', 'Fresh eyes']);
+  assert.deepEqual(await stationsWith(':has(.k-skill)'), ['Think', 'Plan', 'Design', 'Check', 'Build', 'Audit', 'Story']);
   assert.deepEqual(await stationsWith('.gate'), ['Think', 'Plan', 'Design', 'Test', 'Audit']);
   assert.match((await texts('.a-return'))[0], /^The loop back\./);
   assert.equal((await texts('#approach h2'))[0], 'How I build products');
@@ -208,7 +209,7 @@ test('AC12 One page, sections in order, no door to another page', async () => {
 test('AC13 The top menu stays on screen, marks the current section and does not cover headings', async () => {
   await page.goto(`${base}/index.html`);
   const nav = await page.eval(`[...document.querySelectorAll('header nav a')].map(a => [a.textContent.trim(), a.getAttribute('href')])`);
-  assert.deepEqual(nav, [['Work with AI', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact']]);
+  assert.deepEqual(nav, [['AI workflow', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact']]);
   for (const width of [390, 1280]) {
     await page.goto(`${base}/index.html`, { width });
     await page.click('header nav a[href="#experience"]');

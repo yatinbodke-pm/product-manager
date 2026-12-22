@@ -5,7 +5,7 @@ Spec: `docs/design/portfolio-storyboard.html` (A · The Line). Risk: Low (static
 There is no plan file for this site (`/plan-app` was skipped, decided 13 Dec 2026), so the acceptance criteria are written here.
 
 ## Acceptance criteria
-- **AC1** Home shows: name; intro line; "Yatin's Product Builder Workflow" with the 4 facts; 10 stations in order; a "Sub-agent" label on exactly Check, Review, Test and Fresh eyes; decision gates on Think, Plan, Design, Test, Audit; the loop-back line; "How I build products" with 7 steps; 6 results; the Experience door; the side note; Contact.
+- **AC1** Home shows: name; intro line; "Yatin's Product Builder Workflow" with the 4 facts; 10 stations in order; a robot symbol (independent checker) on exactly Check, Review, Test and Fresh eyes; a playbook symbol (skill) on exactly Think, Plan, Design, Check, Build, Audit and Story; decision gates on Think, Plan, Design, Test, Audit; the loop-back line; "How I build products" with 7 steps; 6 results; the Experience door; the side note; Contact.
 - **AC2** Tapping (or pressing Enter/Space on) a station shows its description in one panel; only one station is pressed at a time; Think is selected when the page opens.
 - **AC3** With JavaScript off, every station's description is visible and no content is hidden.
 - **AC4** Experience shows roles newest first with years 2020–now, 2020, 2019–2020, 2018–2019, 2015–2018, then a "2010–2015" block with 2013–2015, 2011–2013 and 2010–2011.

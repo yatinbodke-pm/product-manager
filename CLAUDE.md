@@ -57,7 +57,7 @@ Page order: name and one line · Recent wins · How I work with AI (the workflow
 - **Colours:** paper #FFFFFF · signage black #111418 (text, gates, plates) · muted #555D6B · rule #E2E5EA · decide blue #1559C7 · make green #0B7A47 · show orange #C4500C (line colours mean stage group only).
 - **Type:** Archivo only, self-hosted at build: name and headings extra-wide (wdth 112–118%) weight 800; body 16px normal width; numbers narrow (wdth 80–90%) with tabular figures.
 - **Spacing:** 4px scale; page padding 20px phone, 40px desktop; max width 1200px. **Radius:** 6px plates, 10–12px panels and doors, pills fully round. **Breakpoint:** 760px (the line turns from vertical to horizontal).
-- **Symbols:** ringed interchange = Yatin decides; shield = checked independently; black "Sub-agent" pill on Check, Review, Test, Fresh eyes only (Audit is a read-only skill). Icons: Lucide (ISC).
+- **Symbols:** ringed interchange = Yatin decides; checklist with sparkle = playbook (skill) on Think, Plan, Design, Check, Build, Audit, Story; happy robot = sub-agent on Check, Review, Test, Fresh eyes only (Audit is a read-only skill). No word pills and no shield on the line (Yatin, 22 Dec 2026: cluttered); the shield stays in station descriptions. Icons: Lucide (ISC); the checklist and robot are drawn for this site.
 - **States:** a "Not on this line" not-found page; with JavaScript off every station shows its description.
 
 ## Wording rules

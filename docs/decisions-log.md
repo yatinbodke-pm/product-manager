@@ -9,3 +9,7 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 **21 Dec 2026 (Yatin):** Experience titles now show the role played, not the official designation: Capgemini Business Analysis Manager (was Manager), Worldline Senior Product Manager (was Senior Manager, Products and Solutions), VFS Global Senior Product Manager (was Senior Manager, Business Transformation). Pushed, commit 331ff20; 36 tests pass. Numbers checked against the handoff list; no "Claude" wording and no RAG, evaluation, A/B or direct-report claims on the site.
 
 **22 Dec 2026 (Yatin):** Google Analytics and its cookie banner replaced by Umami (no cookies, everyone counted); one small footnote instead of the Privacy section.
+
+## 22 Dec 2026
+- Workflow line: the "Sub-agent" word pill and the shield are replaced by two symbols, a checklist with a sparkle (playbook) and a happy robot (independent AI checker), explained in the legend. Yatin: the words cluttered the line.
+- Menu item "Work with AI" renamed "AI workflow" (Yatin). The click name stays `menu-work-with-ai` so past counts still match.

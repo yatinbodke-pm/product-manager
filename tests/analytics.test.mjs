@@ -86,7 +86,7 @@ test('AC4.6 Clicks, sections and scroll depth are sent once as planned', async (
     const clicks = [['header [data-copy]', 'copy-email-top'], ['#contact [data-copy]', 'copy-email-footer'], ['.a-hero a[href^="mailto"]', 'email-intro'],
       ['#contact a.a-email', 'email-footer'], ['.a-hero a[href*="linkedin"]', 'linkedin-intro'], ['#contact a.a-li', 'linkedin-footer'],
       ['header nav a[href="#workflow"]', 'menu-work-with-ai'], ['header nav a[href="#approach"]', 'menu-how-i-build'],
-      ['header nav a[href="#experience"]', 'menu-experience'], ['header nav a[href="#contact"]', 'menu-contact'], ['.a-made a', 'see-the-workflow'], ['.a-hero a[href*="github.com"]', 'github-intro'], ['.a-repo a', 'github-workflow'], ['.a-made a[href*="github.com"]', 'github-footer'],
+      ['header nav a[href="#experience"]', 'menu-experience'], ['header nav a[href="#contact"]', 'menu-contact'], ['header nav a[href="cv.pdf"]', 'menu-cv'], ['.a-hero a[href="cv.pdf"]', 'cv-intro'], ['.a-made a', 'see-the-workflow'], ['.a-hero a[href*="github.com"]', 'github-intro'], ['.a-repo a', 'github-workflow'], ['.a-made a[href*="github.com"]', 'github-footer'],
       ...['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story'].map((n) => [`.a-st[data-name="${n}"] button`, `station-${n.toLowerCase().replace(/ /g, '-')}`]),
       ['.a-splay', 'story-play'], ['.a-snext', 'story-next'],
       ...['listen', 'think', 'plan', 'build', 'show', 'decide'].map((n) => [`.a-sline [data-track="story-${n}"]`, `story-${n}`])];

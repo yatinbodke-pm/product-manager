@@ -13,7 +13,7 @@ Website ID `577e39c5-2f25-48c5-9f74-a4d5d1c9c7e7` (public by design). Free plan:
 | `section_read` | `section_name`, `seconds` (whole number ≥ 1) | When the tab is hidden: active seconds since the last send |
 | `scroll_depth` | `percent`: 25, 50, 75, 100 | Once per threshold per page view |
 
-**`element_name` values:** `story-play`, `story-next`, `story-listen`, `story-think`, `story-plan`, `story-build`, `story-show`, `story-decide`, `copy-email-top`, `copy-email-footer`, `email-intro`, `email-footer`, `linkedin-intro`, `linkedin-footer`, `menu-work-with-ai`, `menu-how-i-build`, `menu-experience`, `menu-contact`, `station-<name>` (the 10 station names in lower case, spaces as `-`), `see-the-workflow`, `github-intro`, `github-workflow`, `github-footer` (the public workflow repository).
+**`element_name` values:** `story-play`, `story-next`, `story-listen`, `story-think`, `story-plan`, `story-build`, `story-show`, `story-decide`, `copy-email-top`, `copy-email-footer`, `email-intro`, `email-footer`, `linkedin-intro`, `linkedin-footer`, `menu-work-with-ai`, `menu-how-i-build`, `menu-experience`, `menu-contact`, `menu-cv`, `cv-intro` (both open the CV PDF), `station-<name>` (the 10 station names in lower case, spaces as `-`), `see-the-workflow`, `github-intro`, `github-workflow`, `github-footer` (the public workflow repository).
 **`section_name` values:** `intro`, `recent-wins`, `workflow`, `customer-story`, `how-i-build`, `experience`, `contact`.
 
 No source codes and no per-person codes: the plain address is used everywhere (Yatin, 22 Dec 2026).

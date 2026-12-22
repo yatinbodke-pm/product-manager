@@ -1,6 +1,6 @@
 # Portfolio (Yatin): agent guide
 
-This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number or city. Employer names are allowed (Yatin, 14 Dec 2026).
+This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number or city. Employer names are allowed (Yatin, 14 Dec 2026). One exception: `cv.pdf` carries Yatin's phone number (Yatin, 22 Dec 2026).
 
 ## Status
 **Live** at https://www.yatinbodke.com/ (GitHub Pages from main, repo yatinbodke-pm/product-manager, account `yatinbodke-pm`, `gh` logged in; DNS at Hostinger, keep the `CNAME` file; the old github.io address forwards). To change it: edit, `npm test`, commit, push only on Yatin's OK.
@@ -30,8 +30,9 @@ Search: `yatinbodke.com` is a verified Domain property in Google Search Console;
 ## Commands and structure
 - `npm start`: local preview at http://localhost:4173 · `npm test`: site and analytics tests in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies. AC10 reads private words from the gitignored `.private-terms` (one per line; backup in the private career folder); without it only the phone check runs.
 - Pages: `index.html` (the whole site, one page), `404.html`. `experience.html` only forwards old links to `index.html#experience`. Shared files in `assets/` (Archivo font self-hosted, OFL). Edit the HTML directly; it is the source.
-- Contact: email yatin.bodke@gmail.com and LinkedIn https://www.linkedin.com/in/yatinbodke/ (both approved by Yatin): Copy email in the top menu and footer, both links under the intro and in the footer. No phone.
-- Acceptance criteria: `docs/tasks/step-1.md`, `step-2.md`, `step-4.md`. Analytics events: `docs/analytics.md`.
+- Contact: email yatin.bodke@gmail.com and LinkedIn https://www.linkedin.com/in/yatinbodke/ (both approved by Yatin): Copy email in the top menu and footer, both links under the intro and in the footer. No phone on the pages; only inside `cv.pdf`.
+- CV: `cv.pdf` (top menu "CV", "View CV" under the intro) opens the PDF itself. It is a copy of the base CV without the Location line, made in the private career folder; remake it whenever the base CV changes. AC10 cannot read inside a PDF: check it by eye.
+- Acceptance criteria: `docs/tasks/step-1.md`, `step-2.md`, `step-4.md`, `step-5.md`. Analytics events: `docs/analytics.md`.
 
 ## Known limits
 - The not-found page loads its styles by relative path: fine for missing pages one level deep (`/portfolio/xyz`), unstyled for deeper ones. Revisit if deep links matter.

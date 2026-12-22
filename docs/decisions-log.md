@@ -14,3 +14,9 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 - Workflow line: the "Sub-agent" word pill and the shield are replaced by two symbols, a checklist with a sparkle (playbook) and a happy robot (independent AI checker), explained in the legend. Yatin: the words cluttered the line.
 - Menu item "Work with AI" renamed "AI workflow" (Yatin). The click name stays `menu-work-with-ai` so past counts still match.
 - New section "From problem to prototype" after the workflow (Yatin): animated story, customer and product manager, missed appointments, six scenes at 9 s. It says "a prototype, a first working demo" and that the team does detailed development after approval. "Customer", not "client/user". Yatin removed the "not a real project" label; the line "An example of how I work with a customer" stays.
+
+## 22 Dec 2026: CV on the site, "working demo", story on phones (pushed on Yatin's OK)
+- CV: menu item "CV" and a "View CV" button under the intro, both opening `cv.pdf` itself. Yatin chose to keep the phone number on it after being told anyone can copy it and search engines can keep it. This is the one exception to "no phone number in the repo".
+- The public CV has no Location line (Claude's choice for the local build). Yatin, 22 Dec 2026: the Education section stays as it is in the base CV.
+- Story: "a working demo" (not "first"); last line "We'll keep improving it with you. Once you approve, our team starts the detailed development."; the demo screen is tagged Version 1, 2 and 3.
+- Phones: smaller faces and picture, tighter chat, so the controls, story box and stage line fit one screen. Laptop view unchanged.

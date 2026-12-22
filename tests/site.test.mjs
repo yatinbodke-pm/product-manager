@@ -170,7 +170,7 @@ test('AC9 A missing page shows the not-found page with a way home', async () => 
   assert.equal(await page.eval('location.pathname'), '/index.html');
 });
 
-test('AC10 No phone number or private place names anywhere in the repo', () => {
+test('AC10 No phone number or private place names in any text file (the CV PDF is the one exception)', () => {
   // Private terms (one per line) live in .private-terms, which is gitignored: this public repo never contains them.
   const file = new URL('../.private-terms', import.meta.url);
   const terms = existsSync(file) ? read('.private-terms').toLowerCase().split('\n').map((x) => x.trim()).filter(Boolean) : [];
@@ -221,7 +221,7 @@ test('AC17 Customer story: six scenes, controls, written version without the ani
 test('AC13 The top menu stays on screen, marks the current section and does not cover headings', async () => {
   await page.goto(`${base}/index.html`);
   const nav = await page.eval(`[...document.querySelectorAll('header nav a')].map(a => [a.textContent.trim(), a.getAttribute('href')])`);
-  assert.deepEqual(nav, [['AI workflow', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact']]);
+  assert.deepEqual(nav, [['AI workflow', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact'], ['CV', 'cv.pdf']]);
   for (const width of [390, 1280]) {
     await page.goto(`${base}/index.html`, { width });
     await page.click('header nav a[href="#experience"]');
@@ -289,4 +289,44 @@ test('search: sitemap, robots and profile markup name the live address', async (
   assert.equal(person.name, 'Yatin Bodke');
   assert.equal(person.url, home);
   assert.ok(person.sameAs.includes('https://www.linkedin.com/in/yatinbodke/'));
+});
+
+test('AC24 The CV opens as a PDF from the menu and from under the intro', async () => {
+  await page.goto(`${base}/index.html`);
+  assert.deepEqual(await page.eval(`[...document.querySelectorAll('a[href="cv.pdf"]')].map(a => [a.textContent.trim(), a.dataset.track])`),
+    [['CV', 'menu-cv'], ['View CV', 'cv-intro']]);
+  assert.equal(readFileSync(new URL('../cv.pdf', import.meta.url)).subarray(0, 5).toString(), '%PDF-');
+  const r = await fetch(`${base}/cv.pdf`);
+  assert.deepEqual([r.status, r.headers.get('content-type')], [200, 'application/pdf']);
+  for (const width of [320, 375, 390]) {
+    await page.goto(`${base}/index.html`, { width });
+    assert.equal(await page.eval(`(() => { const n = document.querySelector('header nav'); return n.scrollWidth - n.clientWidth; })()`), 0, `${width}px: all five menu items fit`);
+  }
+});
+
+test('AC25 The story says "working demo" and shows the demo improving over three versions', async () => {
+  await page.goto(`${base}/index.html`);
+  const all = await page.eval('document.querySelector("#story").textContent');
+  assert.match(all, /from their problem to a prototype, a working demo\./);
+  assert.match(all, /Here’s a working demo\. Try it\./);
+  assert.match(all, /We’ll keep improving it with you\. Once you approve, our team starts the detailed development\./);
+  assert.doesNotMatch(all, /first (working )?demo/);
+  const seen = [];
+  for (const scene of ['listen', 'think', 'plan', 'build', 'show', 'decide']) {
+    await page.click(`[data-track="story-${scene}"]`);
+    seen.push(await page.eval(`document.querySelector('.a-board').textContent.match(/Version \\d/)?.[0] ?? ''`));
+  }
+  assert.deepEqual(seen, ['', '', '', 'Version 1', 'Version 2', 'Version 3']);
+});
+
+test('AC26 On a phone, the story controls, box and stage line fit on one screen', async () => {
+  for (const [width, height] of [[375, 650], [390, 660]]) {
+    await page.goto(`${base}/index.html`, { width, height });
+    for (let n = 1; n <= 6; n++) {
+      await page.eval(`document.querySelector('.a-sline li:nth-child(${n}) button').click()`);
+      const s = await page.eval(`(() => { const a = document.querySelector('.a-story-app').getBoundingClientRect(), h = document.querySelector('.a-top').offsetHeight;
+        return { need: a.height + h }; })()`);
+      assert.ok(s.need <= height, `${width}px scene ${n}: needs ${s.need}px of ${height}`);
+    }
+  }
 });

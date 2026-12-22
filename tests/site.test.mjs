@@ -11,7 +11,7 @@ const EMAIL = 'yatin.bodke@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/yatinbodke/';
 const GOOGLE_POLICY = 'https://policies.google.com/technologies/partner-sites';
 const GITHUB_REPO = 'https://github.com/yatinbodke-pm/yatins-product-builder-workflow';
-const SITE_URL = 'https://yatinbodke-pm.github.io/product-manager/';
+const SITE_URL = 'https://www.yatinbodke.com/';
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 let server, browser, page, base;

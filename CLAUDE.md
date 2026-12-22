@@ -3,7 +3,7 @@
 This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number or city. Employer names are allowed (Yatin, 14 Dec 2026).
 
 ## Status
-Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (repo yatinbodke-pm/product-manager, GitHub Pages from main; address `/product-manager`, top bar says Product Manager). To update: edit, `npm test`, commit, push only on Yatin's OK. Steps 1, 2 and 4 Verified and accepted by Yatin (reports in `docs/test-reports/`; tasks in `docs/tasks/`). Step 3 (GoatCounter) was built and removed 15 Dec 2026 (commit 87b1917). Last tidy: 15 Dec 2026 (unused screenshots removed, this Status shortened).
+Stage: **live** at https://www.yatinbodke.com/ (custom domain connected 22 Dec 2026, DNS at Hostinger, keep the `CNAME` file; the old github.io address forwards; repo yatinbodke-pm/product-manager, GitHub Pages from main; top bar says Product Manager). To update: edit, `npm test`, commit, push only on Yatin's OK. Steps 1, 2 and 4 Verified and accepted by Yatin (reports in `docs/test-reports/`; tasks in `docs/tasks/`). Step 3 (GoatCounter) was built and removed 15 Dec 2026 (commit 87b1917). Last tidy: 15 Dec 2026 (unused screenshots removed, this Status shortened).
 
 **Full dated decision log, word for word, nothing dropped: `docs/decisions-log.md`. Read it before changing any wording, layout, analytics or privacy choice.**
 
@@ -25,7 +25,7 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (repo yatinb
 - Live check T07 done (GA4 Realtime showed section_read, section_viewed, element_clicked). Reviewer and tester done; cosmetic: holding Enter on Accept reopens the banner.
 - Open for Yatin: in GA4 Admin > Custom definitions create the metric `Reading seconds` (parameter `seconds`, unit seconds) and 3 dimensions (Section name `section_name`, Element name `element_name`, Scroll percent `percent`); build Explore tables once data shows (24–48 h); T08 add utm codes to LinkedIn, Naukri and CV links; click Decline in his own browsers. Not checked: the 13-month `_ga` cookie expiry.
 
-**Next:** Yatin tweaks Experience later. Optional: `/audit-code` launch check, social preview image, custom domain (only with Yatin's OK). If a browser shows odd indents, it is an old cached page (GitHub Pages caches about 10 min): Cmd+Shift+R.
+**Next:** Yatin tweaks Experience later. Optional: `/audit-code` launch check, social preview image. If a browser shows odd indents, it is an old cached page (GitHub Pages caches about 10 min): Cmd+Shift+R.
 
 ## Commands and structure
 - `npm start`: local preview at http://localhost:4173 · `npm test`: 36 acceptance tests (16 for the site, 20 for step 4 analytics in `tests/analytics.test.mjs`) in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies. AC10 reads private words from the gitignored `.private-terms` (one per line); without it only the phone check runs.

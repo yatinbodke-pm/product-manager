@@ -75,7 +75,7 @@ const GA_ID = 'G-N64S9HDCKS'; // public by design
 const CONSENT_KEY = 'portfolio-analytics-consent';
 const RERASK_DAYS = 183;
 const IDLE_MS = 60000; // shortcut: 60 s idle cut-off; tune if reading times look too short.
-if (banner && ['yatinbodke-pm.github.io', 'portfolio.test'].includes(location.hostname)) {
+if (banner && ['www.yatinbodke.com', 'yatinbodke-pm.github.io', 'portfolio.test'].includes(location.hostname)) {
   const settingsBtn = document.getElementById('cookie-settings');
   const statusLine = document.getElementById('consent-status');
   window.dataLayer = window.dataLayer || [];

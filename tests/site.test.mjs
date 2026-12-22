@@ -201,9 +201,21 @@ test('AC11 Accessibility basics on every page', async () => {
 test('AC12 One page, sections in order, no door to another page', async () => {
   await page.goto(`${base}/index.html`);
   const order = await page.eval(`[...document.querySelectorAll('main > .a-in > section[id], footer[id]')].map(e => e.id)`);
-  assert.deepEqual(order, ['top', 'results', 'workflow', 'approach', 'experience', 'contact']);
+  assert.deepEqual(order, ['top', 'results', 'workflow', 'story', 'approach', 'experience', 'contact']);
   assert.equal(await page.eval(`document.querySelectorAll('#experience .a-role').length`), 6);
   assert.equal(await page.eval(`[...document.querySelectorAll('a[href]')].filter(a => /\\.html/.test(a.getAttribute('href'))).length`), 0);
+});
+
+test('AC17 Customer story: six scenes, controls, written version without the animation', async () => {
+  await page.goto(`${base}/index.html`);
+  assert.deepEqual(await texts('.a-sline span'), ['Listen', 'Think', 'Plan', 'Build', 'Show', 'Decide']);
+  assert.equal((await texts('.a-story-text li')).length, 13);
+  assert.equal(await page.eval(`document.querySelector('.a-story-app').hidden`), false);
+  await page.click('.a-snext');
+  assert.deepEqual(await texts('.a-sline [aria-current="step"]'), ['Think']);
+  assert.match((await texts('.a-say'))[0], /Why do you think they miss them\?/);
+  assert.deepEqual(await texts('.a-splay'), ['Play']);
+  assert.deepEqual(page.errors(), []);
 });
 
 test('AC13 The top menu stays on screen, marks the current section and does not cover headings', async () => {

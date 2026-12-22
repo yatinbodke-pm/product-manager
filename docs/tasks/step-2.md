@@ -6,6 +6,7 @@ Restated: Home and Experience become one page in this order: Intro → Results �
 
 ## Acceptance criteria (new; step 1's AC1–AC11 still apply, updated for one page)
 - **AC12** Home is one page with sections in this order: intro, results, how I work with AI, how I build products, experience, contact. The Experience section has every role from AC4. No "door" link sends the reader to another page.
+- **AC17** The customer story has six scenes on a line, Play/Pause and Next, and a written version that shows without the script.
 - **AC13** A menu stays at the top of the screen while scrolling, with links "AI workflow", "How I build", "Experience", "Contact" that jump to those sections. The link for the section on screen is marked as current. A section's heading is not hidden under the menu after a jump.
 - **AC14** The top menu has a "Copy email" button, visible as soon as the page opens; it copies the address and says "Email copied".
 - **AC15** The old address `experience.html` takes the reader to the Experience section of the home page.

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="assets/site.js" defer></script>
+<script src="assets/story.js" type="module"></script>
 </head>
 <body class="a">
 <a class="skip" href="#main">Skip to content</a>
@@ -71,6 +72,16 @@
     </ol>
     <div class="a-panel" id="station-panel" aria-live="polite" hidden></div>
     <p class="a-return"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-loop"/></svg><span><b>The loop back.</b> The workflow keeps improving. Every time I use it, I learn something and feed it back in.</span></p>
+  </section>
+  <section class="a-story" id="story" aria-labelledby="story-h">
+    <h2 id="story-h" class="a-wf"><span>From problem to prototype</span></h2>
+    <p class="a-tag">An example of how I work with a customer: from their problem to a prototype, a first working demo.</p>
+    <div class="a-story-app" hidden>
+      <div class="a-sctl"><button type="button" class="a-splay" data-track="story-play">Pause</button><button type="button" class="a-snext" data-track="story-next">Next</button></div>
+      <div class="a-stage" aria-hidden="true"><div class="a-who a-client"></div><div class="a-board"></div><div class="a-who a-pm"></div><p class="a-say"></p></div>
+      <ol class="a-sline" aria-label="Story scenes"></ol>
+    </div>
+    <ol class="a-story-text"><li><b>Customer:</b> People book appointments with us, then don’t turn up.</li><li><b>Me:</b> So the time is wasted. Tell me more.</li><li><b>Me:</b> Why do you think they miss them?</li><li><b>Customer:</b> Some forget. Others can’t come, but calling us is a hassle.</li><li><b>Me:</b> So let’s remind them, and make changing easy. One message, two buttons.</li><li><b>Customer:</b> Simple. I like that.</li><li><b>Me:</b> Here’s a first working demo. Try it.</li><li><b>Customer:</b> Already? I can actually tap it!</li><li><b>Customer:</b> But if someone cancels, can another person take that time?</li><li><b>Me:</b> Good catch. I’ll add a waiting list.</li><li><b>Customer:</b> I like it. What happens next?</li><li><b>Me:</b> This is a first demo. If you approve it, our team starts the detailed development.</li><li><b>Customer:</b> Approved. Let’s go!</li></ol>
   </section>
   <section class="a-how" id="approach" aria-labelledby="approach-h">
     <h2 id="approach-h" class="a-wf">How I build products</h2>

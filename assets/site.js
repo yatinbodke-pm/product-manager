@@ -73,8 +73,8 @@ if (header && links.length) {
 const IDLE_MS = 60000; // shortcut: 60 s idle cut-off; tune if reading times look too short.
 if (document.getElementById('privacy') && ['www.yatinbodke.com', 'portfolio.test'].includes(location.hostname)) {
   // ---- What is measured (section and click counts, reading time, scroll depth) ----
-  const SECTION_IDS = ['top', 'results', 'workflow', 'approach', 'experience', 'contact'];
-  const SECTION_NAMES = ['intro', 'recent-wins', 'workflow', 'how-i-build', 'experience', 'contact'];
+  const SECTION_IDS = ['top', 'results', 'workflow', 'story', 'approach', 'experience', 'contact'];
+  const SECTION_NAMES = ['intro', 'recent-wins', 'workflow', 'customer-story', 'how-i-build', 'experience', 'contact'];
   let on = false;
   const send = (name, params) => { if (on) window.umami?.track(name, params); };
   const sectionEls = SECTION_IDS.map((id) => document.getElementById(id));

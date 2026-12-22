@@ -87,7 +87,9 @@ test('AC4.6 Clicks, sections and scroll depth are sent once as planned', async (
       ['#contact a.a-email', 'email-footer'], ['.a-hero a[href*="linkedin"]', 'linkedin-intro'], ['#contact a.a-li', 'linkedin-footer'],
       ['header nav a[href="#workflow"]', 'menu-work-with-ai'], ['header nav a[href="#approach"]', 'menu-how-i-build'],
       ['header nav a[href="#experience"]', 'menu-experience'], ['header nav a[href="#contact"]', 'menu-contact'], ['.a-made a', 'see-the-workflow'], ['.a-hero a[href*="github.com"]', 'github-intro'], ['.a-repo a', 'github-workflow'], ['.a-made a[href*="github.com"]', 'github-footer'],
-      ...['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story'].map((n) => [`.a-st[data-name="${n}"] button`, `station-${n.toLowerCase().replace(/ /g, '-')}`])];
+      ...['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story'].map((n) => [`.a-st[data-name="${n}"] button`, `station-${n.toLowerCase().replace(/ /g, '-')}`]),
+      ['.a-splay', 'story-play'], ['.a-snext', 'story-next'],
+      ...['listen', 'think', 'plan', 'build', 'show', 'decide'].map((n) => [`.a-sline [data-track="story-${n}"]`, `story-${n}`])];
     for (const [selector, name] of clicks) {
       const had = (await events('element_clicked')).length;
       await page.click(selector);
@@ -104,7 +106,7 @@ test('AC4.6 Each section is reported once, in reading order; scroll depth 25/50/
     await open();
     await until(async () => (await events('section_viewed')).length === 1, 'the first section');
     assert.deepEqual((await events('scroll_depth')), [], 'nothing at the top');
-    for (const id of ['top', 'results', 'workflow', 'approach', 'experience', 'contact']) {
+    for (const id of ['top', 'results', 'workflow', 'story', 'approach', 'experience', 'contact']) {
       await scrollToSection(id);
       await pause(250);
     }

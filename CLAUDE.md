@@ -42,7 +42,7 @@ Search: `yatinbodke.com` is a verified Domain property in Google Search Console;
 ## What the site is for
 Show how Yatin thinks and works, for senior product and product-leadership roles: AI-native product manager on top of 17 years of product work. Not a copy of the CV. The AI work and how Yatin thinks are the main focus.
 
-Page order: name and one line · Recent wins · How I work with AI (the workflow: 10 stages, human gates, independent checkers; never the skill or agent instructions) · one "loop back" line · How I build products (plain steps, no AI links) · Experience (problem → what Yatin did → result) · Contact. A sticky menu marks the section on screen and has Copy email.
+Page order: name and one line · Recent wins · How I work with AI (the workflow: 10 stages, human gates, independent checkers; never the skill or agent instructions) · From problem to prototype (animated customer story, an invented example: never present it as a real project; `assets/story.js`, written version in `index.html`: keep the two in step) · one "loop back" line · How I build products (plain steps, no AI links) · Experience (problem → what Yatin did → result) · Contact. A sticky menu marks the section on screen and has Copy email.
 
 ## Rules
 - Site changes: if a change makes another channel (LinkedIn, CV, job sites) differ, tell Yatin which ones. Never put private career files or notes in this repo.

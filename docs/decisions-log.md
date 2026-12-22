@@ -13,3 +13,4 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 ## 22 Dec 2026
 - Workflow line: the "Sub-agent" word pill and the shield are replaced by two symbols, a checklist with a sparkle (playbook) and a happy robot (independent AI checker), explained in the legend. Yatin: the words cluttered the line.
 - Menu item "Work with AI" renamed "AI workflow" (Yatin). The click name stays `menu-work-with-ai` so past counts still match.
+- New section "From problem to prototype" after the workflow (Yatin): animated story, customer and product manager, missed appointments, six scenes at 9 s. It says "a prototype, a first working demo" and that the team does detailed development after approval. "Customer", not "client/user". Yatin removed the "not a real project" label; the line "An example of how I work with a customer" stays.

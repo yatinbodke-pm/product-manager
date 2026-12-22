@@ -21,13 +21,14 @@ npm test
 ## What is where
 | Path | What it is |
 |---|---|
+| `cv.pdf` | The CV opened from the menu |
 | `index.html` | The whole site on one page: intro, results, the workflow line, how I build products, experience, contact |
 | `experience.html` | Forwards old links to the Experience section |
 | `404.html` | The not-found page (GitHub Pages uses it automatically) |
 | `assets/` | Styles, script, icon and the self-hosted font |
 | `scripts/serve.mjs` | The local preview server |
 | `tests/` | Acceptance tests (headless Chrome, no packages) |
-| `docs/design/` | Design options and the approved storyboard |
+| `docs/` | Decision log, acceptance criteria, analytics events, design storyboard |
 
 ## Analytics (Umami, no cookies)
 Visits, section reading and clicks are counted with Umami, only on the live address; there is no banner. Events: `docs/analytics.md`. The tests use `portfolio.test` (mapped to this machine) with Umami's script replaced by a stand-in.

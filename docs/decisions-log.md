@@ -23,3 +23,8 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 
 ## 22 Dec 2026: How I build headings
 - Black heading boxes replaced by bold black headings with step numbers 1 to 8 in circles, like the stations on the line (Yatin: the boxes looked different sizes). Subtitle on one line from 760px.
+
+## 22 Dec 2026: layout and wording after viewing on phone and Mac
+- Story: shorter box, larger faces, chat beside the picture on wide screens; the speaker still grows; space under Pause and Next on phones.
+- How I build: each step rewritten to end with a bold takeaway; "A question I ask" removed; leadership and product sponsors (not senior management); trade-offs in step 2 about users and customers.
+- Short lines on one line; Experience paragraphs wider but not full width. Phone text stays left-aligned.

@@ -1,6 +1,6 @@
 # Portfolio (Yatin): agent guide
 
-This repo becomes **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number or city. Employer names are allowed (Yatin, 14 Dec 2026). One exception: `cv.pdf` carries Yatin's phone number (Yatin, 22 Dec 2026).
+This repo is **public** (GitHub Pages). Nothing private goes in it: no secrets, test users, file paths, phone number or city. Employer names are allowed (Yatin, 14 Dec 2026). One exception: `cv.pdf` carries Yatin's phone number (Yatin, 22 Dec 2026).
 
 ## Status
 **Live** at https://www.yatinbodke.com/ (GitHub Pages from main, repo yatinbodke-pm/product-manager, account `yatinbodke-pm`, `gh` logged in; DNS at Hostinger, keep the `CNAME` file; the old github.io address forwards). To change it: edit, `npm test`, commit, push only on Yatin's OK.
@@ -24,6 +24,8 @@ Search: `yatinbodke.com` is a verified Domain property in Google Search Console;
 - Umami Cloud free plan, everyone counted, no cookies. This reverses "nothing recorded without consent" (15 Dec): Yatin chose it to get a full visit count.
 - Footnote at the very bottom, small grey, never highlighted; exact wording in `docs/analytics.md`. Names Umami; no mention of location (Yatin: keep it short).
 - Events: clicks, sections seen, reading time, scroll depth (`docs/analytics.md`). `docs/tasks/step-4.md` is history.
+
+**Layout choices (Yatin, 22 Dec 2026):** story box short with large faces; speaker grows; on phones and laptops the story fits one screen (AC26–AC30). Short lines run across the page; long paragraphs stay narrower for reading (AC33). Text stays left-aligned, never justified.
 
 **Next:** Yatin tweaks Experience later. Optional: `/audit-code` launch check. Odd indents in a browser mean an old cached page (GitHub Pages caches about 10 min): Cmd+Shift+R.
 
@@ -57,7 +59,7 @@ Page order: name and one line · Recent wins · How I work with AI (the workflow
 **Chosen: A · The Line** (14 Dec 2026). Storyboard: `docs/design/portfolio-storyboard.html`.
 - **Colours:** paper #FFFFFF · signage black #111418 (text, gates, plates) · muted #555D6B · rule #E2E5EA · decide blue #1559C7 · make green #0B7A47 · show orange #C4500C (line colours mean stage group only).
 - **Type:** Archivo only, self-hosted at build: name and headings extra-wide (wdth 112–118%) weight 800; body 16px normal width; numbers narrow (wdth 80–90%) with tabular figures.
-- **Spacing:** 4px scale; page padding 20px phone, 40px desktop; max width 1200px. **Radius:** 6px plates, 10–12px panels and doors, pills fully round. **Breakpoint:** 760px (the line turns from vertical to horizontal).
+- **Spacing:** 4px scale; page padding 20px phone, 40px desktop; max width 1200px. **Radius:** 6px small boxes, 10–12px panels and doors, pills fully round. **Breakpoint:** 760px (the line turns from vertical to horizontal).
 - **Symbols:** ringed interchange = Yatin decides; checklist with sparkle = playbook (skill) on Think, Plan, Design, Check, Build, Audit, Story; happy robot = sub-agent on Check, Review, Test, Fresh eyes only (Audit is a read-only skill). No word pills and no shield on the line (Yatin, 22 Dec 2026: cluttered); the shield stays in station descriptions. Icons: Lucide (ISC); the checklist and robot are drawn for this site.
 - **States:** a "Not on this line" not-found page; with JavaScript off every station shows its description.
 

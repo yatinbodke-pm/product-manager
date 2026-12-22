@@ -330,3 +330,45 @@ test('AC26 On a phone, the story controls, box and stage line fit on one screen'
     }
   }
 });
+
+test('AC27 On a laptop, the story fits on one screen from its heading to the stage names', async () => {
+  for (const [width, height] of [[1280, 720], [1440, 780]]) {
+    await page.goto(`${base}/index.html`, { width, height });
+    assert.equal(await page.eval(`(() => { const t = document.querySelector('.a-story .a-tag'); return Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight)); })()`), 1, `${width}px: subtitle on one line`);
+    for (let n = 1; n <= 6; n++) {
+      const need = await page.eval(`(() => { document.querySelector('.a-sline li:nth-child(${n}) button').click(); const r = (q) => document.querySelector(q).getBoundingClientRect();
+        return r('.a-sline').bottom - r('#story-h').top + r('.a-top').height; })()`);
+      assert.ok(need <= height, `${width}x${height} scene ${n}: needs ${need}px`);
+    }
+  }
+});
+
+test('AC28 On a phone, the highlighted stage stays clear of the Pause and Next buttons', async () => {
+  await page.goto(`${base}/index.html`, { width: 390, height: 660 });
+  const gap = await page.eval(`document.querySelector('.a-sline').getBoundingClientRect().top - document.querySelector('.a-sctl').getBoundingClientRect().bottom`);
+  assert.ok(gap >= 20, `gap ${gap}px`);
+});
+
+test('AC29 On a laptop, the faces and picture are large inside a short story box', async () => {
+  for (const [width, height] of [[1280, 720], [1440, 780], [1920, 1080]]) {
+    await page.goto(`${base}/index.html`, { width, height });
+    for (let n = 1; n <= 6; n++) {
+      const s = await page.eval(`(() => { document.querySelector('.a-sline li:nth-child(${n}) button').click(); const r = (q) => document.querySelector(q).getBoundingClientRect();
+        return { box: r('.a-stage').height, face: r('.a-client svg').width, picture: r('.a-board svg').width }; })()`);
+      assert.ok(s.face >= 160 && s.picture >= 320 && s.box <= 300, `${width}x${height} scene ${n}: ${JSON.stringify(s)}`);
+    }
+  }
+});
+
+test('AC30 On a phone, the speaker still grows, and the story box is shorter with faces and picture no smaller', async () => {
+  for (const [width, height] of [[375, 650], [390, 660]]) {
+    await page.goto(`${base}/index.html`, { width, height });
+    for (let n = 1; n <= 6; n++) {
+      const s = await page.eval(`(() => { document.querySelector('.a-sline li:nth-child(${n}) button').click(); const q = (x) => document.querySelector(x);
+        return { box: q('.a-stage').offsetHeight, face: q('.a-client svg').getBoundingClientRect().width, picture: q('.a-board svg').getBoundingClientRect().width }; })()`);
+      assert.ok(s.box <= 385 && s.face >= 52 && s.picture >= 199, `${width}px scene ${n}: ${JSON.stringify(s)}`);
+    }
+    await page.eval(`new Promise(r => setTimeout(r, 500))`);
+    assert.notEqual(await page.eval(`(() => { const w = document.querySelector('.a-who.on'); return w && getComputedStyle(w).transform; })()`), 'none', 'the speaker grows');
+  }
+});

@@ -258,10 +258,20 @@ body{margin:0}
 @keyframes st-halo{from{box-shadow:0 0 0 3px var(--k),0 0 0 3px color-mix(in srgb,var(--k) 55%,transparent)}to{box-shadow:0 0 0 3px var(--k),0 0 0 18px transparent}}
 @keyframes st-lift{from{transform:translateY(8px) scale(.7)}}
 /* Phones: the stage line and the story box fit on one screen together */
-@media (max-width:759px){.a-story-app{gap:8px}.a-sline{order:1;margin-top:0}.a-sline button{padding-top:36px}.a-sline span{font-size:11px;padding:3px 4px}.a-sline button[aria-current=step] span{font-size:13px;padding:4px 7px}
+@media (max-width:759px){.a-story-app{gap:8px}.a-sline{order:1;margin-top:14px}.a-sline button{padding-top:36px}.a-sline span{font-size:11px;padding:3px 4px}.a-sline button[aria-current=step] span{font-size:13px;padding:4px 7px}
+  .a-sline button[aria-current=step]::after{transform:scale(1.25)}
   .a-sctl button{padding:6px 18px}
   .a-stage{order:2;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "board board" "say say";gap:6px 12px;padding:10px 12px}
-  .a-who{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.25;text-align:left}.a-pm{flex-direction:row-reverse;text-align:right}.a-who svg{width:44px;margin:0;flex:none}.a-who.on{transform:none}
+  .a-who{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.25;text-align:left}.a-pm{flex-direction:row-reverse;text-align:right}.a-who svg{width:54px;margin:0;flex:none}.a-client.on{transform-origin:left center}.a-pm.on{transform-origin:right center}.a-who.on{transform:scale(1.08)}
   .a-board{min-height:0}.a-board svg{max-width:200px}
-  .a-say{min-height:180px;font-size:14px;line-height:1.35}.a-say .ln{max-width:94%;padding:5px 12px}.a-say .ln+.ln{margin-top:6px}.a-say small{font-size:11px;margin-bottom:0}}
+  .a-say{min-height:142px;font-size:14px;line-height:1.35}.a-say .ln{max-width:94%;padding:5px 12px}.a-say .ln+.ln{margin-top:6px}.a-say small{display:inline;font-size:11px;margin:0 6px 0 0}}
+@media (min-width:760px){.a-story .a-tag{max-width:none}}
+/* Laptops: the whole story, heading to stage names, fits on one screen */
+@media (min-width:760px) and (max-height:900px){.a-story{padding-top:24px}.a h2#story-h{font-size:44px;margin-bottom:6px}.a-story .a-tag{margin-bottom:0}
+  .a-story-app{gap:8px;margin-top:8px}.a-sctl button{padding:6px 20px}.a-sline{margin-top:4px}.a-sline button{padding-top:38px}
+  .a-stage{gap:4px 20px;padding:10px 20px}.a-who svg{max-width:112px}.a-board{min-height:0}.a-board svg{max-width:250px}
+  .a-say{min-height:128px;font-size:16px}.a-say .ln{padding:7px 14px}.a-say .ln+.ln{margin-top:6px}.a-say small{display:inline;margin-right:8px}}
+/* Wide screens: chat beside the picture, so the box is short and the faces and picture are large */
+@media (min-width:1100px){.a-stage{grid-template-columns:180px 340px minmax(0,1fr) 180px;grid-template-areas:"a board say b";gap:20px;align-items:center;padding:12px 20px}
+  .a-who svg{max-width:176px}.a-board svg{max-width:340px}.a-say{min-height:0;font-size:16px}.a-say .ln{max-width:94%}.a-say small{display:block;margin:0 0 2px}}
 @media (prefers-reduced-motion:reduce){.a-story .pop,.a-story .ring,.a-story .twinkle,.a-story .eyes,.a-story .mouth,.a-story .hand,.a-story .fall,.a-sline button::after,.a-sline span{animation:none!important;transition:none}.a-story .fall{display:none}.a-who{transition:none}}

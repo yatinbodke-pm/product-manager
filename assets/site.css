@@ -47,6 +47,7 @@ body{margin:0}
 .a-repo .note{font-size:14px;color:var(--muted);max-width:44ch}
 .ic.k{width:23px;height:23px;stroke-width:1.8;vertical-align:middle}
 .a-ks{display:inline-flex;gap:6px}
+@media (min-width:760px) and (max-width:1139px){.a-st .a-nm{min-height:calc(2lh + 29px)}.a-st .a-ks{margin-top:auto}}
 .a-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-bottom:8px}
 .a-legend span{display:inline-flex;align-items:center;gap:6px}
 .a-legend i{display:inline-block;width:22px;height:6px;border-radius:3px}

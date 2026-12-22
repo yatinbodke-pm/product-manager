@@ -269,7 +269,9 @@ body{margin:0}
   .a-who{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.25;text-align:left}.a-pm{flex-direction:row-reverse;text-align:right}.a-who svg{width:54px;margin:0;flex:none}.a-client.on{transform-origin:left center}.a-pm.on{transform-origin:right center}.a-who.on{transform:scale(1.08)}
   .a-board{min-height:0}.a-board svg{max-width:200px}
   .a-say{min-height:142px;font-size:14px;line-height:1.35}.a-say .ln{max-width:94%;padding:5px 12px}.a-say .ln+.ln{margin-top:6px}.a-say small{display:inline;font-size:11px;margin:0 6px 0 0}}
-@media (min-width:760px){.a-story .a-tag,.a-how .a-tag{max-width:none}}
+@media (min-width:760px){.a-story .a-tag,.a-how .a-tag,.a-map .a-tag,.a-repo .note{max-width:none}
+  /* Long paragraphs: about two thirds of the page, in even lines */
+  .a-xp .a-tag,.a-early-lede{max-width:760px;text-wrap:balance}}
 /* Narrow two-column widths: every How I build heading is two lines tall, so a pair never differs */
 @media (min-width:760px) and (max-width:1099px){.a-steps .a-plate{display:flex;align-items:center;min-height:calc(2lh + 16px)}}
 @media (min-width:760px) and (max-width:899px){.a .a-steps .a-plate{font-size:17px}}

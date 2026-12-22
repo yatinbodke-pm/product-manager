@@ -10,3 +10,4 @@
 - **AC30** On a phone the speaker still grows; the story box is at most 385px tall, faces at least 52px, picture at least 199px.
 - **AC31** From 760px wide the "How I build" subtitle is one line and side-by-side black headings are the same size.
 - **AC32** Each "How I build" step ends with a bold takeaway; no "A question I ask".
+- **AC33** On a laptop the workflow intro line and the repository note are one line each; the Experience intro and the 2010–2015 paragraph are at most two lines.

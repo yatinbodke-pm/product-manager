@@ -389,3 +389,14 @@ test('AC32 How I build: every step ends with a plain takeaway and no "A question
   assert.equal(await page.eval(`document.querySelectorAll('#approach li > p.take:last-child strong').length`), 8);
   assert.doesNotMatch(await page.eval(`document.querySelector('#approach').textContent`), /senior management|data.protection/i);
 });
+
+test('AC33 On a laptop, short lines stay on one line and long paragraphs use two thirds of the page', async () => {
+  for (const width of [1280, 1440]) {
+    await page.goto(`${base}/index.html`, { width });
+    const s = await page.eval(`(() => { const lines = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight));
+      const q = (x) => document.querySelector(x);
+      return { short: [lines(q('#workflow .a-tag')), lines(q('.a-repo .note'))], long: [lines(q('#experience .a-tag')), lines(q('.a-early-lede'))] }; })()`);
+    assert.deepEqual(s.short, [1, 1], `${width}px`);
+    assert.ok(s.long.every((n) => n <= 2), `${width}px: ${s.long}`);
+  }
+});

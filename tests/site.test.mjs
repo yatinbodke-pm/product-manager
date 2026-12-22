@@ -382,3 +382,10 @@ test('AC31 How I build: the subtitle is one line and side-by-side black headings
     for (let n = 0; n < s.sizes.length; n += 2) assert.equal(s.sizes[n], s.sizes[n + 1], `${width}px: pair ${n / 2 + 1}`);
   }
 });
+
+test('AC32 How I build: every step ends with a plain takeaway and no "A question I ask"', async () => {
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.eval(`document.querySelector('#approach').textContent.includes('question I ask')`), false);
+  assert.equal(await page.eval(`document.querySelectorAll('#approach li > p.take:last-child strong').length`), 8);
+  assert.doesNotMatch(await page.eval(`document.querySelector('#approach').textContent`), /senior management|data.protection/i);
+});

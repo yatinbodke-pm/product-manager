@@ -14,10 +14,10 @@ Search: `yatinbodke.com` is a verified Domain property in Google Search Console;
 - Job titles (Yatin, 21 Dec 2026): Experience shows the role played, not the official designation, matching CV and Naukri: Capgemini Business Analysis Manager, Worldline and VFS Global Senior Product Manager. Official designations stay on LinkedIn only. Live 21 Dec 2026 (commit 331ff20).
 - Employer names shown, never client names. Expense-tracker side note removed. Footer: "Built with Yatin's Product Builder Workflow" with a link. 2010–2015 block styled like the other roles.
 - Recent wins (2020 to now): 4 compact cards, 2 + 2; big number, then one spoken story, no labels (`docs/design/recent-wins-options-r4.html`). Research card "2 services → 1" has no number (Yatin's own account, not the CV); the Mastek research entry matches.
-- How I build: 8 steps. Step 1 "Start with the vision and the why" (no "one by one before any group meeting": not true in practice); step 2 "Prove the problem, then choose what to build"; step 6 "Keep everyone informed"; steps 3–8 end with "A question I ask".
+- How I build: 8 numbered steps, each saying what Yatin does and ending with a bold takeaway, no label (Yatin, 22 Dec 2026: "A question I ask" looked made up). Step 1 says leadership and product sponsors, not senior management. Trade-offs sit in step 2 and speak of users and customers, not the organisation. Policies are "the project’s policies, if any", not data protection.
 - Public workflow repo (Yatin, 15 Dec 2026): `https://github.com/yatinbodke-pm/yatins-product-builder-workflow` (README only: design and thinking; the working toolkit stays private). Linked in 3 places: intro ("Workflow on GitHub"), a black button under the workflow facts with a one-line note, and the footer "Built with" block. Click names `github-intro|github-workflow|github-footer`.
 - Loop back line: "The workflow keeps improving. Every time I use it, I learn something and feed it back in."
-- All "For example" lines, "A question I ask" lines, Recent wins sentences and Experience "calls" are worded by Claude from the CV or Yatin's direction: Yatin to re-read when he tweaks Experience.
+- All "For example" lines, How I build takeaways, Recent wins sentences and Experience "calls" are worded by Claude from the CV or Yatin's direction: Yatin to re-read when he tweaks Experience.
 - Passed by Yatin: symbol legend not readable by screen readers (`.a-legend` is aria-hidden).
 
 **Analytics (Yatin, 22 Dec 2026; replaced Google Analytics and its banner):**

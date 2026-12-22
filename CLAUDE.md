@@ -18,17 +18,16 @@ Stage: **live** at https://www.yatinbodke.com/ (custom domain connected 22 Dec 2
 - All "For example" lines, "A question I ask" lines, Recent wins sentences and Experience "calls" are worded by Claude from the CV or Yatin's direction: Yatin to re-read when he tweaks Experience.
 - Passed by Yatin: symbol legend not readable by screen readers (`.a-legend` is aria-hidden).
 
-**Analytics (step 4, pushed 15 Dec 2026, commit 404f27b; switch off with `git revert 404f27b`):**
-- GA4 only, basic consent mode: nothing from Google loads before Accept; people who decline are not counted at all (accepted trade-off). GoatCounter and Umami dropped. Measurement ID `G-N64S9HDCKS` (public by design). Retention 2 months; cookie life 13 months set in code.
-- Counts time per section and scroll depth 25/50/75/100. Public source codes only (`utm_source=linkedin|naukri|cv`); never personal share codes. Banner design E; exact wording in `docs/tasks/step-4.md`; event plan in `docs/analytics.md`.
-- Why (Google docs, checked 15 Dec 2026): GA4 sets a first-party `_ga` cookie; the owner must inform users and let them decline; Consent Mode stops the cookie until accept.
-- Live check T07 done (GA4 Realtime showed section_read, section_viewed, element_clicked). Reviewer and tester done; cosmetic: holding Enter on Accept reopens the banner.
-- Open for Yatin: in GA4 Admin > Custom definitions create the metric `Reading seconds` (parameter `seconds`, unit seconds) and 3 dimensions (Section name `section_name`, Element name `element_name`, Scroll percent `percent`); build Explore tables once data shows (24–48 h); T08 add utm codes to LinkedIn, Naukri and CV links; click Decline in his own browsers. Not checked: the 13-month `_ga` cookie expiry.
+**Analytics (Yatin, 22 Dec 2026; replaced Google Analytics and its banner):**
+- Umami Cloud free plan, everyone counted, no cookies. This reverses "nothing recorded without consent" (15 Dec): Yatin chose it to get a full visit count.
+- Footnote at the very bottom, small grey, never highlighted; exact wording in `docs/analytics.md`. Names Umami; no mention of location (Yatin: keep it short).
+- Events: clicks, sections seen, reading time, scroll depth (`docs/analytics.md`). `docs/tasks/step-4.md` is history.
+- Open for Yatin: old Google Analytics property can be deleted or left.
 
 **Next:** Yatin tweaks Experience later. Optional: `/audit-code` launch check, social preview image. If a browser shows odd indents, it is an old cached page (GitHub Pages caches about 10 min): Cmd+Shift+R.
 
 ## Commands and structure
-- `npm start`: local preview at http://localhost:4173 · `npm test`: 36 acceptance tests (16 for the site, 20 for step 4 analytics in `tests/analytics.test.mjs`) in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies. AC10 reads private words from the gitignored `.private-terms` (one per line); without it only the phone check runs.
+- `npm start`: local preview at http://localhost:4173 · `npm test`: 25 acceptance tests (16 for the site, 9 for analytics in `tests/analytics.test.mjs`) in headless Chrome (needs Google Chrome; `CHROME_PATH` to override). No dependencies. AC10 reads private words from the gitignored `.private-terms` (one per line); without it only the phone check runs.
 - Pages: `index.html` (the whole site, one page), `404.html`. `experience.html` only forwards old links to `index.html#experience`. Shared: `assets/site.css`, `assets/site.js`, `assets/favicon.svg`, `assets/fonts/` (Archivo, self-hosted, OFL). Edit the HTML directly; it is the source.
 - Contact: email yatin.bodke@gmail.com (approved for the site by Yatin, 14 Dec 2026) and LinkedIn https://www.linkedin.com/in/yatinbodke/ on every page: Copy email in the top menu, email and LinkedIn under the intro, and in the footer with a Copy email button. No phone.
 - Tasks and acceptance criteria: `docs/tasks/step-1.md`, `docs/tasks/step-2.md`, `docs/tasks/step-4.md` (planned; step 3 was removed). Analytics event plan: `docs/analytics.md`.
@@ -54,7 +53,7 @@ Structure (Yatin decided 14 Dec 2026; one seamless page since step 2, same day):
 - Hosting: GitHub Pages (free). Nothing goes online without Yatin's OK.
 
 ## Design
-**Chosen: A · The Line** (14 Dec 2026). Spec for `/build-step`: `docs/design/portfolio-storyboard.html` (once Yatin approves it). Step 4 cookie banner and Privacy section: **option E** in `docs/design/consent-options.html` (approved 15 Dec 2026; same tokens: signage black #111418 strip, white text, heading Archivo 800 wdth 115% 22px phone / 26px laptop, body 15px, Copy-email-style outline pills in white, full width at the bottom, 20px / 40px padding). Earlier versions kept for reverting: `portfolio-options-r2.html` (round 2, with Yatin's first round of edits), `home-options.html` (round 1); git commit 72d1ec5 is round 2 before the storyboard.
+**Chosen: A · The Line** (14 Dec 2026). Spec for `/build-step`: `docs/design/portfolio-storyboard.html` (once Yatin approves it). Old Google banner (removed 22 Dec 2026): **option E** in `docs/design/consent-options.html` (approved 15 Dec 2026; same tokens: signage black #111418 strip, white text, heading Archivo 800 wdth 115% 22px phone / 26px laptop, body 15px, Copy-email-style outline pills in white, full width at the bottom, 20px / 40px padding). Earlier versions kept for reverting: `portfolio-options-r2.html` (round 2, with Yatin's first round of edits), `home-options.html` (round 1); git commit 72d1ec5 is round 2 before the storyboard.
 - **Colours:** paper #FFFFFF · signage black #111418 (text, gates, plates) · muted #555D6B · rule #E2E5EA · decide blue #1559C7 · make green #0B7A47 · show orange #C4500C (line colours mean stage group only).
 - **Type:** Archivo only, self-hosted at build: name and headings extra-wide (wdth 112–118%) weight 800; body 16px normal width; numbers narrow (wdth 80–90%) with tabular figures.
 - **Spacing:** 4px scale; page padding 20px phone, 40px desktop; max width 1200px. **Radius:** 6px plates, 10–12px panels and doors, pills fully round. **Breakpoint:** 760px (the line turns from vertical to horizontal).

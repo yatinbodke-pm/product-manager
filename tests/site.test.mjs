@@ -372,3 +372,13 @@ test('AC30 On a phone, the speaker still grows, and the story box is shorter wit
     assert.notEqual(await page.eval(`(() => { const w = document.querySelector('.a-who.on'); return w && getComputedStyle(w).transform; })()`), 'none', 'the speaker grows');
   }
 });
+
+test('AC31 How I build: the subtitle is one line and side-by-side black headings are the same size', async () => {
+  for (const width of [760, 900, 1000, 1280, 1440]) {
+    await page.goto(`${base}/index.html`, { width });
+    const s = await page.eval(`({ sizes: [...document.querySelectorAll('#approach .a-plate')].map(e => e.offsetWidth + 'x' + e.offsetHeight),
+      lines: (() => { const t = document.querySelector('#approach .a-tag'); return Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight)); })() })`);
+    assert.equal(s.lines, 1, `${width}px: subtitle on one line`);
+    for (let n = 0; n < s.sizes.length; n += 2) assert.equal(s.sizes[n], s.sizes[n + 1], `${width}px: pair ${n / 2 + 1}`);
+  }
+});

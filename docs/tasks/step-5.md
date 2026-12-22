@@ -8,3 +8,4 @@
 - **AC28** On a phone there is clear space (20px or more) between Pause/Next and the stage line.
 - **AC29** On a laptop (1280px wide and up) the faces are at least 160px and the picture 320px, in a story box no taller than 300px.
 - **AC30** On a phone the speaker still grows; the story box is at most 385px tall, faces at least 52px, picture at least 199px.
+- **AC31** From 760px wide the "How I build" subtitle is one line and side-by-side black headings are the same size.

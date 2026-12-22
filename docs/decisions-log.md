@@ -20,3 +20,6 @@ Stage: **live** at https://yatinbodke-pm.github.io/product-manager/ (published 1
 - The public CV has no Location line (Claude's choice for the local build). Yatin, 22 Dec 2026: the Education section stays as it is in the base CV.
 - Story: "a working demo" (not "first"); last line "We'll keep improving it with you. Once you approve, our team starts the detailed development."; the demo screen is tagged Version 1, 2 and 3.
 - Phones: smaller faces and picture, tighter chat, so the controls, story box and stage line fit one screen. Laptop view unchanged.
+
+## 22 Dec 2026: How I build headings
+- Black heading boxes replaced by bold black headings with step numbers 1 to 8 in circles, like the stations on the line (Yatin: the boxes looked different sizes). Subtitle on one line from 760px.

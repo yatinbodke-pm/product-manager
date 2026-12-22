@@ -25,6 +25,9 @@ after(async () => { await browser?.close(); server?.close(); });
 const texts = (sel) => page.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e => e.textContent.replace(/\\s+/g, ' ').trim())`);
 const stationsWith = (sel) => page.eval(`[...document.querySelectorAll('.a-st')].filter(li => li.matches(${JSON.stringify(sel)})).map(li => li.dataset.name)`);
 
+// The CV can be hidden; cv.pdf is present only while it is shown.
+const CV_SHOWN = existsSync(new URL('../cv.pdf', import.meta.url));
+
 test('AC1 Home shows every section with the approved content', async () => {
   await page.goto(`${base}/index.html`);
   assert.equal((await texts('h1'))[0], 'Yatin Bodke');
@@ -221,7 +224,7 @@ test('AC17 Customer story: six scenes, controls, written version without the ani
 test('AC13 The top menu stays on screen, marks the current section and does not cover headings', async () => {
   await page.goto(`${base}/index.html`);
   const nav = await page.eval(`[...document.querySelectorAll('header nav a')].map(a => [a.textContent.trim(), a.getAttribute('href')])`);
-  assert.deepEqual(nav, [['AI workflow', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact'], ['CV', 'cv.pdf']]);
+  assert.deepEqual(nav, [['AI workflow', '#workflow'], ['How I build', '#approach'], ['Experience', '#experience'], ['Contact', '#contact'], ...(CV_SHOWN ? [['CV', 'cv.pdf']] : [])]);
   for (const width of [390, 1280]) {
     await page.goto(`${base}/index.html`, { width });
     await page.click('header nav a[href="#experience"]');
@@ -291,7 +294,13 @@ test('search: sitemap, robots and profile markup name the live address', async (
   assert.ok(person.sameAs.includes('https://www.linkedin.com/in/yatinbodke/'));
 });
 
-test('AC24 The CV opens as a PDF from the menu and from under the intro', async () => {
+test('AC34 A hidden CV leaves no link and no file', { skip: CV_SHOWN }, async () => {
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.eval(`document.querySelectorAll('a[href*="cv.pdf"]').length`), 0);
+  assert.equal((await fetch(`${base}/cv.pdf`)).status, 404);
+});
+
+test('AC24 The CV opens as a PDF from the menu and from under the intro', { skip: !CV_SHOWN }, async () => {
   await page.goto(`${base}/index.html`);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('a[href="cv.pdf"]')].map(a => [a.textContent.trim(), a.dataset.track])`),
     [['CV', 'menu-cv'], ['View CV', 'cv-intro']]);

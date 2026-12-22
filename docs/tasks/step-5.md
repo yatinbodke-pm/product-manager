@@ -11,3 +11,4 @@
 - **AC31** From 760px wide the "How I build" subtitle is one line and side-by-side black headings are the same size.
 - **AC32** Each "How I build" step ends with a bold takeaway; no "A question I ask".
 - **AC33** On a laptop the workflow intro line and the repository note are one line each; the Experience intro and the 2010–2015 paragraph are at most two lines.
+- **AC34** While the CV is hidden there is no CV link and `cv.pdf` is not served. AC24 applies only while it is shown.

@@ -4,10 +4,12 @@
 // anything else is recorded and blocked. No test ever reaches the internet.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { startServer } from '../scripts/serve.mjs';
 import { launch } from './helpers/browser.mjs';
 import { ELEMENT_NAMES, SECTION_NAMES, PERCENTS } from './fixtures/analytics-values.mjs';
+
+const CV_SHOWN = existsSync(new URL('../cv.pdf', import.meta.url)); // the CV can be hidden
 
 const SCRIPT_URL = 'https://cloud.umami.is/script.js';
 const SITE_ID = '577e39c5-2f25-48c5-9f74-a4d5d1c9c7e7';
@@ -86,7 +88,7 @@ test('AC4.6 Clicks, sections and scroll depth are sent once as planned', async (
     const clicks = [['header [data-copy]', 'copy-email-top'], ['#contact [data-copy]', 'copy-email-footer'], ['.a-hero a[href^="mailto"]', 'email-intro'],
       ['#contact a.a-email', 'email-footer'], ['.a-hero a[href*="linkedin"]', 'linkedin-intro'], ['#contact a.a-li', 'linkedin-footer'],
       ['header nav a[href="#workflow"]', 'menu-work-with-ai'], ['header nav a[href="#approach"]', 'menu-how-i-build'],
-      ['header nav a[href="#experience"]', 'menu-experience'], ['header nav a[href="#contact"]', 'menu-contact'], ['header nav a[href="cv.pdf"]', 'menu-cv'], ['.a-hero a[href="cv.pdf"]', 'cv-intro'], ['.a-made a', 'see-the-workflow'], ['.a-hero a[href*="github.com"]', 'github-intro'], ['.a-repo a', 'github-workflow'], ['.a-made a[href*="github.com"]', 'github-footer'],
+      ['header nav a[href="#experience"]', 'menu-experience'], ['header nav a[href="#contact"]', 'menu-contact'], ...(CV_SHOWN ? [['header nav a[href="cv.pdf"]', 'menu-cv'], ['.a-hero a[href="cv.pdf"]', 'cv-intro']] : []), ['.a-made a', 'see-the-workflow'], ['.a-hero a[href*="github.com"]', 'github-intro'], ['.a-repo a', 'github-workflow'], ['.a-made a[href*="github.com"]', 'github-footer'],
       ...['Think', 'Plan', 'Design', 'Check', 'Build', 'Review', 'Test', 'Fresh eyes', 'Audit', 'Story'].map((n) => [`.a-st[data-name="${n}"] button`, `station-${n.toLowerCase().replace(/ /g, '-')}`]),
       ['.a-splay', 'story-play'], ['.a-snext', 'story-next'],
       ...['listen', 'think', 'plan', 'build', 'show', 'decide'].map((n) => [`.a-sline [data-track="story-${n}"]`, `story-${n}`])];
@@ -97,7 +99,7 @@ test('AC4.6 Clicks, sections and scroll depth are sent once as planned', async (
       assert.equal((await events('element_clicked')).at(-1).element_name, name);
     }
     assert.deepEqual((await events('element_clicked')).map((e) => e.element_name).sort(), clicks.map((c) => c[1]).sort());
-    assert.deepEqual([...new Set(ELEMENT_NAMES)].sort(), clicks.map((c) => c[1]).sort(), 'the test covers every listed element');
+    assert.deepEqual([...new Set(ELEMENT_NAMES)].filter((n) => CV_SHOWN || !['menu-cv', 'cv-intro'].includes(n)).sort(), clicks.map((c) => c[1]).sort(), 'the test covers every listed element');
   });
 });
 
